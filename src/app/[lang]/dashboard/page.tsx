@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Bell, CalendarClock, Plus, RotateCcw } from "lucide-react";
+import { ArrowRight, Bell, CalendarClock, Plus } from "lucide-react";
 import { Loading } from "@/components/loading";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/dal";
 import { notificationText } from "@/lib/notification-text";
 import { REQUEST_STATUSES } from "@/components/status-badge";
 import type { RequestStatus } from "@/generated/prisma/enums";
-import { resetDemo } from "@/app/actions/auth";
 import { Track, type TrackState } from "@/components/lifeline";
 import { getI18n } from "@/i18n/server";
 
@@ -27,7 +26,7 @@ const STAT_DOT: Record<RequestStatus, string> = {
 };
 
 async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboard">) {
-  const [user, { refus, reset }, i18n] = await Promise.all([requireUser(), searchParams, getI18n()]);
+  const [user, { refus }, i18n] = await Promise.all([requireUser(), searchParams, getI18n()]);
   const { dict, format } = i18n;
   const d = dict.dashboard;
 
@@ -190,8 +189,9 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
           <ul className="card mt-4 divide-y divide-line overflow-hidden">
             {notifications.map((n) => {
               const text = notificationText(n, i18n);
+              const linked = Boolean(n.link && /^\/(demandes|departs|onboarding)/.test(n.link));
               return (
-                <li key={n.id} className="grid gap-x-6 gap-y-1 px-5 py-4 transition-colors hover:bg-surface-2 sm:grid-cols-[1fr_auto] sm:px-6">
+                <li key={n.id} className="relative grid gap-x-6 gap-y-1 px-5 py-4 transition-colors hover:bg-surface-2 sm:grid-cols-[1fr_auto] sm:px-6">
                   <div className="flex gap-3.5">
                     <span
                       aria-hidden="true"
@@ -199,8 +199,8 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
                     />
                     <div>
                       <p className="font-semibold">
-                        {n.link && /^\/(demandes|departs|onboarding)/.test(n.link) ? (
-                          <Link href={n.link} className="link">
+                        {linked ? (
+                          <Link href={n.link!} className="link after:absolute after:inset-0">
                             {text.title}
                           </Link>
                         ) : (
@@ -220,30 +220,6 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
           </ul>
         )}
       </section>
-
-      {user.role === "ADMIN" && (
-        <section aria-labelledby="demo-title" className="mt-12 rounded-[18px] border-2 border-dashed border-danger/50 bg-surface p-6 sm:p-7">
-          <h2 id="demo-title" className="section-title flex items-center gap-2.5">
-            <RotateCcw aria-hidden="true" size={19} className="text-danger" />
-            {d.resetTitle}
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted">{d.resetText}</p>
-          <form action={resetDemo} className="mt-4 space-y-4">
-            {reset === "confirm" && (
-              <p role="alert" className="font-semibold text-danger">
-                {d.resetNeedConfirm}
-              </p>
-            )}
-            <div className="flex items-center gap-2.5">
-              <input type="checkbox" id="confirm" name="confirm" />
-              <label htmlFor="confirm">{d.resetConfirm}</label>
-            </div>
-            <button type="submit" className="btn btn-danger">
-              {d.resetSubmit}
-            </button>
-          </form>
-        </section>
-      )}
     </div>
   );
 }

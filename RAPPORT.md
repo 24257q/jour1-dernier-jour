@@ -7,7 +7,6 @@
 | Équipe | *[Nom de l'équipe]* |
 | Application | https://jour1-dernier-jour.vercel.app |
 | Code source | https://github.com/24257q/jour1-dernier-jour |
-| Nos choix (dans l'application) | https://jour1-dernier-jour.vercel.app/choix |
 
 ---
 
@@ -25,8 +24,8 @@ Chez FläktGroup, l'arrivée et le départ d'un collaborateur font intervenir pl
 | 2 | Suivi en temps réel | Barre de progression, statut en toutes lettres, historique complet (qui, quoi, quand, pourquoi). La page se met à jour toute seule toutes les 5 s, et le changement est annoncé aux lecteurs d'écran. | `/demandes/[id]` |
 | 3 | Récapitulatif d'activation et onboarding guidé | À la validation, le compte est créé avec un **lien d'activation personnel** (usage unique, 7 jours) : le nouvel arrivant choisit lui-même son mot de passe. Un récapitulatif (identifiant, accès, matériel, date d'arrivée) est envoyé au RH, au manager et au nouvel arrivant. Celui-ci suit un parcours d'accueil en 5 étapes ; son manager est prévenu à la fin. | `/onboarding` |
 | 4 | Départ maîtrisé, conservation au choix, rappel avant suppression (RGPD) | Fermeture planifiée, conservation standard (30 j) ou longue (90 j), rappel 3 jours avant la fermeture, rappel 7 jours avant la suppression, puis anonymisation des données. Tâche automatique quotidienne. | `/departs` |
-| 5 | Parcours accessible (clavier, lecteur d'écran, contrastes) | Voir la partie 5 : 0 violation axe-core (WCAG 2.2 AA) sur 57 pages (19 pages × 3 langues), Lighthouse Accessibilité 100. | Toute l'application |
-| 6 | Explication des choix de conception | Une page dédiée dans l'application, et ce rapport. | `/choix` |
+| 5 | Parcours accessible (clavier, lecteur d'écran, contrastes) | Voir la partie 5 : 0 violation axe-core (WCAG 2.2 AA) sur 54 pages (18 pages × 3 langues), Lighthouse Accessibilité 100. | Toute l'application |
+| 6 | Explication des choix de conception | Ce rapport. L'application reste un produit fini, sans texte explicatif ni éléments de démonstration. | — |
 
 ## 3. Démonstration en 5 minutes
 
@@ -40,7 +39,7 @@ Chaque personne se connecte avec **son adresse e-mail et son propre mot de passe
 5. **Collaborateur (`yanis@demo.fr`)** → *Mon accueil* : cocher les étapes, le manager est prévenu à la fin.
 6. **Admin** → *Départs* → *Exécuter les échéances maintenant* : rappel avant fermeture (Bruno), rappel avant suppression (Claire), suppression RGPD (Denis devient « Compte supprimé »).
 
-> L'administrateur peut **réinitialiser la démonstration** depuis son tableau de bord (case de confirmation).
+> Les données de démonstration se remettent à zéro avec `npm run db:seed`. Le mot de passe des comptes de démonstration est la valeur de `DEMO_PASSWORD`, communiquée avec le dossier : il n'apparaît pas sur le site.
 
 ![Suivi d'une demande en pause](docs/captures/04-suivi-demande-en-pause.png)
 
@@ -87,16 +86,16 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 | Clavier | Lien d'évitement « Aller au contenu principal » en premier ; focus toujours visible (contour encre 3 px et halo jaune) ; aucun piège clavier. |
 | Lecteur d'écran | Langue de la page (`fr`, `en`, `ar`) et sens de lecture (`dir="rtl"` en arabe) ; titres hiérarchisés ; repères (`header`, `nav`, `main`, `footer`) ; tableaux avec `caption` et `th scope` ; page courante en `aria-current` ; étape courante de la progression en `aria-current="step"`. |
 | Changements dynamiques | Statut d'une demande en zone `aria-live` ; chargements en `role="status"` ; erreurs en `role="alert"`. |
-| Formulaires | Étiquettes associées, champs obligatoires signalés en texte, `aria-invalid` et `aria-describedby` sur les champs en erreur, récapitulatif des erreurs qui reçoit le focus avec un lien vers chaque champ. |
+| Formulaires | Étiquettes associées, champs obligatoires signalés en texte, `aria-invalid` et `aria-describedby` sur les champs en erreur, récapitulatif des erreurs qui reçoit le focus avec un lien vers chaque champ. Bouton « Afficher le mot de passe » (`aria-pressed`) pour éviter les erreurs de saisie. |
 | Couleur | Le sens n'est jamais porté par la couleur seule : chaque statut est écrit en toutes lettres (WCAG 1.4.1). Contrastes AA (4,5:1 minimum). |
 | Boutons répétés | Nom accessible complet : « Annuler le départ de Bruno Bientôt », « Marquer comme terminée : Lire la charte informatique ». |
 | Mise à jour automatique | Rafraîchissement sans voler le focus ni effacer une saisie (vérifié : texte et focus conservés après 8 rafraîchissements), et bouton « Suspendre » (WCAG 2.2.2). |
 | Mouvement | Animations désactivées si l'utilisateur le demande (`prefers-reduced-motion`). |
-| Zoom / mobile | Aucun défilement horizontal à 320 px de large (équivalent zoom 400 %, WCAG 1.4.10) ; les tableaux défilent dans leur propre zone. |
+| Zoom / mobile | Testé de 320 px (petit téléphone) à 1440 px (grand écran) en français et en arabe : aucun défilement horizontal à 320 px de large (équivalent zoom 400 %, WCAG 1.4.10) ; les tableaux défilent dans leur propre zone. |
 
 ### Ce que nous avons mesuré
 
-- **axe-core, WCAG 2.2 AA** : **0 violation sur 57 pages** (19 pages × français, anglais, arabe), avec 5 rôles différents, y compris le formulaire avec ses erreurs affichées. Rejouable avec `npm run audit:a11y` → [`docs/a11y/rapport-axe.md`](docs/a11y/rapport-axe.md).
+- **axe-core, WCAG 2.2 AA** : **0 violation sur 54 pages** (18 pages × français, anglais, arabe), avec 5 rôles différents, y compris le formulaire avec ses erreurs affichées. Rejouable avec `npm run audit:a11y` → [`docs/a11y/rapport-axe.md`](docs/a11y/rapport-axe.md).
 - **Lighthouse** : **Accessibilité 100**, Bonnes pratiques 100, SEO 100 sur les pages publiques → [`docs/a11y/lighthouse.md`](docs/a11y/lighthouse.md).
 - **Tests manuels au clavier** : connexion, création de demande, actions, accueil, départ.
 
@@ -130,7 +129,8 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
   5. Accueil et départ RGPD — [PR #4](https://github.com/24257q/jour1-dernier-jour/pull/4)
   6. Audit d'accessibilité, page « Nos choix », rapport — [PR #5](https://github.com/24257q/jour1-dernier-jour/pull/5)
   7. Comptes personnels avec mot de passe, nouvelle identité visuelle — [PR #6](https://github.com/24257q/jour1-dernier-jour/pull/6), [PR #7](https://github.com/24257q/jour1-dernier-jour/pull/7)
-  8. Trois langues (français, anglais, arabe de droite à gauche) et refonte du design
+  8. Trois langues (français, anglais, arabe de droite à gauche) et refonte du design — [PR #8](https://github.com/24257q/jour1-dernier-jour/pull/8)
+  9. Finitions : retrait des textes de démonstration, lignes de tableau cliquables, affichage du mot de passe, adaptation à toutes les tailles d'écran
 - **Tests** :
   - 18 tests unitaires (règles métier et mots de passe) ;
   - 25 vérifications de sécurité de bout en bout (accès anonyme, accès hors de son rôle, verrouillage, activation, lien à usage unique) ;

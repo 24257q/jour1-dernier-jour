@@ -316,6 +316,12 @@
   .data-table tbody tr {
     transition: background-color 120ms;
   }
+  /* Ligne entièrement cliquable : le lien du nom s'étend à toute la ligne. */
+  .data-table tbody tr.clickable-row {
+    position: relative;
+    transform: scale(1); /* bloc conteneur fiable pour le lien étendu */
+    cursor: pointer;
+  }
   .data-table tbody tr:hover {
     background: #f6f9f8;
   }

@@ -32,7 +32,7 @@ async function OnboardingContent() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Bienvenue {user.name} !</h1>
+      <h1 className="page-title">Bienvenue {user.name} !</h1>
       <p className="mt-2 text-muted">
         Votre compte est actif. Suivez ces étapes à votre rythme : votre progression est
         enregistrée et votre manager est prévenu quand tout est terminé.
@@ -46,44 +46,55 @@ async function OnboardingContent() {
           id="onboarding-progress"
           value={doneCount}
           max={steps.length}
-          className="mt-2 block h-3 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:bg-primary"
+          className="mt-2 block h-3 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-border-soft [&::-webkit-progress-value]:bg-primary"
         />
       </div>
 
       {finished && (
-        <p role="status" className="mt-6 rounded-md border border-green-700 bg-green-50 px-4 py-3 text-green-800">
+        <p role="status" className="mt-6 alert alert-ok">
           Bravo, votre accueil est terminé ! Votre manager a été prévenu.
         </p>
       )}
 
-      <ol className="mt-8 space-y-4">
+      <ol className="mt-10">
         {steps.map((step, i) => {
           const done = user.onboardingSteps.includes(step.key);
+          const last = i === steps.length - 1;
           return (
-            <li
-              key={step.key}
-              className={`rounded-lg border p-5 ${done ? "border-green-600 bg-green-50" : "border-border"}`}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="max-w-xl">
+            <li key={step.key} className="relative grid grid-cols-[2.5rem_1fr] gap-x-4 pb-8">
+              {!last && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-[19px] top-11 bottom-1 w-[3px] rounded ${done ? "bg-primary" : "bg-border"}`}
+                />
+              )}
+              <span
+                aria-hidden="true"
+                className={`grid h-10 w-10 place-items-center rounded-full text-lg font-bold ${
+                  done ? "bg-primary text-white" : "border-2 border-ink bg-surface text-ink"
+                }`}
+              >
+                {done ? (
+                  <svg width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2.5 6.5l2.2 2.2L9.5 3.8" />
+                  </svg>
+                ) : (
+                  i + 1
+                )}
+              </span>
+              <div className="pt-1.5">
+                <div className="max-w-md">
                   <h2 className="text-lg font-semibold">
-                    <span className="text-muted">Étape {i + 1} · </span>
+                    <span className="sr-only">Étape {i + 1} : </span>
                     {step.title}
-                    {done && <span className="ml-2 text-base font-medium text-green-800">(terminée)</span>}
+                    {done && <span className="sr-only"> (terminée)</span>}
                   </h2>
                   <p className="mt-1 text-muted">{step.description}</p>
                 </div>
-                <form action={toggleOnboardingStep}>
+                <form action={toggleOnboardingStep} className="mt-3">
                   <input type="hidden" name="step" value={step.key} />
                   <input type="hidden" name="total" value={steps.length} />
-                  <button
-                    type="submit"
-                    className={`rounded-md px-4 py-2 text-sm font-medium hover:opacity-90 ${
-                      done
-                        ? "border border-border bg-white"
-                        : "bg-primary text-primary-foreground"
-                    }`}
-                  >
+                  <button type="submit" className={`btn btn-sm ${done ? "btn-secondary" : "btn-primary"}`}>
                     {done ? "Marquer comme à faire" : "Marquer comme terminée"}
                     <span className="sr-only"> : {step.title}</span>
                   </button>
@@ -99,7 +110,7 @@ async function OnboardingContent() {
 
 export default function OnboardingPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="page-narrow">
       <Suspense fallback={<Loading label="Chargement de votre parcours…" />}>
         <OnboardingContent />
       </Suspense>

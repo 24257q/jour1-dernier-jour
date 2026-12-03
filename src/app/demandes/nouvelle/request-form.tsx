@@ -18,13 +18,13 @@ const FIELD_LABELS: Record<string, string> = {
 };
 
 const inputClass =
-  "mt-1 block w-full rounded-md border border-slate-500 px-3 py-2 aria-[invalid=true]:border-red-700 aria-[invalid=true]:border-2";
+  "";
 
 /** Message d'erreur d'un champ, relié au champ par aria-describedby. */
 function FieldError({ name, messages }: { name: string; messages?: string[] }) {
   if (!messages?.length) return null;
   return (
-    <p id={`${name}-error`} className="mt-1 text-sm font-medium text-red-700">
+    <p id={`${name}-error`} className="mt-1.5 text-sm font-semibold text-danger">
       {messages[0]}
     </p>
   );
@@ -59,7 +59,7 @@ export function RequestForm({ managers }: { managers: Manager[] }) {
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-md border-2 border-red-700 bg-red-50 p-4 text-red-800"
+          className="alert alert-danger"
         >
           <h2 className="font-semibold">{state.message}</h2>
           <ul className="mt-2 list-disc pl-5">
@@ -171,7 +171,7 @@ export function RequestForm({ managers }: { managers: Manager[] }) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60"
+        className="btn btn-primary"
       >
         {pending ? "Envoi en cours…" : "Envoyer la demande"}
       </button>

@@ -38,7 +38,7 @@ export function LiveRefresh({ intervalMs = 5000 }: { intervalMs?: number }) {
         type="button"
         aria-pressed={paused}
         onClick={() => setPaused((p) => !p)}
-        className="rounded-md border border-border px-2.5 py-1 font-medium text-foreground hover:bg-slate-100"
+        className="btn btn-secondary btn-sm !min-h-8"
       >
         {paused ? "Reprendre" : "Suspendre"}
         <span className="sr-only"> la mise à jour automatique</span>

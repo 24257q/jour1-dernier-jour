@@ -8,6 +8,7 @@ import { ROLE_INFO } from "@/lib/roles";
 import { REQUEST_STATUS_INFO } from "@/components/status-badge";
 import type { RequestStatus } from "@/generated/prisma/enums";
 import { resetDemo } from "@/app/actions/auth";
+import { Track, type TrackState } from "@/components/lifeline";
 
 export const metadata: Metadata = { title: "Tableau de bord – Jour 1 – Dernier jour" };
 
@@ -45,86 +46,110 @@ async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
     take: 5,
   });
 
+  // Collaborateur : sa propre « ligne de vie ».
+  const track: { key: string; label: string; state: TrackState; detail?: string }[] = employee
+    ? (() => {
+        const closure = employee.closure;
+        const onboarded = Boolean(employee.onboardingCompletedAt);
+        const leaving = closure?.status === "SCHEDULED";
+        return [
+          { key: "valide", label: "Compte validé", state: "done" },
+          { key: "active", label: "Compte activé", state: "done" },
+          {
+            key: "accueil",
+            label: "Accueil",
+            state: onboarded ? "done" : leaving ? "todo" : "current",
+            detail: onboarded ? "Terminé" : `${employee.onboardingSteps.length} étape(s) sur 5`,
+          },
+          { key: "poste", label: "En poste", state: leaving ? "done" : onboarded ? "current" : "todo" },
+          {
+            key: "depart",
+            label: "Départ",
+            state: leaving ? "current" : "todo",
+            detail: leaving && closure ? `Le ${dayFormat.format(closure.closeAt)}` : undefined,
+          },
+        ];
+      })()
+    : [];
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
+    <div className="page">
       {refus && (
-        <p
-          role="alert"
-          className="mb-6 rounded-md border border-amber-600 bg-amber-50 px-4 py-3 text-amber-900"
-        >
-          Vous n&apos;avez pas accès à cette page avec votre rôle.
+        <p role="alert" className="alert alert-warn mb-8">
+          Cette page n&apos;appartient pas à votre espace : vous avez été ramené à votre tableau
+          de bord.
         </p>
       )}
 
-      <p className="text-sm font-medium text-primary">{ROLE_INFO[user.role].label}</p>
-      <h1 className="mt-1 text-3xl font-bold">Bonjour {user.name}</h1>
-      <p className="mt-2 text-muted">{ROLE_INFO[user.role].description}</p>
+      <header className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-ink pb-6">
+        <div>
+          <p className="font-semibold text-primary">Espace {ROLE_INFO[user.role].label.toLowerCase()}</p>
+          <h1 className="page-title mt-1">Bonjour {user.name.split(" ")[0]}</h1>
+          <p className="mt-2 text-muted">{ROLE_INFO[user.role].description}</p>
+        </div>
+        {seesRequests && (
+          <div className="flex flex-wrap gap-3">
+            {user.role === "HR" && (
+              <Link href="/demandes/nouvelle" className="btn btn-primary">
+                Nouvelle demande
+              </Link>
+            )}
+            <Link href="/demandes" className="btn btn-secondary">
+              Toutes les demandes
+            </Link>
+          </div>
+        )}
+      </header>
+
+      {employee && (
+        <section aria-labelledby="track-title" className="mt-10">
+          <h2 id="track-title" className="section-title">
+            Mon parcours dans l&apos;entreprise
+          </h2>
+          <div className="panel mt-5 px-6 py-7">
+            <Track label="Mon parcours" steps={track} />
+          </div>
+        </section>
+      )}
 
       {employee?.closure?.status === "SCHEDULED" && (
-        <section
-          aria-labelledby="departure-title"
-          className="mt-8 rounded-lg border-2 border-amber-500 bg-amber-50 p-6 text-amber-950"
-        >
-          <h2 id="departure-title" className="text-xl font-semibold">
+        <section aria-labelledby="departure-title" className="alert alert-warn mt-6 px-6 py-5">
+          <h2 id="departure-title" className="text-lg font-semibold text-ink">
             Votre départ est planifié
           </h2>
-          <p className="mt-2">
-            Votre compte sera fermé le{" "}
-            <strong>{dayFormat.format(employee.closure.closeAt)}</strong>. Pensez à sauvegarder vos
-            documents personnels et à transmettre vos dossiers. Vos données seront supprimées
-            définitivement le {dayFormat.format(employee.closure.deleteAt)}.
+          <p className="mt-1 text-ink">
+            Votre compte sera fermé le <strong>{dayFormat.format(employee.closure.closeAt)}</strong>.
+            Pensez à sauvegarder vos documents personnels et à transmettre vos dossiers. Vos
+            données seront supprimées définitivement le{" "}
+            {dayFormat.format(employee.closure.deleteAt)}.
           </p>
         </section>
       )}
 
       {employee && employee.closure?.status !== "SCHEDULED" && (
-        <section aria-labelledby="welcome-title" className="mt-8 rounded-lg border border-border p-6">
-          <h2 id="welcome-title" className="text-xl font-semibold">
-            Mon parcours d&apos;accueil
-          </h2>
-          <p className="mt-2 text-muted">
-            {employee.onboardingCompletedAt
-              ? "Terminé. Bienvenue dans l'équipe !"
-              : `${employee.onboardingSteps.length} étape${employee.onboardingSteps.length > 1 ? "s" : ""} terminée${employee.onboardingSteps.length > 1 ? "s" : ""} sur 5.`}
-          </p>
-          <Link
-            href="/onboarding"
-            className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
-          >
-            {employee.onboardingCompletedAt ? "Revoir mon parcours" : "Continuer mon parcours"}
+        <p className="mt-6">
+          <Link href="/onboarding" className="btn btn-primary">
+            {employee.onboardingCompletedAt ? "Revoir mon parcours d'accueil" : "Continuer mon accueil"}
           </Link>
-        </section>
+        </p>
       )}
 
       {seesRequests && (
         <section aria-labelledby="requests-title" className="mt-10">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="requests-title" className="text-xl font-semibold">
-              Demandes de compte
-            </h2>
-            <div className="flex gap-3">
-              {user.role === "HR" && (
-                <Link
-                  href="/demandes/nouvelle"
-                  className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
-                >
-                  Nouvelle demande
-                </Link>
-              )}
-              <Link
-                href="/demandes"
-                className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-slate-100"
+          <h2 id="requests-title" className="section-title">
+            Demandes de compte, par état
+          </h2>
+          <dl className="mt-5 grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-surface sm:grid-cols-5">
+            {(Object.keys(REQUEST_STATUS_INFO) as RequestStatus[]).map((status, i) => (
+              <div
+                key={status}
+                className={`relative flex flex-col-reverse gap-1 border-border p-5 hover:bg-[#f5f8f7] ${
+                  i > 0 ? "sm:border-l" : ""
+                } ${i % 2 === 1 ? "border-l sm:border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""}`}
               >
-                Voir toutes les demandes
-              </Link>
-            </div>
-          </div>
-          <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-5">
-            {(Object.keys(REQUEST_STATUS_INFO) as RequestStatus[]).map((status) => (
-              <div key={status} className="rounded-lg border border-border p-4">
-                <dt className="text-sm text-muted">{REQUEST_STATUS_INFO[status].label}</dt>
-                <dd className="mt-1 text-2xl font-bold">
-                  <Link href={`/demandes?statut=${status}`} className="hover:underline">
+                <dt className="text-muted">{REQUEST_STATUS_INFO[status].label}</dt>
+                <dd className="text-4xl font-bold tabular-nums tracking-tight">
+                  <Link href={`/demandes?statut=${status}`} className="after:absolute after:inset-0 hover:underline">
                     {countFor(status)}
                     <span className="sr-only"> : voir les demandes « {REQUEST_STATUS_INFO[status].label} »</span>
                   </Link>
@@ -135,28 +160,36 @@ async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
         </section>
       )}
 
-      <section aria-labelledby="notif-title" className="mt-10">
-        <h2 id="notif-title" className="text-xl font-semibold">
+      <section aria-labelledby="notif-title" className="mt-12">
+        <h2 id="notif-title" className="section-title">
           Dernières notifications
         </h2>
         {notifications.length === 0 ? (
-          <p className="mt-4 text-muted">Aucune notification.</p>
+          <p className="mt-4 text-muted">Rien de nouveau pour l&apos;instant.</p>
         ) : (
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 divide-y divide-border-soft rounded-xl border border-border bg-surface">
             {notifications.map((n) => (
-              <li key={n.id} className="rounded-lg border border-border p-4">
-                <p className="font-medium">
-                  {n.link && /^\/(demandes|departs|onboarding)/.test(n.link) ? (
-                    <Link href={n.link} className="text-primary underline underline-offset-2">
-                      {n.title}
-                    </Link>
-                  ) : (
-                    n.title
-                  )}
-                  {!n.readAt && <span className="ml-2 text-sm text-primary">(non lue)</span>}
-                </p>
-                <p className="mt-1 text-muted">{n.body}</p>
-                <p className="mt-2 text-sm text-muted">
+              <li key={n.id} className="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[1fr_auto]">
+                <div className="flex gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`mt-2 h-2 w-2 shrink-0 rounded-full ${n.readAt ? "bg-transparent" : "bg-signal ring-2 ring-ink"}`}
+                  />
+                  <div>
+                    <p className="font-semibold">
+                      {n.link && /^\/(demandes|departs|onboarding)/.test(n.link) ? (
+                        <Link href={n.link} className="link">
+                          {n.title}
+                        </Link>
+                      ) : (
+                        n.title
+                      )}
+                      {!n.readAt && <span className="sr-only"> (non lue)</span>}
+                    </p>
+                    <p className="mt-0.5 text-muted">{n.body}</p>
+                  </div>
+                </div>
+                <p className="pl-5 text-sm text-muted sm:pl-0 sm:text-right">
                   <time dateTime={n.createdAt.toISOString()}>{dateFormat.format(n.createdAt)}</time>
                 </p>
               </li>
@@ -166,17 +199,17 @@ async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
       </section>
 
       {user.role === "ADMIN" && (
-        <section aria-labelledby="demo-title" className="mt-10 rounded-lg border border-border p-6">
-          <h2 id="demo-title" className="text-xl font-semibold">
-            Démonstration
+        <section aria-labelledby="demo-title" className="mt-12 rounded-xl border-2 border-dashed border-danger/60 p-6">
+          <h2 id="demo-title" className="section-title">
+            Réinitialiser la démonstration
           </h2>
-          <p className="mt-2 text-muted">
+          <p className="mt-2 max-w-2xl text-muted">
             Recrée les comptes et les scénarios de démonstration (demandes, accueil, départs à
             chaque étape). Toutes les données actuelles seront remplacées.
           </p>
-          <form action={resetDemo} className="mt-4 space-y-3">
+          <form action={resetDemo} className="mt-4 space-y-4">
             {reset === "confirm" && (
-              <p role="alert" className="font-medium text-red-800">
+              <p role="alert" className="font-semibold text-danger">
                 Cochez la case de confirmation pour réinitialiser.
               </p>
             )}
@@ -184,10 +217,7 @@ async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
               <input type="checkbox" id="confirm" name="confirm" className="h-5 w-5" />
               <label htmlFor="confirm">Je confirme vouloir remplacer toutes les données</label>
             </div>
-            <button
-              type="submit"
-              className="rounded-md border-2 border-red-700 px-4 py-2 font-medium text-red-800 hover:bg-red-50"
-            >
+            <button type="submit" className="btn btn-danger">
               Réinitialiser la démo
             </button>
           </form>

@@ -1,102 +1,100 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { Loading } from "@/components/loading";
 import { prisma } from "@/lib/prisma";
-import { initDemoData, loginAs } from "@/app/actions/auth";
-import { ROLE_INFO, ROLE_ORDER } from "@/lib/roles";
-import { redirect } from "next/navigation";
+import { initDemoData } from "@/app/actions/auth";
 import { getCurrentUser } from "@/lib/dal";
+import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Connexion – Jour 1 – Dernier jour" };
 
-async function LoginPageContent({ searchParams }: PageProps<"/login">) {
-  const { erreur, ferme } = await searchParams;
+/** Adresses des comptes de démonstration (le mot de passe n'est jamais affiché). */
+const DEMO_ACCOUNTS = [
+  ["Administrateur", "admin@demo.fr"],
+  ["Ressources humaines", "rh@demo.fr"],
+  ["Informatique", "it@demo.fr"],
+  ["Manager", "manager@demo.fr"],
+  ["Collaborateur en accueil", "yanis@demo.fr"],
+  ["Collaborateur sur le départ", "paul@demo.fr"],
+];
 
-  // Déjà connecté avec un compte actif : directement au tableau de bord.
+async function LoginPageContent({ searchParams }: PageProps<"/login">) {
+  const { ferme } = await searchParams;
+
+  // Déjà connecté avec un compte actif : directement à son espace.
   if (await getCurrentUser()) redirect("/dashboard");
 
-  const users = await prisma.user.findMany({
-    where: { status: { in: ["ACTIVE", "CLOSURE_SCHEDULED"] } },
-    select: { id: true, name: true, role: true, jobTitle: true },
-    orderBy: { name: "asc" },
-  });
-  const sorted = [...users].sort(
-    (a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role),
-  );
+  const empty = (await prisma.user.count()) === 0;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-3xl font-bold">Connexion</h1>
-      <p className="mt-3 max-w-2xl text-muted">
-        Mode démonstration : choisissez un compte pour découvrir le parcours
-        de chaque acteur. Aucun mot de passe n&apos;est demandé.
-      </p>
+    <div className="page grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,28rem)_1fr] lg:gap-16">
+      <div className="panel p-7 sm:p-9">
+        <h1 className="text-3xl font-bold tracking-tight">Connexion</h1>
+        <p className="mt-2 text-muted">Connectez-vous à votre espace avec votre adresse professionnelle.</p>
 
-      {ferme && (
-        <p
-          role="alert"
-          className="mt-6 rounded-md border border-amber-600 bg-amber-50 px-4 py-3 text-amber-900"
-        >
-          Votre session a été fermée : ce compte n&apos;est plus actif.
-        </p>
-      )}
-
-      {erreur && (
-        <p
-          role="alert"
-          className="mt-6 rounded-md border border-red-700 bg-red-50 px-4 py-3 text-red-800"
-        >
-          Connexion impossible : ce compte n&apos;existe pas ou a été fermé.
-        </p>
-      )}
-
-      {sorted.length === 0 ? (
-        <section aria-labelledby="init-title" className="mt-10 rounded-lg border border-border p-6">
-          <h2 id="init-title" className="text-xl font-semibold">
-            Aucun compte pour l&apos;instant
-          </h2>
-          <p className="mt-2 text-muted">
-            La base de données est vide. Créez les comptes de démonstration pour
-            commencer.
+        {ferme && (
+          <p role="alert" className="alert alert-warn mt-6">
+            Votre session a été fermée : ce compte n&apos;est plus actif.
           </p>
-          <form action={initDemoData} className="mt-4">
-            <button
-              type="submit"
-              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground hover:opacity-90"
-            >
-              Créer les données de démonstration
-            </button>
-          </form>
-        </section>
-      ) : (
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {sorted.map((user) => (
-            <li key={user.id} className="flex flex-col rounded-lg border border-border p-5">
-              <p className="text-sm font-medium text-primary">{ROLE_INFO[user.role].label}</p>
-              <h2 className="mt-1 text-lg font-semibold">{user.name}</h2>
-              <p className="mt-2 flex-1 text-sm text-muted">
-                {user.jobTitle ?? ROLE_INFO[user.role].description}
-              </p>
-              <form action={loginAs} className="mt-4">
-                <input type="hidden" name="userId" value={user.id} />
-                <button
-                  type="submit"
-                  className="w-full rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground hover:opacity-90"
-                >
-                  Se connecter<span className="sr-only"> en tant que {user.name}</span>
+        )}
+
+        <div className="mt-7">
+          {empty ? (
+            <div>
+              <p className="alert alert-warn">La base de données est vide.</p>
+              <form action={initDemoData} className="mt-4">
+                <button type="submit" className="btn btn-primary w-full">
+                  Créer les comptes de démonstration
                 </button>
               </form>
-            </li>
-          ))}
-        </ul>
-      )}
+            </div>
+          ) : (
+            <LoginForm />
+          )}
+        </div>
+
+        <p className="mt-6 text-sm text-muted">
+          Nouveau dans l&apos;entreprise ? Utilisez le lien d&apos;activation transmis par les
+          ressources humaines pour choisir votre mot de passe.
+        </p>
+      </div>
+
+      <section aria-labelledby="demo-title" className="lg:pt-4">
+        <h2 id="demo-title" className="section-title">
+          Comptes de démonstration
+        </h2>
+        <p className="mt-2 max-w-xl text-muted">
+          Un compte par rôle. Le mot de passe est communiqué au jury avec le dossier : il
+          n&apos;apparaît ni sur le site ni dans le code source.
+        </p>
+        <table className="data-table mt-5 max-w-xl">
+          <caption className="sr-only">Adresses des comptes de démonstration</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rôle</th>
+              <th scope="col">Adresse e-mail</th>
+            </tr>
+          </thead>
+          <tbody>
+            {DEMO_ACCOUNTS.map(([role, email]) => (
+              <tr key={email}>
+                <th scope="row" className="font-medium">
+                  {role}
+                </th>
+                <td>{email}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
     </div>
   );
 }
 
 export default function LoginPage(props: PageProps<"/login">) {
   return (
-    <Suspense fallback={<Loading label="Chargement des comptes…" />}>
+    <Suspense fallback={<Loading label="Chargement…" />}>
       <LoginPageContent {...props} />
     </Suspense>
   );

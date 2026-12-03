@@ -4,6 +4,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { ACTIVATION_DAYS, newActivationToken } from "@/lib/password";
 import { requireUser } from "@/lib/dal";
 import { notify } from "@/lib/requests";
 import {
@@ -175,6 +176,9 @@ export async function transitionRequest(
             department: request.department,
             jobTitle: request.jobTitle,
             managerId: request.managerId,
+            // Pas de mot de passe : le collaborateur le choisit via son lien d'activation.
+            activationToken: newActivationToken(),
+            activationExpires: new Date(Date.now() + ACTIVATION_DAYS * 24 * 60 * 60 * 1000),
           },
         });
         await tx.accountRequest.update({
@@ -192,7 +196,7 @@ export async function transitionRequest(
         // Récapitulatif d'activation envoyé aux personnes concernées.
         await notify(tx, stakeholders, {
           title: `Compte créé : ${request.fullName}`,
-          body: `Identifiant : ${request.email}. Accès : espace collaborateur, service ${request.department}. Matériel : ${equipment}. Arrivée le ${startDate}.`,
+          body: `Identifiant : ${request.email}. Accès : espace collaborateur, service ${request.department}. Matériel : ${equipment}. Arrivée le ${startDate}. Le lien d'activation est sur la page de la demande.`,
           link,
         });
         await notify(tx, [employee.id], {

@@ -19,7 +19,7 @@ export function RunPanel() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md border-2 border-primary px-4 py-2 font-medium text-primary hover:bg-blue-50 disabled:opacity-60"
+        className="btn btn-secondary"
       >
         {pending ? "Traitement…" : "Exécuter les échéances maintenant"}
       </button>

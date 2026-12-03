@@ -1,55 +1,109 @@
 import Link from "next/link";
+import { HeroLifeline } from "@/components/lifeline";
 
-const steps = [
+const stages = [
   {
-    title: "Demande",
-    text: "Une demande de création de compte est envoyée puis validée par un autre rôle.",
+    key: "demande",
+    label: "Demande",
+    who: "Ressources humaines",
+    text: "Les RH décrivent l'arrivée : poste, date, manager, matériel.",
   },
   {
-    title: "Suivi en temps réel",
-    text: "Le demandeur voit à tout moment où en est sa demande : envoyée, en cours, en pause, validée.",
+    key: "validation",
+    label: "Validation",
+    who: "Administrateur, informatique",
+    text: "Acceptée, refusée ou mise en pause, toujours avec un motif écrit.",
   },
   {
-    title: "Activation",
-    text: "Un récapitulatif clair (identifiant, accès, prochaines étapes) et un onboarding guidé.",
+    key: "activation",
+    label: "Activation",
+    who: "Nouveau collaborateur",
+    text: "Un lien personnel pour choisir son mot de passe, et un récapitulatif clair.",
   },
   {
-    title: "Départ maîtrisé",
-    text: "Fermeture planifiée, durée de conservation au choix et rappel avant suppression (RGPD).",
+    key: "accueil",
+    label: "Accueil",
+    who: "Collaborateur, manager",
+    text: "Cinq étapes guidées pour être opérationnel dès la première semaine.",
   },
+  {
+    key: "depart",
+    label: "Départ",
+    who: "Ressources humaines",
+    text: "Une date de fermeture, une durée de conservation, des rappels avant chaque échéance.",
+  },
+  {
+    key: "suppression",
+    label: "Suppression",
+    who: "Automatique",
+    text: "Les données personnelles sont effacées. Seule une trace anonyme reste.",
+  },
+];
+
+const roles = [
+  ["Ressources humaines", "Demandent les comptes, planifient les départs."],
+  ["Administrateur", "Valide, refuse ou met en pause. Gère les comptes et les liens d'activation."],
+  ["Informatique", "Prépare le matériel, peut suspendre une demande en attente de budget."],
+  ["Manager", "Reçoit le récapitulatif d'arrivée de son équipe et les rappels de départ."],
+  ["Collaborateur", "Active son compte, suit son accueil, voit la date de son départ."],
 ];
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-3xl font-bold sm:text-4xl">
-        Du premier au dernier jour, aucune étape oubliée
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">
-        Une application qui suit le cycle de vie complet d&apos;un compte
-        utilisateur, de la demande d&apos;accès jusqu&apos;à la fermeture, avec
-        chaque acteur (RH, IT, manager, administrateur) au bon moment.
-      </p>
-      <Link
-        href="/login"
-        className="mt-6 inline-block rounded-md bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90"
-      >
-        Essayer la démonstration
-      </Link>
-      <Link href="/choix" className="ml-4 inline-block font-medium text-primary underline underline-offset-2">
-        Nos choix de conception
-      </Link>
+    <>
+      <section aria-labelledby="hero-title" className="on-ink bg-ink text-white">
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:pt-20">
+          <h1
+            id="hero-title"
+            className="max-w-4xl text-[clamp(2.75rem,8vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.045em]"
+          >
+            Du premier jour au dernier, sans étape oubliée.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+            Chaque compte suit un seul parcours, de la demande d&apos;accès à
+            l&apos;effacement des données. Chacun voit où il en est, et ce qu&apos;il
+            lui reste à faire.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <Link
+              href="/login"
+              className="btn bg-signal text-ink hover:bg-[#f7cf6c]"
+            >
+              Se connecter
+            </Link>
+            <Link href="/choix" className="font-medium text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">
+              Nos choix de conception
+            </Link>
+          </div>
 
-      <h2 className="mt-12 text-2xl font-semibold">Les étapes</h2>
-      <ol className="mt-6 grid gap-4 sm:grid-cols-2">
-        {steps.map((step, i) => (
-          <li key={step.title} className="rounded-lg border border-border p-5">
-            <p className="text-sm font-medium text-primary">Étape {i + 1}</p>
-            <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
-            <p className="mt-2 text-muted">{step.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
+          <h2 className="mt-20 text-sm font-semibold text-white/70">Le cycle de vie d&apos;un compte</h2>
+          <div className="mt-6">
+            <HeroLifeline stages={stages} />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="roles-title" className="mx-auto max-w-6xl px-5 py-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 id="roles-title" className="text-3xl font-bold tracking-tight">
+              Un espace par personne
+            </h2>
+            <p className="mt-3 text-muted">
+              Chacun se connecte avec son propre compte et ne voit que ce qui le concerne. Le
+              serveur vérifie le rôle à chaque page et à chaque action.
+            </p>
+          </div>
+          <dl className="divide-y divide-border border-y border-border">
+            {roles.map(([role, text]) => (
+              <div key={role} className="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                <dt className="font-semibold">{role}</dt>
+                <dd className="text-muted">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </>
   );
 }

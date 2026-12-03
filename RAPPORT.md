@@ -23,21 +23,21 @@ Chez FläktGroup, l'arrivée et le départ d'un collaborateur font intervenir pl
 |---|---|---|---|
 | 1 | Arrivée en plusieurs étapes, validée par un autre rôle (acceptée / refusée / en attente / en pause) | Le RH crée la demande ; l'administrateur la prend en charge puis la valide ou la refuse (motif obligatoire) ; l'administrateur ou l'IT peut la mettre en pause (motif obligatoire) et la reprendre. | `/demandes`, `/demandes/nouvelle` |
 | 2 | Suivi en temps réel | Barre de progression, statut en toutes lettres, historique complet (qui, quoi, quand, pourquoi). La page se met à jour toute seule toutes les 5 s, et le changement est annoncé aux lecteurs d'écran. | `/demandes/[id]` |
-| 3 | Récapitulatif d'activation et onboarding guidé | À la validation, le compte est créé et un récapitulatif (identifiant, accès, matériel, date d'arrivée) est envoyé au RH, au manager et au nouvel arrivant. Celui-ci suit un parcours d'accueil en 5 étapes ; son manager est prévenu à la fin. | `/onboarding` |
+| 3 | Récapitulatif d'activation et onboarding guidé | À la validation, le compte est créé avec un **lien d'activation personnel** (usage unique, 7 jours) : le nouvel arrivant choisit lui-même son mot de passe. Un récapitulatif (identifiant, accès, matériel, date d'arrivée) est envoyé au RH, au manager et au nouvel arrivant. Celui-ci suit un parcours d'accueil en 5 étapes ; son manager est prévenu à la fin. | `/onboarding` |
 | 4 | Départ maîtrisé, conservation au choix, rappel avant suppression (RGPD) | Fermeture planifiée, conservation standard (30 j) ou longue (90 j), rappel 3 jours avant la fermeture, rappel 7 jours avant la suppression, puis anonymisation des données. Tâche automatique quotidienne. | `/departs` |
-| 5 | Parcours accessible (clavier, lecteur d'écran, contrastes) | Voir la partie 5 : 0 violation axe-core (WCAG 2.2 AA) sur 15 pages, Lighthouse Accessibilité 100. | Toute l'application |
+| 5 | Parcours accessible (clavier, lecteur d'écran, contrastes) | Voir la partie 5 : 0 violation axe-core (WCAG 2.2 AA) sur 19 pages, Lighthouse Accessibilité 100. | Toute l'application |
 | 6 | Explication des choix de conception | Une page dédiée dans l'application, et ce rapport. | `/choix` |
 
 ## 3. Démonstration en 5 minutes
 
-La page de connexion propose un compte par rôle, **sans mot de passe**, pour tester chaque acteur en un clic.
+Chaque personne se connecte avec **son adresse e-mail et son propre mot de passe**. Les adresses des comptes de démonstration sont affichées sur la page de connexion ; **le mot de passe commun de démonstration est fourni au jury avec le dossier** (il n'est ni sur le site ni dans le code).
 
-1. **RH (Hugo RH)** → *Demandes* → *Nouvelle demande*. Envoyer le formulaire vide : les erreurs sont listées en haut et reliées à chaque champ. Le remplir et l'envoyer.
-2. Dans **une seconde fenêtre privée**, **Admin (Alice Admin)** → ouvrir la même demande → *Prendre en charge*.
+1. **RH (`rh@demo.fr`)** → *Demandes* → *Nouvelle demande*. Envoyer le formulaire vide : les erreurs sont listées en haut et reliées à chaque champ. Le remplir et l'envoyer.
+2. Dans **une seconde fenêtre privée**, **Admin (`admin@demo.fr`)** → ouvrir la même demande → *Prendre en charge*.
    → **Dans la fenêtre du RH, le statut change tout seul en moins de 5 secondes.**
-3. **IT (Inès IT)** → *Mettre en pause* sans motif : refusé. Avec motif (« Écran en rupture ») : en pause. Puis *Reprendre le traitement*.
-4. **Admin** → *Valider et créer le compte* : le nouveau compte apparaît sur la page de connexion, le récapitulatif est dans les notifications du manager.
-5. **Collaborateur (Yanis Nouveau)** → *Mon accueil* : cocher les étapes, le manager est prévenu à la fin.
+3. **IT (`it@demo.fr`)** → *Mettre en pause* sans motif : refusé. Avec motif (« Écran en rupture ») : en pause. Puis *Reprendre le traitement*.
+4. **Admin** → *Valider et créer le compte* : un **lien d'activation** s'affiche (bouton *Copier*). L'ouvrir dans une autre fenêtre privée : le nouvel arrivant choisit son mot de passe et arrive directement sur son accueil, première étape cochée. Le lien ne fonctionne plus ensuite. Le récapitulatif est dans les notifications du manager.
+5. **Collaborateur (`yanis@demo.fr`)** → *Mon accueil* : cocher les étapes, le manager est prévenu à la fin.
 6. **Admin** → *Départs* → *Exécuter les échéances maintenant* : rappel avant fermeture (Bruno), rappel avant suppression (Claire), suppression RGPD (Denis devient « Compte supprimé »).
 
 > L'administrateur peut **réinitialiser la démonstration** depuis son tableau de bord (case de confirmation).
@@ -58,7 +58,7 @@ La page de connexion propose un compte par rôle, **sans mot de passe**, pour te
 - **`src/lib/workflow.ts`** : la machine à états des demandes (qui peut faire quoi, et depuis quel état).
 - **`src/lib/lifecycle.ts`** : le calendrier du départ (quand relancer, fermer, supprimer).
 
-Les pages et les actions serveur ne font qu'appliquer ces règles. Un bouton n'apparaît que si l'action est permise, et **le serveur revérifie la règle avant d'écrire**. 14 tests unitaires (`npm test`).
+Les pages et les actions serveur ne font qu'appliquer ces règles. Un bouton n'apparaît que si l'action est permise, et **le serveur revérifie la règle avant d'écrire**. 18 tests unitaires (`npm test`).
 
 ```
 Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : valider)──► Validée → compte créé
@@ -89,14 +89,14 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 | Changements dynamiques | Statut d'une demande en zone `aria-live` ; chargements en `role="status"` ; erreurs en `role="alert"`. |
 | Formulaires | Étiquettes associées, champs obligatoires signalés en texte, `aria-invalid` et `aria-describedby` sur les champs en erreur, récapitulatif des erreurs qui reçoit le focus avec un lien vers chaque champ. |
 | Couleur | Le sens n'est jamais porté par la couleur seule : chaque statut est écrit en toutes lettres (WCAG 1.4.1). Contrastes AA (4,5:1 minimum). |
-| Boutons répétés | Nom accessible complet : « Se connecter en tant que Alice Admin », « Annuler le départ de Bruno Bientôt », « Marquer comme terminée : Lire la charte informatique ». |
+| Boutons répétés | Nom accessible complet : « Annuler le départ de Bruno Bientôt », « Marquer comme terminée : Lire la charte informatique ». |
 | Mise à jour automatique | Rafraîchissement sans voler le focus ni effacer une saisie (vérifié : texte et focus conservés après 8 rafraîchissements), et bouton « Suspendre » (WCAG 2.2.2). |
 | Mouvement | Animations désactivées si l'utilisateur le demande (`prefers-reduced-motion`). |
 | Zoom / mobile | Aucun défilement horizontal à 320 px de large (équivalent zoom 400 %, WCAG 1.4.10) ; les tableaux défilent dans leur propre zone. |
 
 ### Ce que nous avons mesuré
 
-- **axe-core, WCAG 2.2 AA** : **0 violation sur 15 pages**, avec 5 rôles différents, y compris le formulaire avec ses erreurs affichées. Rejouable avec `npm run audit:a11y` → [`docs/a11y/rapport-axe.md`](docs/a11y/rapport-axe.md).
+- **axe-core, WCAG 2.2 AA** : **0 violation sur 19 pages**, avec 5 rôles différents, y compris le formulaire avec ses erreurs affichées. Rejouable avec `npm run audit:a11y` → [`docs/a11y/rapport-axe.md`](docs/a11y/rapport-axe.md).
 - **Lighthouse** : **Accessibilité 100**, Bonnes pratiques 100, SEO 100 sur les pages publiques → [`docs/a11y/lighthouse.md`](docs/a11y/lighthouse.md).
 - **Tests manuels au clavier** : connexion, création de demande, actions, accueil, départ.
 
@@ -109,10 +109,15 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 - **Minimisation** : deux durées de conservation seulement, expliquées en une phrase chacune.
 - **Suppression réelle** : à la fin de la conservation, le nom, l'e-mail, le poste et les notifications personnelles sont effacés. Seule une trace anonyme (dates, statuts) reste pour l'historique, et la notification de suppression ne contient volontairement pas le nom.
 - **Accès coupé immédiatement** : un compte fermé perd l'accès même si sa session est encore ouverte. Chaque page relit le compte en base.
+- **Un espace par personne** : chacun se connecte avec son propre mot de passe, que personne d'autre ne connaît (pas même l'administrateur). Chaque rôle n'a que ses propres pages : un collaborateur qui tape `/comptes` ou `/departs` est renvoyé vers son tableau de bord, vérification faite par le serveur.
+- **Mots de passe** : hachés avec scrypt et un sel aléatoire (module `crypto` de Node, sans dépendance). Message d'erreur identique que l'adresse existe ou non, temps de réponse égal, verrouillage 15 minutes après 5 échecs.
+- **Activation et réinitialisation** : lien personnel à usage unique, valable 7 jours, sans fuite vers d'autres sites (`Referrer-Policy: no-referrer`). L'administrateur ne se connecte jamais « à la place » de quelqu'un : depuis la page *Comptes*, il crée un lien de réinitialisation à transmettre.
 - **Session** : JWT signé (HS256) dans un cookie `HttpOnly`, `SameSite=Lax`, `Secure` en production, valable 8 h. Il ne contient que l'identifiant et le rôle.
 - **Autorisations** : vérifiées côté serveur à chaque page et chaque action. Un collaborateur qui ouvre la demande d'un autre obtient une page 404.
 - **Tâche automatique** : protégée par un secret (`CRON_SECRET`), comparé en temps constant.
 
+![Lien d'activation affiché après validation](docs/captures/10-lien-activation.png)
+![Le nouvel arrivant choisit son mot de passe](docs/captures/11-activation.png)
 ![Départs et échéances RGPD](docs/captures/07-departs-rgpd.png)
 
 ## 7. Qualité et organisation
@@ -123,9 +128,11 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
   3. Connexion par rôle — [PR #2](https://github.com/24257q/jour1-dernier-jour/pull/2)
   4. Demandes et suivi en temps réel — [PR #3](https://github.com/24257q/jour1-dernier-jour/pull/3)
   5. Accueil et départ RGPD — [PR #4](https://github.com/24257q/jour1-dernier-jour/pull/4)
-  6. Audit d'accessibilité, page « Nos choix », rapport
+  6. Audit d'accessibilité, page « Nos choix », rapport — [PR #5](https://github.com/24257q/jour1-dernier-jour/pull/5)
+  7. Comptes personnels avec mot de passe, nouvelle identité visuelle
 - **Tests** :
-  - 14 tests unitaires des règles métier ;
+  - 18 tests unitaires (règles métier et mots de passe) ;
+  - 25 vérifications de sécurité de bout en bout (accès anonyme, accès hors de son rôle, verrouillage, activation, lien à usage unique) ;
   - scénarios de bout en bout dans un vrai navigateur (Playwright), jusqu'à 5 utilisateurs simultanés ;
   - audit d'accessibilité automatisé.
 - **Déploiement continu** : chaque fusion sur `main` est en ligne en moins d'une minute, migrations de base comprises.
@@ -134,7 +141,8 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 
 Nous préférons les dire clairement :
 
-- **Connexion de démonstration sans mot de passe**, pour que le jury teste chaque rôle. En production, nous brancherions l'annuaire de l'entreprise (SSO / Microsoft Entra ID).
+- **Mot de passe commun aux comptes de démonstration**, pour que le jury teste chaque rôle. Les comptes créés pendant la démonstration ont leur propre mot de passe. En production, nous brancherions l'annuaire de l'entreprise (SSO / Microsoft Entra ID, avec double authentification).
+- **Liens d'activation transmis à la main** par les RH, faute d'envoi d'e-mails.
 - **Notifications dans l'application uniquement.** L'envoi d'e-mails (et la vraie surveillance de la boîte mail du partant) demanderait un accès à la messagerie de l'entreprise.
 - **Compte créé dans notre application**, pas dans les systèmes réels (Active Directory, Microsoft 365). L'étape « Valider et créer le compte » est l'endroit où brancher ces appels.
 - **Anonymisation** : les notifications reçues *par les autres* avant la suppression (« Compte fermé : Paul Partant ») gardent le nom. Une version suivante les anonymiserait aussi.

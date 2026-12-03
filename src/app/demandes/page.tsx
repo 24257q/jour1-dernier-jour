@@ -34,13 +34,13 @@ async function RequestsContent({ searchParams }: PageProps<"/demandes">) {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
+    <div className="page">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">Demandes de compte</h1>
+        <h1 className="page-title">Demandes de compte</h1>
         {user.role === "HR" && (
           <Link
             href="/demandes/nouvelle"
-            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground hover:opacity-90"
+            className="btn btn-primary"
           >
             Nouvelle demande
           </Link>
@@ -63,7 +63,7 @@ async function RequestsContent({ searchParams }: PageProps<"/demandes">) {
                   className={`inline-block rounded-full border px-3 py-1 text-sm ${
                     active
                       ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border hover:bg-slate-100"
+                      : "border-[#6f8287] bg-surface hover:bg-primary-wash"
                   }`}
                 >
                   {f.label}
@@ -77,34 +77,34 @@ async function RequestsContent({ searchParams }: PageProps<"/demandes">) {
       {requests.length === 0 ? (
         <p className="mt-8 text-muted">Aucune demande pour le moment.</p>
       ) : (
-        <div className="relative mt-8 overflow-x-auto">
-          <table className="w-full border-collapse text-left">
+        <div className="relative mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
+          <table className="data-table">
             <caption className="sr-only">
               Liste des demandes de compte{status ? `, statut : ${REQUEST_STATUS_INFO[status].label}` : ""}
             </caption>
             <thead>
-              <tr className="border-b border-border text-sm text-muted">
-                <th scope="col" className="py-2 pr-4 font-medium">Collaborateur</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Poste</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Arrivée</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Demandée par</th>
-                <th scope="col" className="py-2 font-medium">Statut</th>
+              <tr>
+                <th scope="col">Collaborateur</th>
+                <th scope="col">Poste</th>
+                <th scope="col">Arrivée</th>
+                <th scope="col">Demandée par</th>
+                <th scope="col">Statut</th>
               </tr>
             </thead>
             <tbody>
               {requests.map((r) => (
                 <tr key={r.id} className="border-b border-border">
-                  <th scope="row" className="py-3 pr-4 font-medium">
-                    <Link href={`/demandes/${r.id}`} className="text-primary underline underline-offset-2">
+                  <th scope="row" className="font-medium">
+                    <Link href={`/demandes/${r.id}`} className="link">
                       {r.fullName}
                     </Link>
                   </th>
-                  <td className="py-3 pr-4">{r.jobTitle}</td>
-                  <td className="py-3 pr-4">
+                  <td>{r.jobTitle}</td>
+                  <td>
                     <time dateTime={r.startDate.toISOString()}>{dateFormat.format(r.startDate)}</time>
                   </td>
-                  <td className="py-3 pr-4">{r.requester.name}</td>
-                  <td className="py-3">
+                  <td>{r.requester.name}</td>
+                  <td>
                     <StatusBadge status={r.status} />
                   </td>
                 </tr>

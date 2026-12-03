@@ -7,14 +7,16 @@ import { requireUser } from "@/lib/dal";
 import { ROLE_INFO } from "@/lib/roles";
 import { REQUEST_STATUS_INFO } from "@/components/status-badge";
 import type { RequestStatus } from "@/generated/prisma/enums";
+import { resetDemo } from "@/app/actions/auth";
 
 export const metadata: Metadata = { title: "Tableau de bord – Jour 1 – Dernier jour" };
 
+const dayFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" });
 const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" });
 
 async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
   const user = await requireUser();
-  const { refus } = await searchParams;
+  const { refus, reset } = await searchParams;
 
   // Les rôles qui traitent les demandes voient un résumé par statut.
   const seesRequests = user.role === "HR" || user.role === "ADMIN" || user.role === "IT";
@@ -23,6 +25,19 @@ async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
     : [];
   const countFor = (status: RequestStatus) =>
     counts.find((c) => c.status === status)?._count ?? 0;
+
+  // Collaborateur : progression de l'accueil et éventuel départ planifié.
+  const employee =
+    user.role === "EMPLOYEE"
+      ? await prisma.user.findUnique({
+          where: { id: user.id },
+          select: {
+            onboardingSteps: true,
+            onboardingCompletedAt: true,
+            closure: { select: { status: true, closeAt: true, deleteAt: true } },
+          },
+        })
+      : null;
 
   const notifications = await prisma.notification.findMany({
     where: { userId: user.id },
@@ -44,6 +59,42 @@ async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
       <p className="text-sm font-medium text-primary">{ROLE_INFO[user.role].label}</p>
       <h1 className="mt-1 text-3xl font-bold">Bonjour {user.name}</h1>
       <p className="mt-2 text-muted">{ROLE_INFO[user.role].description}</p>
+
+      {employee?.closure?.status === "SCHEDULED" && (
+        <section
+          aria-labelledby="departure-title"
+          className="mt-8 rounded-lg border-2 border-amber-500 bg-amber-50 p-6 text-amber-950"
+        >
+          <h2 id="departure-title" className="text-xl font-semibold">
+            Votre départ est planifié
+          </h2>
+          <p className="mt-2">
+            Votre compte sera fermé le{" "}
+            <strong>{dayFormat.format(employee.closure.closeAt)}</strong>. Pensez à sauvegarder vos
+            documents personnels et à transmettre vos dossiers. Vos données seront supprimées
+            définitivement le {dayFormat.format(employee.closure.deleteAt)}.
+          </p>
+        </section>
+      )}
+
+      {employee && employee.closure?.status !== "SCHEDULED" && (
+        <section aria-labelledby="welcome-title" className="mt-8 rounded-lg border border-border p-6">
+          <h2 id="welcome-title" className="text-xl font-semibold">
+            Mon parcours d&apos;accueil
+          </h2>
+          <p className="mt-2 text-muted">
+            {employee.onboardingCompletedAt
+              ? "Terminé. Bienvenue dans l'équipe !"
+              : `${employee.onboardingSteps.length} étape${employee.onboardingSteps.length > 1 ? "s" : ""} terminée${employee.onboardingSteps.length > 1 ? "s" : ""} sur 5.`}
+          </p>
+          <Link
+            href="/onboarding"
+            className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+          >
+            {employee.onboardingCompletedAt ? "Revoir mon parcours" : "Continuer mon parcours"}
+          </Link>
+        </section>
+      )}
 
       {seesRequests && (
         <section aria-labelledby="requests-title" className="mt-10">
@@ -95,7 +146,7 @@ async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
             {notifications.map((n) => (
               <li key={n.id} className="rounded-lg border border-border p-4">
                 <p className="font-medium">
-                  {n.link?.startsWith("/demandes") ? (
+                  {n.link && /^\/(demandes|departs|onboarding)/.test(n.link) ? (
                     <Link href={n.link} className="text-primary underline underline-offset-2">
                       {n.title}
                     </Link>
@@ -113,6 +164,35 @@ async function DashboardPageContent({ searchParams }: PageProps<"/dashboard">) {
           </ul>
         )}
       </section>
+
+      {user.role === "ADMIN" && (
+        <section aria-labelledby="demo-title" className="mt-10 rounded-lg border border-border p-6">
+          <h2 id="demo-title" className="text-xl font-semibold">
+            Démonstration
+          </h2>
+          <p className="mt-2 text-muted">
+            Recrée les comptes et les scénarios de démonstration (demandes, accueil, départs à
+            chaque étape). Toutes les données actuelles seront remplacées.
+          </p>
+          <form action={resetDemo} className="mt-4 space-y-3">
+            {reset === "confirm" && (
+              <p role="alert" className="font-medium text-red-800">
+                Cochez la case de confirmation pour réinitialiser.
+              </p>
+            )}
+            <div className="flex items-center gap-2">
+              <input type="checkbox" id="confirm" name="confirm" className="h-5 w-5" />
+              <label htmlFor="confirm">Je confirme vouloir remplacer toutes les données</label>
+            </div>
+            <button
+              type="submit"
+              className="rounded-md border-2 border-red-700 px-4 py-2 font-medium text-red-800 hover:bg-red-50"
+            >
+              Réinitialiser la démo
+            </button>
+          </form>
+        </section>
+      )}
     </div>
   );
 }

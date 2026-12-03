@@ -29,7 +29,10 @@ export const getCurrentUser = cache(async () => {
 /** Exige un utilisateur connecté, éventuellement avec un des rôles donnés. */
 export async function requireUser(roles?: Role[]) {
   const user = await getCurrentUser();
-  if (!user) redirect("/login");
+  if (!user) {
+    // Session encore présente mais compte fermé : on l'explique sur /login.
+    redirect((await readSession()) ? "/login?ferme=1" : "/login");
+  }
   if (roles && !roles.includes(user.role)) redirect("/dashboard?refus=1");
   return user;
 }

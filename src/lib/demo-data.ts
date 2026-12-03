@@ -1,4 +1,6 @@
 import type { PrismaClient } from "../generated/prisma/client";
+import type { RetentionPolicy } from "../generated/prisma/enums";
+import { computeDeadlines } from "./lifecycle";
 
 /**
  * Données de démonstration : un compte par rôle, des demandes dans
@@ -131,8 +133,7 @@ export async function resetDemoData(prisma: PrismaClient) {
       scheduledById: hr.id,
       closeAt,
       retention: "STANDARD",
-      deleteAt: new Date(closeAt.getTime() + 30 * DAY),
-      mailboxWatchUntil: new Date(closeAt.getTime() + 30 * DAY),
+      ...computeDeadlines(closeAt, "STANDARD"),
       reason: "Fin de contrat",
     },
   });
@@ -144,4 +145,84 @@ export async function resetDemoData(prisma: PrismaClient) {
       body: `Le compte de ${leaving.name} sera fermé dans 7 jours.`,
     },
   });
+
+  // --- Un nouvel arrivant à mi-parcours de son accueil ---
+  const newcomer = await prisma.user.create({
+    data: {
+      name: "Yanis Nouveau",
+      email: "yanis@demo.fr",
+      role: "EMPLOYEE",
+      department: "Ingénierie",
+      jobTitle: "Développeur",
+      managerId: manager.id,
+      onboardingSteps: ["login", "mfa"],
+    },
+  });
+  await prisma.accountRequest.create({
+    data: {
+      fullName: newcomer.name,
+      email: newcomer.email,
+      jobTitle: "Développeur",
+      department: "Ingénierie",
+      startDate: inDays(-2),
+      equipment: ["Ordinateur portable", "Écran", "Badge d'accès"],
+      status: "APPROVED",
+      requesterId: hr.id,
+      managerId: manager.id,
+      reviewerId: admin.id,
+      createdUserId: newcomer.id,
+      events: {
+        create: [
+          { toStatus: "SUBMITTED", actorId: hr.id, createdAt: inDays(-6) },
+          { fromStatus: "SUBMITTED", toStatus: "IN_REVIEW", actorId: admin.id, createdAt: inDays(-5) },
+          { fromStatus: "IN_REVIEW", toStatus: "APPROVED", actorId: admin.id, createdAt: inDays(-4) },
+        ],
+      },
+    },
+  });
+
+  // --- Des départs à chaque étape, pour démontrer les échéances automatiques ---
+  // (le bouton « Exécuter les échéances maintenant » de l'admin les traite)
+  const departures: {
+    name: string;
+    email: string;
+    status: "CLOSURE_SCHEDULED" | "CLOSED";
+    closeIn: number;
+    retention: RetentionPolicy;
+    reason: string;
+  }[] = [
+    // Fermeture dans 2 jours : le rappel avant fermeture est dû.
+    { name: "Bruno Bientôt", email: "bruno@demo.fr", status: "CLOSURE_SCHEDULED", closeIn: 2, retention: "STANDARD", reason: "Démission" },
+    // Fermé il y a 25 jours, suppression dans 5 jours : le rappel avant suppression est dû.
+    { name: "Claire Ancienne", email: "claire@demo.fr", status: "CLOSED", closeIn: -25, retention: "STANDARD", reason: "Fin de mission" },
+    // Fermé il y a 31 jours : la conservation est terminée, les données doivent être supprimées.
+    { name: "Denis Expiré", email: "denis@demo.fr", status: "CLOSED", closeIn: -31, retention: "STANDARD", reason: "Retraite" },
+  ];
+  for (const d of departures) {
+    const person = await prisma.user.create({
+      data: {
+        name: d.name,
+        email: d.email,
+        role: "EMPLOYEE",
+        status: d.status,
+        department: "Ingénierie",
+        jobTitle: "Technicien",
+        managerId: manager.id,
+        onboardingCompletedAt: inDays(-500),
+      },
+    });
+    const close = inDays(d.closeIn);
+    await prisma.closure.create({
+      data: {
+        userId: person.id,
+        scheduledById: hr.id,
+        closeAt: close,
+        retention: d.retention,
+        ...computeDeadlines(close, d.retention),
+        status: d.status === "CLOSED" ? "CLOSED" : "SCHEDULED",
+        reminderSentAt: d.status === "CLOSED" ? inDays(d.closeIn - 3) : null,
+        reason: d.reason,
+      },
+    });
+  }
 }

@@ -20,10 +20,18 @@ export async function SiteHeader() {
 
         {user && (
           <NavLinks
-            links={[
-              { href: "/dashboard", label: "Tableau de bord" },
-              { href: "/demandes", label: "Demandes" },
-            ]}
+            links={
+              user.role === "EMPLOYEE"
+                ? [
+                    { href: "/dashboard", label: "Tableau de bord" },
+                    { href: "/onboarding", label: "Mon accueil" },
+                  ]
+                : [
+                    { href: "/dashboard", label: "Tableau de bord" },
+                    { href: "/demandes", label: "Demandes" },
+                    { href: "/departs", label: "Départs" },
+                  ]
+            }
           />
         )}
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Brand } from "@/components/brand";
+import { Suspense } from "react";
+import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,16 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#contenu" className="skip-link">
           Aller au contenu principal
         </a>
-        <header className="border-b border-border">
-          <nav
-            aria-label="Navigation principale"
-            className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3"
-          >
-            <Link href="/" className="font-semibold">
-              <Brand />
-            </Link>
-          </nav>
-        </header>
+        <Suspense fallback={<SiteHeaderFallback />}>
+          <SiteHeader />
+        </Suspense>
         <main id="contenu" tabIndex={-1} className="flex-1">
           {children}
         </main>

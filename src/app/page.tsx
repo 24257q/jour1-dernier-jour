@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const steps = [
   {
     title: "Demande",
@@ -28,6 +30,12 @@ export default function Home() {
         utilisateur, de la demande d&apos;accès jusqu&apos;à la fermeture, avec
         chaque acteur (RH, IT, manager, administrateur) au bon moment.
       </p>
+      <Link
+        href="/login"
+        className="mt-6 inline-block rounded-md bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90"
+      >
+        Essayer la démonstration
+      </Link>
 
       <h2 className="mt-12 text-2xl font-semibold">Les étapes</h2>
       <ol className="mt-6 grid gap-4 sm:grid-cols-2">

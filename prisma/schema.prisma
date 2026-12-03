@@ -156,8 +156,12 @@ model Closure {
 /// Notifications in-app (récapitulatifs, rappels, changements d'état).
 model Notification {
   id        String    @id @default(cuid())
-  title     String
-  body      String
+  // Notification traduite à l'affichage : un type (kind) et ses paramètres.
+  // title / body ne servent qu'aux anciennes notifications, déjà rédigées.
+  kind      String?
+  params    Json?
+  title     String    @default("")
+  body      String    @default("")
   link      String?
   readAt    DateTime?
   createdAt DateTime  @default(now())

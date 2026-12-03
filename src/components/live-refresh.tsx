@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useI18n } from "@/i18n/client";
 
 /**
  * Suivi en temps réel : relit les données du serveur toutes les quelques
  * secondes, uniquement quand l'onglet est visible. Les zones `aria-live` de
  * la page annoncent les changements aux lecteurs d'écran.
- * WCAG 2.2.2 (Mettre en pause, arrêter, masquer) : l'utilisateur peut
- * suspendre la mise à jour automatique.
+ * WCAG 2.2.2 : l'utilisateur peut suspendre la mise à jour automatique.
  */
 export function LiveRefresh({ intervalMs = 5000 }: { intervalMs?: number }) {
   const router = useRouter();
+  const { dict, format } = useI18n();
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -28,21 +29,23 @@ export function LiveRefresh({ intervalMs = 5000 }: { intervalMs?: number }) {
   }, [router, intervalMs, paused]);
 
   return (
-    <p className="flex flex-wrap items-center gap-3 text-sm text-muted">
-      <span>
-        {paused
-          ? "Mise à jour automatique suspendue."
-          : `Mise à jour automatique toutes les ${intervalMs / 1000} secondes.`}
+    <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
+      <span className="inline-flex items-center gap-2">
+        <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
+          {!paused && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />}
+          <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${paused ? "bg-line-strong" : "bg-brand"}`} />
+        </span>
+        {paused ? dict.live.off : format(dict.live.on, { s: intervalMs / 1000 })}
       </span>
       <button
         type="button"
         aria-pressed={paused}
         onClick={() => setPaused((p) => !p)}
-        className="btn btn-secondary btn-sm !min-h-8"
+        className="rounded-full border border-line-strong bg-surface px-3 py-1 text-[0.8125rem] font-semibold text-ink hover:border-ink"
       >
-        {paused ? "Reprendre" : "Suspendre"}
-        <span className="sr-only"> la mise à jour automatique</span>
+        {paused ? dict.live.resume : dict.live.pause}
+        <span className="sr-only"> {dict.live.srSuffix}</span>
       </button>
-    </p>
+    </div>
   );
 }

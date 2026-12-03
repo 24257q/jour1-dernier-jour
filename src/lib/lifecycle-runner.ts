@@ -9,7 +9,6 @@ import { lifecycleSteps, type LifecycleStep } from "@/lib/lifecycle";
  * administrateur. Idempotent : chaque étape n'est faite qu'une fois.
  */
 
-const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" });
 
 export type LifecycleReport = { name: string; step: LifecycleStep }[];
 
@@ -39,13 +38,13 @@ export async function runLifecycle(now = new Date()): Promise<LifecycleReport> {
           case "CLOSE_REMINDER":
             await tx.closure.update({ where: { id: closure.id }, data: { reminderSentAt: now } });
             await notify(tx, [...it, closure.user.managerId], {
-              title: `Rappel : fermeture du compte de ${name}`,
-              body: `Le compte sera fermé le ${dateFormat.format(closure.closeAt)}. Pensez à récupérer le matériel et à transférer les dossiers.`,
+              kind: "closeReminder",
+              params: { name, closeAt: closure.closeAt.toISOString() },
               link,
             });
             await notify(tx, [closure.userId], {
-              title: "Votre compte va bientôt être fermé",
-              body: `Fermeture le ${dateFormat.format(closure.closeAt)}. Sauvegardez vos documents personnels avant cette date.`,
+              kind: "myCloseReminder",
+              params: { closeAt: closure.closeAt.toISOString() },
             });
             break;
 
@@ -53,8 +52,12 @@ export async function runLifecycle(now = new Date()): Promise<LifecycleReport> {
             await tx.closure.update({ where: { id: closure.id }, data: { status: "CLOSED" } });
             await tx.user.update({ where: { id: closure.userId }, data: { status: "CLOSED" } });
             await notify(tx, [...it, ...hr, closure.user.managerId], {
-              title: `Compte fermé : ${name}`,
-              body: `L'accès est coupé. La boîte mail reste surveillée jusqu'au ${dateFormat.format(closure.mailboxWatchUntil)}, puis les données seront supprimées le ${dateFormat.format(closure.deleteAt)}.`,
+              kind: "accountClosed",
+              params: {
+                name,
+                watchUntil: closure.mailboxWatchUntil.toISOString(),
+                deleteAt: closure.deleteAt.toISOString(),
+              },
               link,
             });
             break;
@@ -62,8 +65,8 @@ export async function runLifecycle(now = new Date()): Promise<LifecycleReport> {
           case "DELETE_REMINDER":
             await tx.closure.update({ where: { id: closure.id }, data: { deletionReminderSentAt: now } });
             await notify(tx, [...it, ...hr, closure.user.managerId], {
-              title: `Suppression prochaine des données de ${name}`,
-              body: `Les données seront définitivement supprimées le ${dateFormat.format(closure.deleteAt)}. Dernière chance pour récupérer un document utile.`,
+              kind: "deleteReminder",
+              params: { name, deleteAt: closure.deleteAt.toISOString() },
               link,
             });
             break;
@@ -75,9 +78,9 @@ export async function runLifecycle(now = new Date()): Promise<LifecycleReport> {
               data: { status: "DELETED", reason: null },
             });
             await notify(tx, [...it, ...hr, closure.user.managerId], {
-              title: "Données supprimées",
               // Volontairement sans le nom : il vient d'être effacé.
-              body: `Les données personnelles du compte fermé le ${dateFormat.format(closure.closeAt)} ont été supprimées, conformément à la durée de conservation choisie.`,
+              kind: "dataDeleted",
+              params: { closeAt: closure.closeAt.toISOString() },
               link,
             });
             break;

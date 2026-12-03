@@ -7,8 +7,8 @@ import { requireUser } from "@/lib/dal";
 import { notify } from "@/lib/requests";
 import { computeDeadlines } from "@/lib/lifecycle";
 import { runLifecycle } from "@/lib/lifecycle-runner";
+import type { Msg } from "@/i18n/translate";
 
-const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" });
 
 // ---------------------------------------------------------------------------
 // Onboarding : cocher / décocher une étape (collaborateur)
@@ -37,10 +37,7 @@ export async function toggleOnboardingStep(formData: FormData) {
       },
     });
     if (finished && !current.onboardingCompletedAt) {
-      await notify(tx, [current.managerId], {
-        title: `Accueil terminé : ${user.name}`,
-        body: `${user.name} a terminé toutes les étapes de son parcours d'accueil.`,
-      });
+      await notify(tx, [current.managerId], { kind: "onboardingDone", params: { name: user.name } });
     }
   });
 
@@ -52,16 +49,16 @@ export async function toggleOnboardingStep(formData: FormData) {
 // ---------------------------------------------------------------------------
 
 const DepartureSchema = z.object({
-  userId: z.string().min(1, "Choisissez le collaborateur."),
-  closeAt: z.iso.date("Indiquez une date de fermeture valide."),
-  retention: z.enum(["STANDARD", "LONG"], "Choisissez une durée de conservation."),
-  reason: z.string().trim().max(500, "500 caractères maximum.").optional(),
+  userId: z.string().min(1, "errors.employee"),
+  closeAt: z.iso.date("errors.closeAt"),
+  retention: z.enum(["STANDARD", "LONG"], "errors.retentionChoice"),
+  reason: z.string().trim().max(200, "errors.reasonMax").optional(),
 });
 
 export type DepartureFormState = {
   errors?: Partial<Record<keyof z.infer<typeof DepartureSchema>, string[]>>;
   message?: string;
-  success?: string;
+  success?: Msg;
 };
 
 export async function scheduleDeparture(
@@ -77,7 +74,7 @@ export async function scheduleDeparture(
     reason: String(formData.get("reason") ?? "") || undefined,
   });
   if (!parsed.success) {
-    return { errors: z.flattenError(parsed.error).fieldErrors, message: "Le formulaire contient des erreurs." };
+    return { errors: z.flattenError(parsed.error).fieldErrors, message: "common.errorsTitle" };
   }
   const data = parsed.data;
 
@@ -85,7 +82,7 @@ export async function scheduleDeparture(
   const closeAt = new Date(`${data.closeAt}T00:00:00Z`);
   const today = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z");
   if (closeAt < today) {
-    return { errors: { closeAt: ["La date ne peut pas être dans le passé."] }, message: "Le formulaire contient des erreurs." };
+    return { errors: { closeAt: ["errors.closePast"] }, message: "common.errorsTitle" };
   }
 
   const employee = await prisma.user.findFirst({
@@ -93,7 +90,7 @@ export async function scheduleDeparture(
     select: { id: true, name: true, managerId: true, closure: { select: { status: true } } },
   });
   if (!employee || (employee.closure && employee.closure.status !== "CANCELLED")) {
-    return { errors: { userId: ["Ce collaborateur n'est pas disponible pour un départ."] }, message: "Le formulaire contient des erreurs." };
+    return { errors: { userId: ["errors.employeeUnavailable"] }, message: "common.errorsTitle" };
   }
 
   const { deleteAt, mailboxWatchUntil } = computeDeadlines(closeAt, data.retention);
@@ -119,18 +116,18 @@ export async function scheduleDeparture(
     });
     await tx.user.update({ where: { id: employee.id }, data: { status: "CLOSURE_SCHEDULED" } });
     await notify(tx, [employee.managerId, ...it.map((u) => u.id)], {
-      title: `Départ planifié : ${employee.name}`,
-      body: `Fermeture du compte le ${dateFormat.format(closeAt)}, suppression des données le ${dateFormat.format(deleteAt)}.`,
+      kind: "departureScheduled",
+      params: { name: employee.name, closeAt: closeAt.toISOString(), deleteAt: deleteAt.toISOString() },
       link: "/departs",
     });
     await notify(tx, [employee.id], {
-      title: "Votre départ est planifié",
-      body: `Votre compte sera fermé le ${dateFormat.format(closeAt)}. Vous recevrez un rappel quelques jours avant.`,
+      kind: "myDeparture",
+      params: { closeAt: closeAt.toISOString() },
     });
   });
 
   revalidatePath("/", "layout");
-  return { success: `Départ de ${employee.name} planifié pour le ${dateFormat.format(closeAt)}.` };
+  return { success: { k: "errors.departurePlanned", p: { name: employee.name, date: closeAt.toISOString() } } };
 }
 
 export async function cancelDeparture(formData: FormData) {
@@ -146,8 +143,8 @@ export async function cancelDeparture(formData: FormData) {
     await tx.closure.update({ where: { id: closure.id }, data: { status: "CANCELLED" } });
     await tx.user.update({ where: { id: closure.userId }, data: { status: "ACTIVE" } });
     await notify(tx, [closure.user.managerId, closure.userId], {
-      title: `Départ annulé : ${closure.user.name}`,
-      body: "Le compte reste actif.",
+      kind: "departureCancelled",
+      params: { name: closure.user.name },
       link: "/departs",
     });
   });

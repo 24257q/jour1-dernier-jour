@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import type { FormState } from "@/app/actions/auth";
 import { Field } from "@/components/field";
+import { useI18n } from "@/i18n/client";
 
 /** Formulaire « nouveau mot de passe » (activation ou changement). */
 export function PasswordForm({
@@ -16,6 +17,8 @@ export function PasswordForm({
   askCurrent?: boolean;
   submitLabel: string;
 }) {
+  const i18n = useI18n();
+  const d = i18n.dict;
   const [state, action, pending] = useActionState<FormState, FormData>(serverAction, {});
   const msgRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -34,29 +37,29 @@ export function PasswordForm({
           role={state.error ? "alert" : "status"}
           className={`alert ${state.error ? "alert-danger" : "alert-ok"}`}
         >
-          {state.error ?? state.success}
+          {i18n.msg(state.error ?? state.success)}
         </div>
       )}
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       {askCurrent && (
-        <Field id="current" label="Mot de passe actuel" required errors={state.fieldErrors?.current}>
+        <Field id="current" label={d.password.current} required errors={state.fieldErrors?.current}>
           {(p) => <input {...p} type="password" autoComplete="current-password" />}
         </Field>
       )}
       <Field
         id="password"
-        label={askCurrent ? "Nouveau mot de passe" : "Mot de passe"}
-        hint="10 caractères minimum. Une phrase facile à retenir fait un bon mot de passe."
+        label={askCurrent ? d.password.new : d.password.choose}
+        hint={d.password.hint}
         required
         errors={state.fieldErrors?.password}
       >
         {(p) => <input {...p} type="password" autoComplete="new-password" />}
       </Field>
-      <Field id="confirm" label="Confirmer le mot de passe" required errors={state.fieldErrors?.confirm}>
+      <Field id="confirm" label={d.password.confirm} required errors={state.fieldErrors?.confirm}>
         {(p) => <input {...p} type="password" autoComplete="new-password" />}
       </Field>
-      <button type="submit" disabled={pending} className="btn btn-primary">
-        {pending ? "Enregistrement…" : submitLabel}
+      <button type="submit" disabled={pending} className="btn btn-primary w-full sm:w-auto">
+        {pending ? d.common.saving : submitLabel}
       </button>
     </form>
   );

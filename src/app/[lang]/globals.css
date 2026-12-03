@@ -1,0 +1,489 @@
+@import "tailwindcss";
+
+/*
+ * Identité visuelle : l'univers de FläktGroup (l'air, les conduits, le flux).
+ * Une encre pétrole profonde, un vert d'eau pour agir, une brume claire en
+ * fond, et un jaune « signal » réservé à ce qui demande l'attention (étape
+ * actuelle, focus clavier). Tous les couples texte / fond respectent WCAG AA.
+ */
+:root {
+  --mist: #f3f6f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --ink: #0b1f26;
+  --ink-soft: #475a60; /* 7:1 sur blanc */
+  --line: #dfe7e4;
+  --line-strong: #6f8287; /* contour de champ : 3,9:1 (WCAG 1.4.11) */
+  --brand: #0f766e; /* 5,5:1 sur blanc */
+  --brand-strong: #0b5c56;
+  --brand-soft: #e2f3ef;
+  --aqua: #5eead4; /* uniquement sur fond sombre */
+  --signal: #f5c042;
+  --danger: #b42318;
+  --danger-soft: #fef1f0;
+  --warn-ink: #774b00;
+  --warn-soft: #fff5d6;
+  --info-ink: #1d4e89;
+  --info-soft: #e9f1fc;
+  --shadow: 0 1px 2px rgb(11 31 38 / 0.04), 0 12px 32px -16px rgb(11 31 38 / 0.18);
+}
+
+@theme inline {
+  --color-mist: var(--mist);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-aqua: var(--aqua);
+  --color-signal: var(--signal);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+  --font-sans: var(--font-readex);
+  --shadow-soft: var(--shadow);
+}
+
+@layer base {
+  html {
+    background: var(--mist);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-readex), "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  /* Interlettrage serré seulement pour l'alphabet latin : il casserait les liaisons arabes. */
+  :lang(fr) :is(h1, h2, .tracking-display),
+  :lang(en) :is(h1, h2, .tracking-display) {
+    letter-spacing: -0.025em;
+  }
+  [dir="rtl"] body {
+    line-height: 1.75;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Champs de formulaire : un seul style, partout. */
+  input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.375rem;
+    padding: 0.7rem 0.875rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    color: var(--ink);
+    transition: border-color 120ms, box-shadow 120ms;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="hidden"]):hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--ink);
+  }
+  input[aria-invalid="true"],
+  select[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border: 2px solid var(--danger);
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--brand);
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+  }
+  label,
+  legend {
+    font-weight: 500;
+  }
+  ::selection {
+    background: var(--signal);
+    color: var(--ink);
+  }
+}
+
+/* Focus clavier : contour encre et halo jaune, visible sur tous les fonds. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--signal);
+}
+.on-dark :focus-visible {
+  outline-color: var(--signal);
+  box-shadow: none;
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: 1.25rem;
+  }
+  .page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding: 2.25rem 1.25rem 5rem;
+  }
+  .page-narrow {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 48rem;
+    padding: 2.25rem 1.25rem 5rem;
+  }
+  .eyebrow {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+  .page-title {
+    font-size: clamp(1.875rem, 3.6vw, 2.625rem);
+    font-weight: 700;
+  }
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .lede {
+    margin-top: 0.625rem;
+    max-width: 42rem;
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+
+  /* Carte : surface blanche, trait fin, ombre très douce. */
+  .card {
+    /* relative : garde les textes « sr-only » des tableaux dans la zone défilante */
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card-pad {
+    padding: 1.5rem;
+  }
+  @media (min-width: 40rem) {
+    .card-pad {
+      padding: 1.75rem 2rem;
+    }
+  }
+
+  /* Boutons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    border: 1.5px solid transparent;
+    transition: background-color 140ms, border-color 140ms, transform 140ms, box-shadow 140ms;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.65;
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.15) inset, 0 6px 16px -8px rgb(15 118 110 / 0.7);
+  }
+  .btn-primary:hover {
+    background: var(--brand-strong);
+  }
+  .btn-secondary {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    background: var(--surface-2);
+  }
+  .btn-signal {
+    background: var(--signal);
+    color: var(--ink);
+  }
+  .btn-signal:hover {
+    background: #f8cf6a;
+  }
+  .btn-danger {
+    background: var(--surface);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .btn-danger:hover {
+    background: var(--danger-soft);
+  }
+
+  .link {
+    color: var(--brand);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+    color: var(--brand-strong);
+  }
+
+  /* Messages */
+  .alert {
+    border-radius: 12px;
+    border: 1px solid;
+    border-inline-start-width: 5px;
+    padding: 0.875rem 1rem;
+  }
+  .alert-danger {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: #7a1a12;
+  }
+  .alert-warn {
+    background: var(--warn-soft);
+    border-color: #d9a21c;
+    color: var(--warn-ink);
+  }
+  .alert-ok {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+    color: var(--brand-strong);
+  }
+
+  /* Tableaux de données */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+  .data-table thead th {
+    padding: 0.8rem 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+    text-align: start;
+  }
+  .data-table tbody th,
+  .data-table tbody td {
+    padding: 0.95rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    text-align: start;
+  }
+  .data-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .data-table tbody tr {
+    transition: background-color 120ms;
+  }
+  .data-table tbody tr:hover {
+    background: #f6f9f8;
+  }
+  @media (max-width: 30rem) {
+    .data-table thead th,
+    .data-table tbody th,
+    .data-table tbody td {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  /* Pastilles d'état : le texte porte le sens, la couleur l'accompagne. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .badge::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .badge-neutral {
+    background: #eef2f2;
+    color: #33454b;
+    border-color: #a9b6b9;
+  }
+  .badge-info {
+    background: var(--info-soft);
+    color: var(--info-ink);
+    border-color: #8db0dc;
+  }
+  .badge-warn {
+    background: var(--warn-soft);
+    color: var(--warn-ink);
+    border-color: #d9a21c;
+  }
+  .badge-ok {
+    background: var(--brand-soft);
+    color: var(--brand-strong);
+    border-color: #6fb8ae;
+  }
+  .badge-danger {
+    background: var(--danger-soft);
+    color: #8f1d14;
+    border-color: #e59a92;
+  }
+
+  /* Avatar à initiales */
+  .avatar {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-strong);
+    font-weight: 600;
+    font-size: 0.8125rem;
+  }
+
+  /* Fond sombre de la marque, avec de légers courants d'air. */
+  .surface-ink {
+    background-color: var(--ink);
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(20 184 166 / 0.28), transparent 60%),
+      radial-gradient(40rem 24rem at -10% 110%, rgb(245 192 66 / 0.12), transparent 60%);
+    color: #fff;
+  }
+  [dir="rtl"] .surface-ink {
+    background-image:
+      radial-gradient(60rem 30rem at 15% -10%, rgb(20 184 166 / 0.28), transparent 60%),
+      radial-gradient(40rem 24rem at 110% 110%, rgb(245 192 66 / 0.12), transparent 60%);
+  }
+}
+
+/* Lien d'évitement : caché jusqu'au focus clavier */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: -4rem;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  background: var(--signal);
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Courants d'air de la page d'accueil : un tracé qui défile lentement. */
+@keyframes airflow {
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+.airflow path {
+  stroke-dasharray: 6 18;
+  animation: airflow 14s linear infinite;
+}
+.airflow path:nth-child(2n) {
+  animation-duration: 20s;
+}
+.airflow path:nth-child(3n) {
+  animation-duration: 26s;
+}
+
+/* « Ligne de vie » : le parcours se dessine une seule fois au chargement. */
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.lifeline-draw {
+  transform-origin: left center;
+  animation: draw-line 1.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+[dir="rtl"] .lifeline-draw {
+  transform-origin: right center;
+}
+.lifeline-stop {
+  animation: pop-in 0.35s ease-out both;
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

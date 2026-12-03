@@ -13,7 +13,6 @@ import {
   nextStatus,
   type RequestAction,
 } from "@/lib/workflow";
-import { REQUEST_STATUS_INFO } from "@/components/status-badge";
 import { EQUIPMENT_OPTIONS } from "@/lib/equipment";
 
 // ---------------------------------------------------------------------------
@@ -21,14 +20,15 @@ import { EQUIPMENT_OPTIONS } from "@/lib/equipment";
 // ---------------------------------------------------------------------------
 
 const RequestSchema = z.object({
-  fullName: z.string().trim().min(2, "Indiquez le nom complet (2 caractères minimum)."),
-  email: z.email("Indiquez une adresse e-mail valide.").trim().toLowerCase(),
-  jobTitle: z.string().trim().min(2, "Indiquez le poste."),
-  department: z.string().trim().min(2, "Indiquez le service."),
-  startDate: z.iso.date("Indiquez une date d'arrivée valide."),
-  managerId: z.string().min(1, "Choisissez le manager."),
+  // Les messages sont des clés de traduction (dictionnaire « errors »).
+  fullName: z.string().trim().min(2, "errors.fullName"),
+  email: z.email("errors.email").trim().toLowerCase(),
+  jobTitle: z.string().trim().min(2, "errors.jobTitle"),
+  department: z.string().trim().min(2, "errors.department"),
+  startDate: z.iso.date("errors.startDate"),
+  managerId: z.string().min(1, "errors.managerId"),
   equipment: z.array(z.enum(EQUIPMENT_OPTIONS)),
-  comment: z.string().trim().max(1000, "1000 caractères maximum.").optional(),
+  comment: z.string().trim().max(1000, "errors.commentMax").optional(),
 });
 
 export type RequestFormState = {
@@ -58,7 +58,7 @@ export async function createRequest(
   if (!parsed.success) {
     return {
       errors: z.flattenError(parsed.error).fieldErrors,
-      message: "Le formulaire contient des erreurs.",
+      message: "common.errorsTitle",
       values: { ...raw, comment: raw.comment ?? "" },
     };
   }
@@ -70,15 +70,15 @@ export async function createRequest(
   ]);
   if (existingUser) {
     return {
-      errors: { email: ["Un compte existe déjà avec cette adresse."] },
-      message: "Le formulaire contient des erreurs.",
+      errors: { email: ["errors.emailTaken"] },
+      message: "common.errorsTitle",
       values: { ...raw, comment: raw.comment ?? "" },
     };
   }
   if (!manager) {
     return {
-      errors: { managerId: ["Ce manager n'existe pas."] },
-      message: "Le formulaire contient des erreurs.",
+      errors: { managerId: ["errors.managerUnknown"] },
+      message: "common.errorsTitle",
       values: { ...raw, comment: raw.comment ?? "" },
     };
   }
@@ -100,8 +100,8 @@ export async function createRequest(
     });
     const admins = await tx.user.findMany({ where: { role: "ADMIN" }, select: { id: true } });
     await notify(tx, [...admins.map((a) => a.id), data.managerId], {
-      title: "Nouvelle demande de compte",
-      body: `${user.name} demande un compte pour ${data.fullName} (${data.jobTitle}).`,
+      kind: "requestCreated",
+      params: { actor: user.name, name: data.fullName, job: data.jobTitle },
       link: `/demandes/${created.id}`,
     });
     return created;
@@ -127,13 +127,13 @@ export async function transitionRequest(
   const note = String(formData.get("note") ?? "").trim();
 
   const request = await prisma.accountRequest.findUnique({ where: { id: requestId } });
-  if (!request) return { error: "Demande introuvable." };
+  if (!request) return { error: "errors.requestMissing" };
 
   if (!canPerform(action, request.status, user.role)) {
-    return { error: "Cette action n'est pas possible dans l'état actuel de la demande." };
+    return { error: "errors.actionImpossible" };
   }
   if (ACTIONS_REQUIRING_NOTE.includes(action) && note.length < 3) {
-    return { error: "Indiquez le motif (3 caractères minimum)." };
+    return { error: "errors.noteRequired" };
   }
 
   const to = nextStatus(action);
@@ -186,41 +186,39 @@ export async function transitionRequest(
           data: { createdUserId: employee.id },
         });
 
-        const startDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" }).format(
-          request.startDate,
-        );
-        const equipment = request.equipment.length
-          ? request.equipment.join(", ")
-          : "aucun matériel demandé";
+        const start = request.startDate.toISOString();
 
         // Récapitulatif d'activation envoyé aux personnes concernées.
         await notify(tx, stakeholders, {
-          title: `Compte créé : ${request.fullName}`,
-          body: `Identifiant : ${request.email}. Accès : espace collaborateur, service ${request.department}. Matériel : ${equipment}. Arrivée le ${startDate}. Le lien d'activation est sur la page de la demande.`,
+          kind: "accountCreated",
+          params: {
+            name: request.fullName,
+            email: request.email,
+            department: request.department,
+            equipment: request.equipment,
+            start,
+          },
           link,
         });
         await notify(tx, [employee.id], {
-          title: "Bienvenue ! Votre compte est actif",
-          body: `Identifiant : ${request.email}. Prochaine étape : suivez votre parcours d'accueil. Arrivée prévue le ${startDate}.`,
+          kind: "welcome",
+          params: { email: request.email, start },
           link: "/onboarding",
         });
       } else {
-        const label = REQUEST_STATUS_INFO[to].label.toLowerCase();
         await notify(tx, stakeholders, {
-          title: `Demande ${label} : ${request.fullName}`,
-          body: note
-            ? `${user.name} : « ${note} »`
-            : `${user.name} a fait passer la demande à l'état « ${label} ».`,
+          kind: note ? "requestStatusNote" : "requestStatus",
+          params: { status: to, name: request.fullName, actor: user.name, note },
           link,
         });
       }
     });
   } catch (e) {
     if (e instanceof Error && e.message === "CONFLICT") {
-      return { error: "La demande a été modifiée par quelqu'un d'autre. La page a été mise à jour." };
+      return { error: "errors.conflict" };
     }
     if (e instanceof Error && "code" in e && e.code === "P2002") {
-      return { error: "Un compte existe déjà avec cette adresse e-mail." };
+      return { error: "errors.emailTaken" };
     }
     throw e;
   }

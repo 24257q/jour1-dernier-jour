@@ -156,8 +156,13 @@ export async function resetDemoData(prisma: PrismaClient) {
   await prisma.notification.create({
     data: {
       userId: manager.id,
-      title: "Départ planifié",
-      body: `Le compte de ${leaving.name} sera fermé dans 7 jours.`,
+      kind: "departureScheduled",
+      params: {
+        name: leaving.name,
+        closeAt: closeAt.toISOString(),
+        deleteAt: computeDeadlines(closeAt, "STANDARD").deleteAt.toISOString(),
+      },
+      link: "/departs",
     },
   });
 

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T21:31:10.637Z",
+  "date": "2026-12-03T22:27:02.205Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -10,115 +10,400 @@
   ],
   "results": [
     {
-      "page": "Accueil",
+      "page": "Accueil [fr]",
+      "lang": "fr",
       "url": "/",
-      "passes": 39,
+      "passes": 42,
       "violations": []
     },
     {
-      "page": "Connexion",
+      "page": "Connexion [fr]",
+      "lang": "fr",
       "url": "/login",
-      "passes": 46,
+      "passes": 50,
       "violations": []
     },
     {
-      "page": "Connexion, erreur affichée",
+      "page": "Connexion, erreur affichée [fr]",
+      "lang": "fr",
       "url": "/login",
-      "passes": 46,
+      "passes": 50,
       "violations": []
     },
     {
-      "page": "Nos choix",
+      "page": "Nos choix [fr]",
+      "lang": "fr",
       "url": "/choix",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Lien d'activation expiré [fr]",
+      "lang": "fr",
+      "url": "/activation/lien-invalide",
       "passes": 37,
       "violations": []
     },
     {
-      "page": "Lien d'activation expiré",
-      "url": "/activation/lien-invalide",
-      "passes": 34,
+      "page": "Tableau de bord (RH) [fr]",
+      "lang": "fr",
+      "url": "/dashboard",
+      "passes": 42,
       "violations": []
     },
     {
-      "page": "Tableau de bord (RH)",
+      "page": "Liste des demandes [fr]",
+      "lang": "fr",
+      "url": "/demandes",
+      "passes": 44,
+      "violations": []
+    },
+    {
+      "page": "Nouvelle demande [fr]",
+      "lang": "fr",
+      "url": "/demandes/nouvelle",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Nouvelle demande, erreurs affichées [fr]",
+      "lang": "fr",
+      "url": "/demandes/nouvelle",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Départs (RH) [fr]",
+      "lang": "fr",
+      "url": "/departs",
+      "passes": 49,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (Admin) [fr]",
+      "lang": "fr",
+      "url": "/dashboard",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Suivi d'une demande (avec actions) [fr]",
+      "lang": "fr",
+      "url": "/demandes/cmx84iktn0006x07dfa262zif",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Départs (Admin) [fr]",
+      "lang": "fr",
+      "url": "/departs",
+      "passes": 49,
+      "violations": []
+    },
+    {
+      "page": "Comptes (Admin) [fr]",
+      "lang": "fr",
+      "url": "/comptes",
+      "passes": 47,
+      "violations": []
+    },
+    {
+      "page": "Mon compte [fr]",
+      "lang": "fr",
+      "url": "/compte",
+      "passes": 46,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (collaborateur) [fr]",
+      "lang": "fr",
+      "url": "/dashboard",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Mon accueil [fr]",
+      "lang": "fr",
+      "url": "/onboarding",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (départ planifié) [fr]",
+      "lang": "fr",
+      "url": "/dashboard",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Page introuvable [fr]",
+      "lang": "fr",
+      "url": "/demandes/inexistante",
+      "passes": 39,
+      "violations": []
+    },
+    {
+      "page": "Accueil [en]",
+      "lang": "en",
+      "url": "/",
+      "passes": 42,
+      "violations": []
+    },
+    {
+      "page": "Connexion [en]",
+      "lang": "en",
+      "url": "/login",
+      "passes": 50,
+      "violations": []
+    },
+    {
+      "page": "Connexion, erreur affichée [en]",
+      "lang": "en",
+      "url": "/login",
+      "passes": 50,
+      "violations": []
+    },
+    {
+      "page": "Nos choix [en]",
+      "lang": "en",
+      "url": "/choix",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Lien d'activation expiré [en]",
+      "lang": "en",
+      "url": "/activation/lien-invalide",
+      "passes": 37,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (RH) [en]",
+      "lang": "en",
+      "url": "/dashboard",
+      "passes": 42,
+      "violations": []
+    },
+    {
+      "page": "Liste des demandes [en]",
+      "lang": "en",
+      "url": "/demandes",
+      "passes": 44,
+      "violations": []
+    },
+    {
+      "page": "Nouvelle demande [en]",
+      "lang": "en",
+      "url": "/demandes/nouvelle",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Nouvelle demande, erreurs affichées [en]",
+      "lang": "en",
+      "url": "/demandes/nouvelle",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Départs (RH) [en]",
+      "lang": "en",
+      "url": "/departs",
+      "passes": 49,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (Admin) [en]",
+      "lang": "en",
+      "url": "/dashboard",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Suivi d'une demande (avec actions) [en]",
+      "lang": "en",
+      "url": "/demandes/cmx84iktn0006x07dfa262zif",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Départs (Admin) [en]",
+      "lang": "en",
+      "url": "/departs",
+      "passes": 49,
+      "violations": []
+    },
+    {
+      "page": "Comptes (Admin) [en]",
+      "lang": "en",
+      "url": "/comptes",
+      "passes": 47,
+      "violations": []
+    },
+    {
+      "page": "Mon compte [en]",
+      "lang": "en",
+      "url": "/compte",
+      "passes": 46,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (collaborateur) [en]",
+      "lang": "en",
+      "url": "/dashboard",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Mon accueil [en]",
+      "lang": "en",
+      "url": "/onboarding",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (départ planifié) [en]",
+      "lang": "en",
+      "url": "/dashboard",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Page introuvable [en]",
+      "lang": "en",
+      "url": "/demandes/inexistante",
+      "passes": 39,
+      "violations": []
+    },
+    {
+      "page": "Accueil [ar]",
+      "lang": "ar",
+      "url": "/",
+      "passes": 42,
+      "violations": []
+    },
+    {
+      "page": "Connexion [ar]",
+      "lang": "ar",
+      "url": "/login",
+      "passes": 50,
+      "violations": []
+    },
+    {
+      "page": "Connexion, erreur affichée [ar]",
+      "lang": "ar",
+      "url": "/login",
+      "passes": 50,
+      "violations": []
+    },
+    {
+      "page": "Nos choix [ar]",
+      "lang": "ar",
+      "url": "/choix",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Lien d'activation expiré [ar]",
+      "lang": "ar",
+      "url": "/activation/lien-invalide",
+      "passes": 37,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (RH) [ar]",
+      "lang": "ar",
       "url": "/dashboard",
       "passes": 41,
       "violations": []
     },
     {
-      "page": "Liste des demandes",
+      "page": "Liste des demandes [ar]",
+      "lang": "ar",
       "url": "/demandes",
-      "passes": 43,
-      "violations": []
-    },
-    {
-      "page": "Nouvelle demande",
-      "url": "/demandes/nouvelle",
       "passes": 44,
       "violations": []
     },
     {
-      "page": "Nouvelle demande, erreurs affichées",
+      "page": "Nouvelle demande [ar]",
+      "lang": "ar",
       "url": "/demandes/nouvelle",
-      "passes": 44,
+      "passes": 45,
       "violations": []
     },
     {
-      "page": "Départs (RH)",
+      "page": "Nouvelle demande, erreurs affichées [ar]",
+      "lang": "ar",
+      "url": "/demandes/nouvelle",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Départs (RH) [ar]",
+      "lang": "ar",
       "url": "/departs",
-      "passes": 48,
+      "passes": 49,
       "violations": []
     },
     {
-      "page": "Tableau de bord (Admin)",
+      "page": "Tableau de bord (Admin) [ar]",
+      "lang": "ar",
       "url": "/dashboard",
       "passes": 44,
       "violations": []
     },
     {
-      "page": "Suivi d'une demande (avec actions)",
-      "url": "/demandes/cmx82jy990006uv7d5onv4j50",
-      "passes": 44,
-      "violations": []
-    },
-    {
-      "page": "Départs (Admin)",
-      "url": "/departs",
-      "passes": 48,
-      "violations": []
-    },
-    {
-      "page": "Comptes (Admin)",
-      "url": "/comptes",
-      "passes": 46,
-      "violations": []
-    },
-    {
-      "page": "Mon compte",
-      "url": "/compte",
+      "page": "Suivi d'une demande (avec actions) [ar]",
+      "lang": "ar",
+      "url": "/demandes/cmx84iktn0006x07dfa262zif",
       "passes": 45,
       "violations": []
     },
     {
-      "page": "Tableau de bord (collaborateur)",
+      "page": "Départs (Admin) [ar]",
+      "lang": "ar",
+      "url": "/departs",
+      "passes": 49,
+      "violations": []
+    },
+    {
+      "page": "Comptes (Admin) [ar]",
+      "lang": "ar",
+      "url": "/comptes",
+      "passes": 47,
+      "violations": []
+    },
+    {
+      "page": "Mon compte [ar]",
+      "lang": "ar",
+      "url": "/compte",
+      "passes": 46,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (collaborateur) [ar]",
+      "lang": "ar",
       "url": "/dashboard",
       "passes": 39,
       "violations": []
     },
     {
-      "page": "Mon accueil",
+      "page": "Mon accueil [ar]",
+      "lang": "ar",
       "url": "/onboarding",
       "passes": 39,
       "violations": []
     },
     {
-      "page": "Tableau de bord (départ planifié)",
+      "page": "Tableau de bord (départ planifié) [ar]",
+      "lang": "ar",
       "url": "/dashboard",
       "passes": 39,
       "violations": []
     },
     {
-      "page": "Page introuvable",
+      "page": "Page introuvable [ar]",
+      "lang": "ar",
       "url": "/demandes/inexistante",
       "passes": 38,
       "violations": []

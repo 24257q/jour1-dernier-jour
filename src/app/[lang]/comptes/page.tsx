@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { KeyRound } from "lucide-react";
 import { Loading } from "@/components/loading";
 import { ActivationLink } from "@/components/activation-link";
 import { Avatar, Badge } from "@/components/status-badge";
@@ -43,8 +44,47 @@ async function AccountsContent() {
   });
   users.sort((x, y) => ROLE_ORDER.indexOf(x.role) - ROLE_ORDER.indexOf(y.role));
 
+  const access = (u: (typeof users)[number], compact = false) => {
+    const live = u.status === "ACTIVE" || u.status === "CLOSURE_SCHEDULED";
+    const linkValid = u.activationToken && u.activationExpires && u.activationExpires > now;
+    if (!live) return <span className="text-sm text-muted">{a.noAccess}</span>;
+    if (linkValid) return <ActivationLink token={u.activationToken!} name={u.name} />;
+    return (
+      <form action={issueActivationLink}>
+        <input type="hidden" name="userId" value={u.id} />
+        <button
+          type="submit"
+          className={
+            compact
+              ? "-my-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand underline-offset-4 hover:underline"
+              : "btn btn-secondary btn-sm"
+          }
+        >
+          {compact && <KeyRound aria-hidden="true" size={15} />}
+          {u.passwordHash ? a.reset : a.newLink}
+          <span className="sr-only"> {format(a.forName, { name: u.name })}</span>
+        </button>
+      </form>
+    );
+  };
+  const stateOf = (u: (typeof users)[number]) => (!u.passwordHash && u.status === "ACTIVE" ? "PENDING" : u.status);
+
   return (
-    <div className="card mt-8 overflow-x-auto">
+    <>
+    <ul className="card m-list mt-4 sm:hidden [&>li]:gap-y-1">
+      {users.map((u) => (
+        <li key={u.id} className="flex-wrap">
+          <Avatar name={u.name} />
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-semibold">{u.name}</p>
+            <p className="truncate text-sm text-muted">{dict.roles[u.role].label}</p>
+          </div>
+          <Badge tone={TONE[stateOf(u)]}>{dict.account[stateOf(u)]}</Badge>
+          <div className="w-full ps-11">{access(u, true)}</div>
+        </li>
+      ))}
+    </ul>
+    <div className="card mt-8 hidden overflow-x-auto sm:block">
       <table className="data-table">
         <caption className="sr-only">{a.caption}</caption>
         <thead>
@@ -57,10 +97,7 @@ async function AccountsContent() {
         </thead>
         <tbody>
           {users.map((u) => {
-            const pending = !u.passwordHash && u.status === "ACTIVE";
-            const key = pending ? "PENDING" : u.status;
-            const live = u.status === "ACTIVE" || u.status === "CLOSURE_SCHEDULED";
-            const linkValid = u.activationToken && u.activationExpires && u.activationExpires > now;
+            const key = stateOf(u);
             return (
               <tr key={u.id}>
                 <th scope="row" className="font-medium">
@@ -78,27 +115,14 @@ async function AccountsContent() {
                 <td>
                   <Badge tone={TONE[key]}>{dict.account[key]}</Badge>
                 </td>
-                <td className="min-w-[22rem]">
-                  {!live ? (
-                    <span className="text-muted">{a.noAccess}</span>
-                  ) : linkValid ? (
-                    <ActivationLink token={u.activationToken!} name={u.name} />
-                  ) : (
-                    <form action={issueActivationLink}>
-                      <input type="hidden" name="userId" value={u.id} />
-                      <button type="submit" className="btn btn-secondary btn-sm">
-                        {u.passwordHash ? a.reset : a.newLink}
-                        <span className="sr-only"> {format(a.forName, { name: u.name })}</span>
-                      </button>
-                    </form>
-                  )}
-                </td>
+                <td className="min-w-[22rem]">{access(u)}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 

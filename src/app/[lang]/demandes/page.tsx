@@ -49,9 +49,9 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
         )}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label={r.filter}>
-          <ul className="flex flex-wrap gap-1 rounded-full border border-line bg-surface p-1">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 sm:mt-6 sm:gap-4">
+        <nav aria-label={r.filter} className="-mx-1 max-w-full overflow-x-auto px-1 pb-1">
+          <ul className="flex w-max gap-1 rounded-full border border-line bg-surface p-1">
             {filters.map((f) => {
               const active = f.value === status;
               return (
@@ -59,7 +59,7 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                   <Link
                     href={f.value ? `/demandes?statut=${f.value}` : "/demandes"}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-block rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                    className={`inline-flex min-h-9 items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors sm:px-3.5 ${
                       active ? "bg-ink text-white" : "text-muted hover:bg-mist hover:text-ink"
                     }`}
                   >
@@ -79,7 +79,25 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
           <p className="mt-3 text-muted">{status ? r.emptyFiltered : r.empty}</p>
         </div>
       ) : (
-        <div className="card mt-6 overflow-x-auto">
+        <>
+        {/* Téléphone : liste compacte, toute la ligne ouvre la demande. */}
+        <ul className="card m-list mt-4 sm:hidden">
+          {requests.map((req) => (
+            <li key={req.id}>
+              <Avatar name={req.fullName} />
+              <div className="min-w-0 flex-1">
+                <Link href={`/demandes/${req.id}`} className="stretched block truncate font-semibold">
+                  {req.fullName}
+                </Link>
+                <p className="truncate text-sm text-muted">
+                  {req.jobTitle} · <time dateTime={req.startDate.toISOString()}>{i18n.short(req.startDate)}</time>
+                </p>
+              </div>
+              <Badge tone={STATUS_TONE[req.status]}>{dict.status[req.status]}</Badge>
+            </li>
+          ))}
+        </ul>
+        <div className="card mt-6 hidden overflow-x-auto sm:block">
           <table className="data-table">
             <caption className="sr-only">
               {r.caption}
@@ -90,7 +108,7 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                 <th scope="col">{r.person}</th>
                 <th scope="col">{r.job}</th>
                 <th scope="col">{r.start}</th>
-                <th scope="col">{r.by}</th>
+                <th scope="col" className="hidden lg:table-cell">{r.by}</th>
                 <th scope="col">{r.state}</th>
               </tr>
             </thead>
@@ -100,7 +118,7 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                   <th scope="row" className="font-medium">
                     <span className="flex items-center gap-3">
                       <Avatar name={req.fullName} />
-                      <Link href={`/demandes/${req.id}`} className="link after:absolute after:inset-0">
+                      <Link href={`/demandes/${req.id}`} className="whitespace-nowrap font-semibold text-ink underline-offset-4 after:absolute after:inset-0 hover:text-brand hover:underline">
                         {req.fullName}
                       </Link>
                     </span>
@@ -112,7 +130,7 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                   <td className="whitespace-nowrap">
                     <time dateTime={req.startDate.toISOString()}>{i18n.short(req.startDate)}</time>
                   </td>
-                  <td>{req.requester.name}</td>
+                  <td className="hidden lg:table-cell">{req.requester.name}</td>
                   <td>
                     <Badge tone={STATUS_TONE[req.status]}>{dict.status[req.status]}</Badge>
                   </td>
@@ -121,6 +139,7 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

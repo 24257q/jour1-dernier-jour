@@ -27,7 +27,7 @@ function navFor(role: Role, n: NavDict): NavItem[] {
 function Shell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur-xl backdrop-saturate-150">
-      <nav aria-label={label} className="container-page relative flex h-16 items-center gap-4">
+      <nav aria-label={label} className="container-page relative flex h-14 items-center gap-3 sm:h-16 sm:gap-4">
         {children}
       </nav>
     </header>

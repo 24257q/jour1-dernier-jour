@@ -97,7 +97,7 @@ export default async function Home() {
         <Airflow />
         <div className="container-page relative grid items-center gap-14 pb-14 pt-10 sm:pb-20 sm:pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:pb-24">
           <div>
-            <h1 id="hero-title" className="tracking-display text-[clamp(2.25rem,6.2vw,4.5rem)] font-bold leading-[1.02]">
+            <h1 id="hero-title" className="tracking-display text-[clamp(2rem,6.2vw,4.5rem)] font-bold leading-[1.02]">
               {h.title}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{h.lede}</p>

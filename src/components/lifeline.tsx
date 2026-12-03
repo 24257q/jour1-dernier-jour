@@ -60,7 +60,7 @@ export function Track({
           <li
             key={step.key}
             aria-current={step.state === "current" || step.state === "blocked" ? "step" : undefined}
-            className="relative flex flex-1 gap-3 pb-6 sm:flex-col sm:gap-2.5 sm:pb-0 sm:pe-3"
+            className="relative flex flex-1 gap-3 pb-4 sm:flex-col sm:gap-2.5 sm:pb-0 sm:pe-3"
           >
             {!last && (
               <span
@@ -95,12 +95,12 @@ export function HeroLifeline({ stages }: { stages: { label: string; who: string;
         className="lifeline-draw pointer-events-none absolute start-[14px] top-[13px] hidden h-[3px] rounded-full bg-gradient-to-r from-signal via-aqua to-aqua lg:block rtl:bg-gradient-to-l"
         style={{ width: "calc(100% - (100% - 7.5rem) / 6)" }}
       />
-      <ol className="relative grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
+      <ol className="relative grid gap-x-6 gap-y-5 sm:grid-cols-2 sm:gap-y-8 lg:grid-cols-6">
         {stages.map((s, i) => {
           const first = i === 0;
           const last = i === stages.length - 1;
           return (
-            <li key={s.label} className="relative ps-12 lg:ps-0 lg:pt-12">
+            <li key={s.label} className="relative ps-11 lg:ps-0 lg:pt-12">
               <span
                 aria-hidden="true"
                 className="lifeline-stop absolute start-0 top-0 grid h-7 w-7 place-items-center"
@@ -116,7 +116,7 @@ export function HeroLifeline({ stages }: { stages: { label: string; who: string;
               </span>
               <h3 className="text-lg font-semibold text-white">{s.label}</h3>
               <p className="mt-0.5 text-sm font-medium text-aqua">{s.who}</p>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/75">{s.text}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/75 sm:mt-2 sm:text-[0.9375rem]">{s.text}</p>
             </li>
           );
         })}

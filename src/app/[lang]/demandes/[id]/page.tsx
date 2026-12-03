@@ -76,18 +76,18 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
         </p>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <Avatar name={request.fullName} className="h-14 w-14 bg-ink text-lg text-white" />
+      <div className="mt-4 flex items-center gap-3 sm:mt-6 sm:gap-4">
+        <Avatar name={request.fullName} className="h-11 w-11 bg-ink text-white sm:h-14 sm:w-14 sm:text-lg" />
         <div>
           <h1 className="page-title">{request.fullName}</h1>
-          <p className="mt-1 text-lg text-muted">
+          <p className="mt-0.5 text-muted sm:mt-1 sm:text-lg">
             {request.jobTitle} · {request.department}
           </p>
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="space-y-6">
+      <div className="mt-5 grid grid-cols-1 items-start gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="space-y-4 sm:space-y-6">
           <section aria-labelledby="status-title" className="card card-pad">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 id="status-title" className="section-title">
@@ -110,7 +110,7 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
                 {format(t.created, { email: created.email })} {activated ? t.activated : t.waiting}
               </p>
             )}
-            <div className="mt-7 rounded-2xl bg-surface-2 p-5">
+            <div className="mt-5 rounded-xl bg-surface-2 p-4 sm:mt-7 sm:rounded-2xl sm:p-5">
               <Progress status={request.status} activated={activated} i18n={i18n} />
             </div>
           </section>
@@ -174,7 +174,7 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
           <h2 id="details-title" className="section-title">
             {t.details}
           </h2>
-          <dl className="mt-4 space-y-4">
+          <dl className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:grid-cols-1 sm:gap-4">
             {[
               [t.email, request.email],
               [t.start, i18n.day(request.startDate)],

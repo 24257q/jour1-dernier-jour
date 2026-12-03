@@ -23,12 +23,12 @@ async function AccountContent() {
   });
 
   return (
-    <div className="page grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
+    <div className="page grid grid-cols-1 items-start gap-5 sm:gap-8 lg:grid-cols-2 lg:gap-12">
       <div>
         <h1 className="page-title">{m.title}</h1>
         <p className="lede">{m.lede}</p>
-        <div className="card mt-8 overflow-hidden">
-          <div className="flex items-center gap-4 border-b border-line bg-surface-2 px-6 py-5">
+        <div className="card mt-5 overflow-hidden sm:mt-8">
+          <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
             <Avatar name={user.name} className="h-12 w-12 bg-ink text-base text-white" />
             <div>
               <p className="text-lg font-semibold">{user.name}</p>
@@ -43,7 +43,7 @@ async function AccountContent() {
               [m.department, user.department ?? m.notSet],
               [m.manager, user.manager?.name ?? m.noManager],
             ].map(([k, v]) => (
-              <div key={k} className="grid grid-cols-1 gap-1 px-6 py-3.5 sm:grid-cols-[10rem_1fr] sm:gap-4">
+              <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 px-4 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4 sm:px-6 sm:py-3.5">
                 <dt className="text-muted">{k}</dt>
                 <dd className="font-medium">{v}</dd>
               </div>
@@ -51,12 +51,12 @@ async function AccountContent() {
           </dl>
         </div>
       </div>
-      <section aria-labelledby="pwd-title" className="card p-7 sm:p-9 lg:mt-[7.5rem]">
+      <section aria-labelledby="pwd-title" className="card p-4 sm:p-9 lg:mt-[7.5rem]">
         <h2 id="pwd-title" className="section-title flex items-center gap-2.5">
           <Lock aria-hidden="true" size={19} className="text-brand" />
           {m.pwdTitle}
         </h2>
-        <div className="mt-6">
+        <div className="mt-4 sm:mt-6">
           <PasswordForm action={changePassword} askCurrent submitLabel={m.pwdSubmit} />
         </div>
       </section>

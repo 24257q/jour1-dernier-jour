@@ -20,12 +20,12 @@ async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
   if (await getCurrentUser()) redirect("/dashboard");
 
   return (
-    <div className="grid min-h-[calc(100dvh-8.5rem)] place-items-center px-4 py-10 sm:py-16">
-      <div className="card w-full max-w-md p-6 sm:p-10">
+    <div className="grid min-h-[calc(100dvh-8rem)] place-items-center px-4 py-6 sm:py-16">
+      <div className="card w-full max-w-md p-5 sm:p-10">
         <div aria-hidden="true">
           <Brand name={dict.meta.app} compact />
         </div>
-        <h1 className="page-title mt-6">{l.title}</h1>
+        <h1 className="page-title mt-4 sm:mt-6">{l.title}</h1>
         <p className="mt-2 text-muted">{l.lede}</p>
 
         {ferme && (
@@ -34,7 +34,7 @@ async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
           </p>
         )}
 
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8">
           <LoginForm />
         </div>
 

@@ -64,22 +64,46 @@ async function DeparturesContent() {
 
   return (
     <>
-      <section aria-labelledby="list-title" className="mt-8">
+      <section aria-labelledby="list-title" className="mt-5 sm:mt-8">
         <h2 id="list-title" className="section-title">
           {t.list}
         </h2>
         {closures.length === 0 ? (
           <p className="card card-pad mt-4 text-muted">{t.empty}</p>
         ) : (
-          <div className="card mt-4 overflow-x-auto">
+          <>
+          <ul className="card m-list mt-3 sm:hidden">
+            {closures.map((c) => (
+              <li key={c.id} className="flex-wrap">
+                <Avatar name={c.user.name} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-semibold">{c.user.name}</p>
+                  <p className="text-sm text-muted">
+                    {t.close} : <time dateTime={c.closeAt.toISOString()}>{i18n.short(c.closeAt)}</time> · {nextStep(c, now, i18n)}
+                  </p>
+                </div>
+                <Badge tone={TONE[c.status]}>{dict.closure[c.status]}</Badge>
+                {canManage && c.status === "SCHEDULED" && (
+                  <form action={cancelDeparture} className="w-full ps-11">
+                    <input type="hidden" name="closureId" value={c.id} />
+                    <button type="submit" className="btn btn-secondary btn-sm">
+                      {t.cancel}
+                      <span className="sr-only"> {format(t.cancelOf, { name: c.user.name })}</span>
+                    </button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="card mt-4 hidden overflow-x-auto sm:block">
             <table className="data-table">
               <caption className="sr-only">{t.caption}</caption>
               <thead>
                 <tr>
                   <th scope="col">{t.person}</th>
                   <th scope="col">{t.close}</th>
-                  <th scope="col">{t.retention}</th>
-                  <th scope="col">{t.delete}</th>
+                  <th scope="col" className="hidden lg:table-cell">{t.retention}</th>
+                  <th scope="col" className="hidden lg:table-cell">{t.delete}</th>
                   <th scope="col">{t.state}</th>
                   <th scope="col">{t.next}</th>
                   {canManage && (
@@ -104,8 +128,8 @@ async function DeparturesContent() {
                     <td className="whitespace-nowrap">
                       <time dateTime={c.closeAt.toISOString()}>{i18n.short(c.closeAt)}</time>
                     </td>
-                    <td>{dict.retention[c.retention].label}</td>
-                    <td className="whitespace-nowrap">
+                    <td className="hidden lg:table-cell">{dict.retention[c.retention].label}</td>
+                    <td className="hidden whitespace-nowrap lg:table-cell">
                       <time dateTime={c.deleteAt.toISOString()}>{i18n.short(c.deleteAt)}</time>
                     </td>
                     <td>
@@ -130,10 +154,11 @@ async function DeparturesContent() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </section>
 
-      <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="mt-5 grid grid-cols-1 items-start gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         {canManage && (
           <section aria-labelledby="new-title" className="card card-pad">
             <h2 id="new-title" className="section-title flex items-center gap-2.5">

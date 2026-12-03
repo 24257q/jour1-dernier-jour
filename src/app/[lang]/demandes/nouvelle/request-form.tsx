@@ -65,7 +65,7 @@ export function RequestForm({ managers }: { managers: Manager[] }) {
 
   return (
     // key : remonte le formulaire après chaque envoi pour réafficher les valeurs saisies
-    <form action={action} noValidate className="mt-8 space-y-6" key={JSON.stringify(state.values ?? {})}>
+    <form action={action} noValidate className="mt-5 space-y-4 sm:mt-8 sm:space-y-6" key={JSON.stringify(state.values ?? {})}>
       {state.errors && (
         <div ref={summaryRef} tabIndex={-1} role="alert" className="alert alert-danger">
           <h2 className="font-semibold">{i18n.msg(state.message)}</h2>

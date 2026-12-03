@@ -48,10 +48,10 @@ async function OnboardingContent() {
 
   return (
     <>
-      <header className="on-dark surface-ink relative overflow-hidden rounded-[28px] px-6 py-9 sm:px-10">
-        <h1 className="tracking-display text-[clamp(1.875rem,4.5vw,2.75rem)] font-bold">{format(o.welcome, { name: user.name.split(" ")[0] })}</h1>
-        <p className="mt-3 max-w-xl text-white/80">{o.lede}</p>
-        <div className="mt-7">
+      <header className="on-dark surface-ink relative overflow-hidden rounded-2xl px-5 py-6 sm:rounded-[28px] sm:px-10 sm:py-9">
+        <h1 className="tracking-display text-[clamp(1.5rem,4.5vw,2.75rem)] font-bold">{format(o.welcome, { name: user.name.split(" ")[0] })}</h1>
+        <p className="mt-2 max-w-xl text-[0.9375rem] text-white/80 sm:mt-3 sm:text-base">{o.lede}</p>
+        <div className="mt-5 sm:mt-7">
           <label htmlFor="onboarding-progress" className="flex items-baseline justify-between text-sm font-medium text-white/85">
             {format(o.progress, { n: doneCount, total: steps.length })}
             <span aria-hidden="true" className="text-2xl font-bold tabular-nums text-aqua">
@@ -74,27 +74,27 @@ async function OnboardingContent() {
         </p>
       )}
 
-      <ol className="mt-8 space-y-3">
+      <ol className="mt-4 space-y-2.5 sm:mt-8 sm:space-y-3">
         {steps.map((step, i) => {
           const done = user.onboardingSteps.includes(step.key);
           return (
-            <li key={step.key} className={`card flex gap-4 p-5 transition-colors sm:p-6 ${done ? "bg-surface-2" : ""}`}>
+            <li key={step.key} className={`card flex gap-3 p-4 transition-colors sm:gap-4 sm:p-6 ${done ? "bg-surface-2" : ""}`}>
               <span
                 aria-hidden="true"
-                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-base font-bold ${
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold sm:h-10 sm:w-10 sm:text-base ${
                   done ? "bg-brand text-white" : "border-2 border-ink bg-surface text-ink"
                 }`}
               >
                 {done ? <Check size={18} strokeWidth={3} /> : i + 1}
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className={`text-lg font-semibold ${done ? "text-muted line-through decoration-brand/50" : ""}`}>
+                <h2 className={`text-base font-semibold sm:text-lg ${done ? "text-muted line-through decoration-brand/50" : ""}`}>
                   <span className="sr-only">{format(o.step, { n: i + 1 })} </span>
                   {step.title}
                   {done && <span className="sr-only"> ({dict.track.done})</span>}
                 </h2>
-                <p className="mt-1 text-muted">{step.description}</p>
-                <form action={toggleOnboardingStep} className="mt-4">
+                <p className="mt-0.5 text-sm text-muted sm:mt-1 sm:text-base">{step.description}</p>
+                <form action={toggleOnboardingStep} className="mt-3 sm:mt-4">
                   <input type="hidden" name="step" value={step.key} />
                   <input type="hidden" name="total" value={steps.length} />
                   <button type="submit" className={`btn btn-sm ${done ? "btn-secondary" : "btn-primary"}`}>

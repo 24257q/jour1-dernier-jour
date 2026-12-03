@@ -1,5 +1,6 @@
 "use server";
 
+import { createHash, timingSafeEqual } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -24,6 +25,15 @@ export type FormState = {
   email?: string;
 };
 
+/** Comparaison en temps constant avec DEMO_PASSWORD (si elle est définie). */
+function isDemoPassword(password: string) {
+  const demo = process.env.DEMO_PASSWORD;
+  if (!demo || demo.length < 10) return false;
+  const a = createHash("sha256").update(password).digest();
+  const b = createHash("sha256").update(demo).digest();
+  return timingSafeEqual(a, b);
+}
+
 const GENERIC_ERROR = "E-mail ou mot de passe incorrect.";
 
 /**
@@ -47,7 +57,15 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
 
   const user = await prisma.user.findUnique({
     where: { email },
-    select: { id: true, role: true, status: true, passwordHash: true, failedLogins: true, lockedUntil: true },
+    select: {
+      id: true,
+      role: true,
+      status: true,
+      passwordHash: true,
+      activationToken: true,
+      failedLogins: true,
+      lockedUntil: true,
+    },
   });
 
   if (user?.lockedUntil && user.lockedUntil > new Date()) {
@@ -58,7 +76,15 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   }
 
   // La vérification est faite même sans compte, pour un temps de réponse égal.
-  const valid = await verifyPassword(password, user?.passwordHash);
+  let valid = await verifyPassword(password, user?.passwordHash);
+
+  // Comptes créés avant l'arrivée des mots de passe (ni mot de passe, ni lien
+  // d'activation en cours) : ils acceptent le mot de passe de démonstration,
+  // qui est alors enregistré haché. Ne dépend plus d'une étape du déploiement.
+  if (!valid && user && !user.passwordHash && !user.activationToken && isDemoPassword(password)) {
+    await prisma.user.update({ where: { id: user.id }, data: { passwordHash: await hashPassword(password) } });
+    valid = true;
+  }
 
   if (!user || !valid) {
     if (user) {

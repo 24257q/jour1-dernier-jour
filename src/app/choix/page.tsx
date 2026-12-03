@@ -14,6 +14,17 @@ const sections = [
     ],
   },
   {
+    id: "espaces",
+    title: "Un espace par personne",
+    points: [
+      "Chacun se connecte avec son adresse et son propre mot de passe. Personne d'autre ne le connaît, pas même l'administrateur.",
+      "Le nouveau collaborateur choisit son mot de passe grâce à un lien d'activation personnel, valable 7 jours et utilisable une seule fois.",
+      "Chaque rôle a son propre espace et sa propre navigation. Une page qui n'appartient pas à ce rôle est refusée par le serveur, même en tapant son adresse.",
+      "Les mots de passe sont hachés (scrypt, avec sel). Après 5 essais incorrects, le compte est verrouillé 15 minutes. Le message d'erreur ne révèle jamais si une adresse existe.",
+      "L'administrateur ne se connecte jamais à la place de quelqu'un : il voit l'état de tous les comptes et peut envoyer un lien de réinitialisation.",
+    ],
+  },
+  {
     id: "oubli",
     title: "Aucune étape oubliée",
     points: [
@@ -41,7 +52,7 @@ const sections = [
       "Contrastes au niveau AA (4,5:1 minimum) pour tous les textes.",
       "Formulaires : étiquettes explicites, champs obligatoires annoncés, erreurs reliées aux champs et récapitulées en haut du formulaire, qui reçoit le focus.",
       "Structure sémantique : titres hiérarchisés, tableaux avec en-têtes, listes, repères de navigation, page courante signalée.",
-      "Audit axe-core (WCAG 2.2 AA) sur 15 pages et 5 rôles : 0 violation.",
+      "Audit axe-core (WCAG 2.2 AA) sur 19 pages et 5 rôles : 0 violation.",
     ],
   },
   {
@@ -61,6 +72,7 @@ const sections = [
     points: [
       "Notifications dans l'application plutôt que des e-mails : rien à configurer, tout est visible au même endroit.",
       "Pas de bibliothèque d'interface lourde : des composants HTML natifs (boutons, cases, listes de choix), accessibles par nature.",
+      "Une identité inspirée de l'univers de FläktGroup, l'air et ses conduits : une « ligne de vie » relie les étapes, comme un flux. Le jaune est réservé à ce qui demande l'attention : l'étape actuelle et le focus clavier.",
       "Les pages s'affichent tout de suite : seules les parties qui lisent la base de données se chargent ensuite.",
     ],
   },
@@ -68,49 +80,58 @@ const sections = [
 
 export default function ChoicesPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold">Nos choix de conception</h1>
-      <p className="mt-3 text-lg text-muted">
+    <div className="page">
+      <h1 className="page-title max-w-3xl">Nos choix de conception</h1>
+      <p className="lede">
         Le défi : rendre visible chaque étape de la vie d&apos;un compte, sans oublier
         personne. Voici comment nous y avons répondu.
       </p>
 
-      <nav aria-labelledby="sommaire-title" className="mt-8 rounded-lg border border-border p-5">
-        <h2 id="sommaire-title" className="font-semibold">
-          Sommaire
-        </h2>
-        <ol className="mt-2 list-decimal space-y-1 pl-5">
-          {sections.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="text-primary underline underline-offset-2">
-                {s.title}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
-      {sections.map((s) => (
-        <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="mt-10 scroll-mt-6">
-          <h2 id={`${s.id}-title`} className="text-2xl font-semibold">
-            {s.title}
+      <div className="mt-10 grid gap-10 lg:grid-cols-[15rem_1fr] lg:gap-16">
+        <nav aria-labelledby="sommaire-title" className="lg:sticky lg:top-6 lg:self-start">
+          <h2 id="sommaire-title" className="font-semibold">
+            Sommaire
           </h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5">
-            {s.points.map((p) => (
-              <li key={p}>{p}</li>
+          <ol className="mt-3 space-y-2 border-l-2 border-border">
+            {sections.map((s) => (
+              <li key={s.id} className="-ml-0.5 border-l-2 border-transparent pl-4 hover:border-primary">
+                <a href={`#${s.id}`} className="text-muted hover:text-ink hover:underline">
+                  {s.title}
+                </a>
+              </li>
             ))}
-          </ul>
-        </section>
-      ))}
+          </ol>
+        </nav>
 
-      <p className="mt-12">
-        <Link
-          href="/login"
-          className="inline-block rounded-md bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90"
-        >
-          Essayer la démonstration
-        </Link>
-      </p>
+        <div className="max-w-2xl">
+          {sections.map((s, i) => (
+            <section
+              key={s.id}
+              id={s.id}
+              aria-labelledby={`${s.id}-title`}
+              className={`scroll-mt-6 ${i > 0 ? "mt-12 border-t border-border pt-10" : ""}`}
+            >
+              <h2 id={`${s.id}-title`} className="text-2xl font-bold tracking-tight">
+                {s.title}
+              </h2>
+              <ul className="mt-5 space-y-3">
+                {s.points.map((p) => (
+                  <li key={p} className="relative pl-6">
+                    <span aria-hidden="true" className="absolute left-0 top-[0.7em] h-[3px] w-3 rounded bg-primary" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+
+          <p className="mt-14">
+            <Link href="/login" className="btn btn-primary">
+              Essayer la démonstration
+            </Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

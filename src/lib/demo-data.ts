@@ -1,6 +1,21 @@
 import type { PrismaClient } from "../generated/prisma/client";
 import type { RetentionPolicy } from "../generated/prisma/enums";
 import { computeDeadlines } from "./lifecycle";
+import { ACTIVATION_DAYS, hashPassword, newActivationToken } from "./password";
+
+/**
+ * Mot de passe commun aux comptes de démonstration. En production il vient
+ * de la variable DEMO_PASSWORD (jamais écrit dans le code) ; en local, une
+ * valeur par défaut évite toute configuration.
+ */
+export function demoPassword() {
+  const value = process.env.DEMO_PASSWORD;
+  if (value && value.length >= 10) return value;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("DEMO_PASSWORD manquante ou trop courte (10 caractères minimum).");
+  }
+  return "demo-local-2026";
+}
 
 /**
  * Données de démonstration : un compte par rôle, des demandes dans
@@ -225,4 +240,46 @@ export async function resetDemoData(prisma: PrismaClient) {
       },
     });
   }
+
+  // --- Une arrivée validée hier, dont le compte attend son activation ---
+  const pending = await prisma.user.create({
+    data: {
+      name: "Léa Arrivée",
+      email: "lea@demo.fr",
+      role: "EMPLOYEE",
+      department: "Ingénierie",
+      jobTitle: "Ingénieure d'essais",
+      managerId: manager.id,
+      activationToken: newActivationToken(),
+      activationExpires: inDays(ACTIVATION_DAYS - 1),
+    },
+  });
+  await prisma.accountRequest.create({
+    data: {
+      fullName: pending.name,
+      email: pending.email,
+      jobTitle: "Ingénieure d'essais",
+      department: "Ingénierie",
+      startDate: inDays(3),
+      equipment: ["Ordinateur portable", "Badge d'accès"],
+      status: "APPROVED",
+      requesterId: hr.id,
+      managerId: manager.id,
+      reviewerId: admin.id,
+      createdUserId: pending.id,
+      events: {
+        create: [
+          { toStatus: "SUBMITTED", actorId: hr.id, createdAt: inDays(-3) },
+          { fromStatus: "SUBMITTED", toStatus: "IN_REVIEW", actorId: admin.id, createdAt: inDays(-2) },
+          { fromStatus: "IN_REVIEW", toStatus: "APPROVED", actorId: admin.id, createdAt: inDays(-1) },
+        ],
+      },
+    },
+  });
+
+  // --- Mots de passe : tous les comptes déjà actifs reçoivent le mot de passe de démo ---
+  await prisma.user.updateMany({
+    where: { activationToken: null },
+    data: { passwordHash: await hashPassword(demoPassword()) },
+  });
 }

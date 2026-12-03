@@ -5,12 +5,12 @@ import { scheduleDeparture, type DepartureFormState } from "@/app/actions/lifecy
 import { RETENTION_LABELS } from "@/lib/lifecycle";
 
 const inputClass =
-  "mt-1 block w-full rounded-md border border-slate-500 px-3 py-2 aria-[invalid=true]:border-2 aria-[invalid=true]:border-red-700";
+  "";
 
 function FieldError({ id, messages }: { id: string; messages?: string[] }) {
   if (!messages?.length) return null;
   return (
-    <p id={id} className="mt-1 text-sm font-medium text-red-700">
+    <p id={id} className="mt-1.5 text-sm font-semibold text-danger">
       {messages[0]}
     </p>
   );
@@ -31,8 +31,8 @@ export function DepartureForm({ employees, today }: { employees: { id: string; n
           ref={messageRef}
           tabIndex={-1}
           role={state.errors ? "alert" : "status"}
-          className={`rounded-md border-2 px-4 py-3 ${
-            state.errors ? "border-red-700 bg-red-50 text-red-800" : "border-green-700 bg-green-50 text-green-800"
+          className={`${
+            state.errors ? "alert alert-danger" : "alert alert-ok"
           }`}
         >
           {state.errors ? state.message : state.success}
@@ -100,7 +100,7 @@ export function DepartureForm({ employees, today }: { employees: { id: string; n
             </p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {(Object.keys(RETENTION_LABELS) as (keyof typeof RETENTION_LABELS)[]).map((key) => (
-                <div key={key} className="flex gap-3 rounded-md border border-border p-3">
+                <div key={key} className="flex gap-3 rounded-lg border border-border bg-surface p-3 has-[:checked]:border-primary has-[:checked]:bg-primary-wash">
                   <input
                     type="radio"
                     id={`retention-${key}`}
@@ -134,7 +134,7 @@ export function DepartureForm({ employees, today }: { employees: { id: string; n
           <button
             type="submit"
             disabled={pending}
-            className="rounded-md bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60"
+            className="btn btn-primary"
           >
             {pending ? "Enregistrement…" : "Planifier le départ"}
           </button>

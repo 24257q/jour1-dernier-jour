@@ -9,7 +9,7 @@ import { decrypt } from "@/lib/session";
  * C'est la page /login qui le fait, après vérification en base.
  */
 
-const PROTECTED_PREFIXES = ["/dashboard", "/demandes", "/departs", "/notifications", "/onboarding"];
+const PROTECTED_PREFIXES = ["/dashboard", "/demandes", "/departs", "/notifications", "/onboarding", "/compte", "/comptes"];
 
 export default async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;

@@ -24,7 +24,7 @@ export async function getVisibleRequest(id: string, user: { id: string; role: Ro
       requester: { select: { name: true } },
       manager: { select: { name: true } },
       reviewer: { select: { name: true } },
-      createdUser: { select: { email: true } },
+      createdUser: { select: { email: true, passwordHash: true, activationToken: true, activationExpires: true } },
       events: {
         orderBy: { createdAt: "asc" },
         include: { actor: { select: { name: true, role: true } } },

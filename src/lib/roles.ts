@@ -4,23 +4,23 @@ import type { Role } from "@/generated/prisma/enums";
 export const ROLE_INFO: Record<Role, { label: string; description: string }> = {
   HR: {
     label: "Ressources humaines",
-    description: "Demande la création des comptes et planifie les départs.",
+    description: "Vous demandez la création des comptes et planifiez les départs.",
   },
   ADMIN: {
     label: "Administrateur",
-    description: "Valide, refuse ou met en pause les demandes de compte.",
+    description: "Vous validez, refusez ou mettez en pause les demandes, et gérez les accès.",
   },
   IT: {
     label: "Informatique",
-    description: "Prépare le matériel et peut suspendre une demande (budget).",
+    description: "Vous préparez le matériel et pouvez suspendre une demande en attente de budget.",
   },
   MANAGER: {
     label: "Manager",
-    description: "Reçoit le récapitulatif d'activation et les rappels de départ.",
+    description: "Vous suivez les arrivées et les départs de votre équipe.",
   },
   EMPLOYEE: {
     label: "Collaborateur",
-    description: "Suit son onboarding et consulte son compte.",
+    description: "Votre parcours, de l'accueil jusqu'au départ, au même endroit.",
   },
 };
 

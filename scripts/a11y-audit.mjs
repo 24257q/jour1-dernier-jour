@@ -17,12 +17,16 @@ const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-prac
 const browser = await chromium.launch();
 const results = [];
 
-async function newPage(name) {
+const PASSWORD = process.env.DEMO_PASSWORD ?? "demo-local-2026";
+
+async function newPage(email) {
   const context = await browser.newContext();
   const page = await context.newPage();
-  if (name) {
+  if (email) {
     await page.goto(`${BASE}/login`);
-    await page.getByRole("button", { name: `Se connecter en tant que ${name}` }).click();
+    await page.getByLabel("Adresse e-mail").fill(email);
+    await page.getByLabel("Mot de passe").fill(PASSWORD);
+    await page.getByRole("button", { name: "Se connecter" }).last().click();
     await page.waitForURL("**/dashboard");
   }
   return page;
@@ -59,10 +63,17 @@ async function audit(page, label, url, before) {
 const anon = await newPage();
 await audit(anon, "Accueil", "/");
 await audit(anon, "Connexion", "/login");
+await audit(anon, "Connexion, erreur affichée", null, async (p) => {
+  await p.getByLabel("Adresse e-mail").fill("inconnu@demo.fr");
+  await p.getByLabel("Mot de passe").fill("mauvais-mot-de-passe");
+  await p.getByRole("button", { name: "Se connecter" }).last().click();
+  await p.locator("form [role=alert]").waitFor();
+});
 await audit(anon, "Nos choix", "/choix");
+await audit(anon, "Lien d'activation expiré", "/activation/lien-invalide");
 
 // --- RH ---
-const hr = await newPage("Hugo RH");
+const hr = await newPage("rh@demo.fr");
 await audit(hr, "Tableau de bord (RH)", "/dashboard");
 await audit(hr, "Liste des demandes", "/demandes");
 await audit(hr, "Nouvelle demande", "/demandes/nouvelle");
@@ -73,19 +84,21 @@ await audit(hr, "Nouvelle demande, erreurs affichées", null, async (p) => {
 await audit(hr, "Départs (RH)", "/departs");
 
 // --- Admin ---
-const admin = await newPage("Alice Admin");
+const admin = await newPage("admin@demo.fr");
 await audit(admin, "Tableau de bord (Admin)", "/dashboard");
 await admin.goto(`${BASE}/demandes?statut=SUBMITTED`);
 await settle(admin);
 const href = await admin.locator("tbody a").first().getAttribute("href");
 await audit(admin, "Suivi d'une demande (avec actions)", href);
 await audit(admin, "Départs (Admin)", "/departs");
+await audit(admin, "Comptes (Admin)", "/comptes");
+await audit(admin, "Mon compte", "/compte");
 
 // --- Collaborateur ---
-const yanis = await newPage("Yanis Nouveau");
+const yanis = await newPage("yanis@demo.fr");
 await audit(yanis, "Tableau de bord (collaborateur)", "/dashboard");
 await audit(yanis, "Mon accueil", "/onboarding");
-const paul = await newPage("Paul Partant");
+const paul = await newPage("paul@demo.fr");
 await audit(paul, "Tableau de bord (départ planifié)", "/dashboard");
 await audit(yanis, "Page introuvable", "/demandes/inexistante");
 

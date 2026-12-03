@@ -9,8 +9,8 @@ export function onboardingSteps(ctx: {
   return [
     {
       key: "login",
-      title: "Vérifier votre identifiant",
-      description: `Votre identifiant est ${ctx.email}. Connectez-vous une première fois et changez le mot de passe provisoire.`,
+      title: "Activer votre compte",
+      description: `Votre identifiant est ${ctx.email}. Choisissez votre mot de passe grâce au lien d'activation transmis par les RH (étape cochée automatiquement).`,
     },
     {
       key: "mfa",

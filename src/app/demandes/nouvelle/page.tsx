@@ -20,11 +20,11 @@ async function NewRequestContent() {
 
 export default function NewRequestPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <Link href="/demandes" className="text-sm text-primary underline underline-offset-2">
+    <div className="page-narrow">
+      <Link href="/demandes" className="text-sm link">
         Retour aux demandes
       </Link>
-      <h1 className="mt-4 text-3xl font-bold">Nouvelle demande de compte</h1>
+      <h1 className="page-title mt-4">Nouvelle demande de compte</h1>
       <p className="mt-2 text-muted">
         La demande sera envoyée à un administrateur pour validation. Vous pourrez
         suivre son avancement à tout moment.

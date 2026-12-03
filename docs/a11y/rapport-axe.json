@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T21:09:45.286Z",
+  "date": "2026-12-03T21:31:10.637Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -12,91 +12,115 @@
     {
       "page": "Accueil",
       "url": "/",
-      "passes": 37,
+      "passes": 39,
       "violations": []
     },
     {
       "page": "Connexion",
       "url": "/login",
-      "passes": 39,
+      "passes": 46,
+      "violations": []
+    },
+    {
+      "page": "Connexion, erreur affichée",
+      "url": "/login",
+      "passes": 46,
       "violations": []
     },
     {
       "page": "Nos choix",
       "url": "/choix",
-      "passes": 38,
+      "passes": 37,
+      "violations": []
+    },
+    {
+      "page": "Lien d'activation expiré",
+      "url": "/activation/lien-invalide",
+      "passes": 34,
       "violations": []
     },
     {
       "page": "Tableau de bord (RH)",
       "url": "/dashboard",
-      "passes": 42,
+      "passes": 41,
       "violations": []
     },
     {
       "page": "Liste des demandes",
       "url": "/demandes",
-      "passes": 44,
+      "passes": 43,
       "violations": []
     },
     {
       "page": "Nouvelle demande",
       "url": "/demandes/nouvelle",
-      "passes": 45,
+      "passes": 44,
       "violations": []
     },
     {
       "page": "Nouvelle demande, erreurs affichées",
       "url": "/demandes/nouvelle",
-      "passes": 45,
+      "passes": 44,
       "violations": []
     },
     {
       "page": "Départs (RH)",
       "url": "/departs",
-      "passes": 49,
+      "passes": 48,
       "violations": []
     },
     {
       "page": "Tableau de bord (Admin)",
       "url": "/dashboard",
-      "passes": 45,
+      "passes": 44,
       "violations": []
     },
     {
       "page": "Suivi d'une demande (avec actions)",
-      "url": "/demandes/cmx81shgv0006vu7dm065mhe9",
-      "passes": 45,
+      "url": "/demandes/cmx82jy990006uv7d5onv4j50",
+      "passes": 44,
       "violations": []
     },
     {
       "page": "Départs (Admin)",
       "url": "/departs",
-      "passes": 49,
+      "passes": 48,
+      "violations": []
+    },
+    {
+      "page": "Comptes (Admin)",
+      "url": "/comptes",
+      "passes": 46,
+      "violations": []
+    },
+    {
+      "page": "Mon compte",
+      "url": "/compte",
+      "passes": 45,
       "violations": []
     },
     {
       "page": "Tableau de bord (collaborateur)",
       "url": "/dashboard",
-      "passes": 40,
+      "passes": 39,
       "violations": []
     },
     {
       "page": "Mon accueil",
       "url": "/onboarding",
-      "passes": 40,
+      "passes": 39,
       "violations": []
     },
     {
       "page": "Tableau de bord (départ planifié)",
       "url": "/dashboard",
-      "passes": 40,
+      "passes": 39,
       "violations": []
     },
     {
       "page": "Page introuvable",
       "url": "/demandes/inexistante",
-      "passes": 39,
+      "passes": 38,
       "violations": []
     }
   ]

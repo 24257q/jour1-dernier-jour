@@ -1,8 +1,9 @@
 /** Indicateur de chargement annoncé aux lecteurs d'écran (role="status"). */
 export function Loading({ label }: { label: string }) {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <p role="status" className="text-muted">
+    <div className="page">
+      <p role="status" className="flex items-center gap-3 text-muted">
+        <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-primary" />
         {label}
       </p>
     </div>

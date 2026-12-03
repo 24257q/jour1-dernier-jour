@@ -6,18 +6,18 @@ import type { RequestStatus } from "@/generated/prisma/enums";
  * couleur seule). Couples de couleurs au contraste AA.
  */
 export const REQUEST_STATUS_INFO: Record<RequestStatus, { label: string; className: string }> = {
-  SUBMITTED: { label: "Envoyée", className: "bg-slate-100 text-slate-800 border-slate-400" },
-  IN_REVIEW: { label: "En cours", className: "bg-blue-50 text-blue-800 border-blue-400" },
-  PAUSED: { label: "En pause", className: "bg-amber-50 text-amber-900 border-amber-500" },
-  APPROVED: { label: "Validée", className: "bg-green-50 text-green-800 border-green-500" },
-  REJECTED: { label: "Refusée", className: "bg-red-50 text-red-800 border-red-400" },
+  SUBMITTED: { label: "Envoyée", className: "bg-[#eef0f1] text-[#33434a] border-[#8a979b]" },
+  IN_REVIEW: { label: "En cours", className: "bg-[#e3eef8] text-[#1b4a73] border-[#5d8fbb]" },
+  PAUSED: { label: "En pause", className: "bg-warn-wash text-warn-ink border-[#c99a1c]" },
+  APPROVED: { label: "Validée", className: "bg-primary-wash text-primary-deep border-primary" },
+  REJECTED: { label: "Refusée", className: "bg-danger-wash text-[#7a1c14] border-danger" },
 };
 
 export function StatusBadge({ status }: { status: RequestStatus }) {
   const info = REQUEST_STATUS_INFO[status];
   return (
     <span
-      className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-sm font-medium ${info.className}`}
+      className={`badge ${info.className}`}
     >
       {info.label}
     </span>

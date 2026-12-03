@@ -9,11 +9,11 @@ import {
 } from "@/lib/workflow";
 
 const BUTTON_STYLES: Record<RequestAction, string> = {
-  START_REVIEW: "bg-primary text-primary-foreground",
-  APPROVE: "bg-green-700 text-white",
-  REJECT: "bg-red-700 text-white",
-  PAUSE: "bg-amber-600 text-black",
-  RESUME: "bg-primary text-primary-foreground",
+  START_REVIEW: "btn-primary",
+  APPROVE: "btn-primary",
+  REJECT: "btn-danger",
+  PAUSE: "btn-secondary",
+  RESUME: "btn-primary",
 };
 
 /** Boutons d'action disponibles pour le rôle connecté, avec motif si nécessaire. */
@@ -42,7 +42,7 @@ export function ActionPanel({ requestId, actions }: { requestId: string; actions
           ref={errorRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-md border-2 border-red-700 bg-red-50 px-4 py-3 text-red-800"
+          className="alert alert-danger"
         >
           {state.error}
         </p>
@@ -61,7 +61,7 @@ export function ActionPanel({ requestId, actions }: { requestId: string; actions
             name="note"
             rows={2}
             aria-describedby="note-hint"
-            className="mt-1 block w-full rounded-md border border-slate-500 px-3 py-2"
+            className=""
           />
         </div>
       )}
@@ -74,7 +74,7 @@ export function ActionPanel({ requestId, actions }: { requestId: string; actions
             name="action"
             value={action}
             disabled={pending}
-            className={`rounded-md px-4 py-2 font-medium hover:opacity-90 disabled:opacity-60 ${BUTTON_STYLES[action]}`}
+            className={`btn ${BUTTON_STYLES[action]}`}
           >
             {ACTION_LABELS[action]}
           </button>

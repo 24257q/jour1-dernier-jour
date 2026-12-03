@@ -24,6 +24,21 @@ export function demoPassword() {
  * de la page de connexion (uniquement si la base est vide).
  */
 
+/**
+ * Comptes de démonstration présentés au jury : à chaque déploiement, leur mot
+ * de passe est remis à la valeur actuelle de DEMO_PASSWORD (prisma/ensure-passwords.ts).
+ */
+export const DEMO_LOGINS = [
+  "admin@demo.fr",
+  "rh@demo.fr",
+  "it@demo.fr",
+  "manager@demo.fr",
+  "yanis@demo.fr",
+  "paul@demo.fr",
+  "emma@demo.fr",
+  "bruno@demo.fr",
+];
+
 const DAY = 24 * 60 * 60 * 1000;
 const inDays = (n: number) => new Date(Date.now() + n * DAY);
 

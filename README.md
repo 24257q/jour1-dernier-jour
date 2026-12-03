@@ -40,7 +40,7 @@ npm run dev               # http://localhost:3000
 
 ## Comptes de démonstration
 
-Chaque personne se connecte avec son adresse e-mail et son propre mot de passe. Les comptes de démonstration partagent le mot de passe défini par la variable `DEMO_PASSWORD` (en local, sans variable : `demo-local-2026`). En production, c'est la valeur que vous avez saisie dans Vercel (Settings → Environment Variables → `DEMO_PASSWORD`) : elle n'apparaît ni sur le site ni dans le code. Pour la changer : modifier la variable puis redéployer. Pour remettre les données de démonstration à zéro : `npm run db:seed` avec la `DATABASE_URL` de production.
+Chaque personne se connecte avec son adresse e-mail et son propre mot de passe. Les comptes de démonstration partagent le mot de passe défini par la variable `DEMO_PASSWORD` (en local, sans variable : `demo-local-2026`). En production, c'est la valeur que vous avez saisie dans Vercel (Settings → Environment Variables → `DEMO_PASSWORD`) : elle n'apparaît ni sur le site ni dans le code. Pour la changer : modifier la variable puis redéployer. **À chaque déploiement**, les comptes de démonstration reprennent automatiquement la valeur actuelle de `DEMO_PASSWORD` et sont déverrouillés (`prisma/ensure-passwords.ts`) : en cas de doute, un redéploiement suffit. Pour remettre les données de démonstration à zéro : `npm run db:seed` avec la `DATABASE_URL` de production.
 
 Le site n'affiche ni cette liste de comptes ni le mot de passe : ces informations ne figurent que dans ce fichier et dans le rapport.
 

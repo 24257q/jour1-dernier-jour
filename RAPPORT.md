@@ -1,0 +1,146 @@
+# Rapport — Défi FläktGroup « Jour 1 → Dernier jour »
+
+**Nuit de l'Info 2026** · Thème : Ergonomie / Accessibilité
+
+| | |
+|---|---|
+| Équipe | *[Nom de l'équipe]* |
+| Application | https://jour1-dernier-jour.vercel.app |
+| Code source | https://github.com/24257q/jour1-dernier-jour |
+| Nos choix (dans l'application) | https://jour1-dernier-jour.vercel.app/choix |
+
+---
+
+## 1. Le défi
+
+Chez FläktGroup, l'arrivée et le départ d'un collaborateur font intervenir plusieurs personnes : les RH demandent le compte, l'IT vérifie le matériel (et peut suspendre le dossier le temps d'une demande de budget), le manager reçoit un récapitulatif. Au départ, la boîte mail doit être surveillée un temps, puis l'IT et le manager doivent être relancés avant la fermeture. Dans un contexte international, des étapes sont oubliées.
+
+**Notre objectif : que chaque étape soit visible, et que personne ne soit oublié.**
+
+## 2. Notre réponse aux 6 éléments attendus
+
+| # | Élément attendu | Notre réponse | Où le voir |
+|---|---|---|---|
+| 1 | Arrivée en plusieurs étapes, validée par un autre rôle (acceptée / refusée / en attente / en pause) | Le RH crée la demande ; l'administrateur la prend en charge puis la valide ou la refuse (motif obligatoire) ; l'administrateur ou l'IT peut la mettre en pause (motif obligatoire) et la reprendre. | `/demandes`, `/demandes/nouvelle` |
+| 2 | Suivi en temps réel | Barre de progression, statut en toutes lettres, historique complet (qui, quoi, quand, pourquoi). La page se met à jour toute seule toutes les 5 s, et le changement est annoncé aux lecteurs d'écran. | `/demandes/[id]` |
+| 3 | Récapitulatif d'activation et onboarding guidé | À la validation, le compte est créé et un récapitulatif (identifiant, accès, matériel, date d'arrivée) est envoyé au RH, au manager et au nouvel arrivant. Celui-ci suit un parcours d'accueil en 5 étapes ; son manager est prévenu à la fin. | `/onboarding` |
+| 4 | Départ maîtrisé, conservation au choix, rappel avant suppression (RGPD) | Fermeture planifiée, conservation standard (30 j) ou longue (90 j), rappel 3 jours avant la fermeture, rappel 7 jours avant la suppression, puis anonymisation des données. Tâche automatique quotidienne. | `/departs` |
+| 5 | Parcours accessible (clavier, lecteur d'écran, contrastes) | Voir la partie 5 : 0 violation axe-core (WCAG 2.2 AA) sur 15 pages, Lighthouse Accessibilité 100. | Toute l'application |
+| 6 | Explication des choix de conception | Une page dédiée dans l'application, et ce rapport. | `/choix` |
+
+## 3. Démonstration en 5 minutes
+
+La page de connexion propose un compte par rôle, **sans mot de passe**, pour tester chaque acteur en un clic.
+
+1. **RH (Hugo RH)** → *Demandes* → *Nouvelle demande*. Envoyer le formulaire vide : les erreurs sont listées en haut et reliées à chaque champ. Le remplir et l'envoyer.
+2. Dans **une seconde fenêtre privée**, **Admin (Alice Admin)** → ouvrir la même demande → *Prendre en charge*.
+   → **Dans la fenêtre du RH, le statut change tout seul en moins de 5 secondes.**
+3. **IT (Inès IT)** → *Mettre en pause* sans motif : refusé. Avec motif (« Écran en rupture ») : en pause. Puis *Reprendre le traitement*.
+4. **Admin** → *Valider et créer le compte* : le nouveau compte apparaît sur la page de connexion, le récapitulatif est dans les notifications du manager.
+5. **Collaborateur (Yanis Nouveau)** → *Mon accueil* : cocher les étapes, le manager est prévenu à la fin.
+6. **Admin** → *Départs* → *Exécuter les échéances maintenant* : rappel avant fermeture (Bruno), rappel avant suppression (Claire), suppression RGPD (Denis devient « Compte supprimé »).
+
+> L'administrateur peut **réinitialiser la démonstration** depuis son tableau de bord (case de confirmation).
+
+![Suivi d'une demande en pause](docs/captures/04-suivi-demande-en-pause.png)
+
+## 4. Architecture
+
+| Couche | Choix | Pourquoi |
+|---|---|---|
+| Application | **Next.js 16** (App Router, Server Components, Server Actions) + TypeScript | Interface et logique serveur dans un seul projet ; les données sensibles ne quittent pas le serveur. |
+| Interface | Tailwind CSS, composants HTML natifs | Pas de bibliothèque lourde : les éléments natifs (boutons, cases, listes) sont accessibles par nature. |
+| Données | **PostgreSQL** (Prisma Postgres) + **Prisma 7** | Schéma typé, migrations versionnées et appliquées automatiquement à chaque déploiement. |
+| Hébergement | **Vercel** + **Vercel Cron** | Déploiement à chaque fusion sur `main`, tâche quotidienne pour les échéances. |
+
+### Le cœur : deux ensembles de règles, testés
+
+- **`src/lib/workflow.ts`** : la machine à états des demandes (qui peut faire quoi, et depuis quel état).
+- **`src/lib/lifecycle.ts`** : le calendrier du départ (quand relancer, fermer, supprimer).
+
+Les pages et les actions serveur ne font qu'appliquer ces règles. Un bouton n'apparaît que si l'action est permise, et **le serveur revérifie la règle avant d'écrire**. 14 tests unitaires (`npm test`).
+
+```
+Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : valider)──► Validée → compte créé
+   │                                       │  ▲
+   │                                       │  └──(Admin/IT : reprendre)──┐
+   └──────(Admin/IT : mettre en pause)─────┴──► En pause ────────────────┘
+                                           └──(Admin : refuser)──► Refusée
+```
+
+### Modèle de données
+
+`User` (5 rôles) · `AccountRequest` (la demande) · `RequestEvent` (l'historique) · `Closure` (le départ) · `Notification`.
+
+### Robustesse
+
+- **Concurrence** : une mise à jour n'est appliquée que si l'état n'a pas changé depuis sa lecture. Deux personnes qui agissent en même temps ne s'écrasent pas.
+- **Idempotence** : chaque échéance (rappel, fermeture, suppression) n'est exécutée qu'une fois, même si la tâche tourne plusieurs fois.
+- **Transactions** : chaque changement d'état, son historique et ses notifications sont enregistrés ensemble, ou pas du tout.
+
+## 5. Accessibilité
+
+### Ce que nous avons fait
+
+| Critère | Mise en œuvre |
+|---|---|
+| Clavier | Lien d'évitement « Aller au contenu principal » en premier ; focus toujours visible (contour orange 3 px) ; aucun piège clavier. |
+| Lecteur d'écran | Langue `fr` ; titres hiérarchisés ; repères (`header`, `nav`, `main`, `footer`) ; tableaux avec `caption` et `th scope` ; page courante en `aria-current` ; étape courante de la progression en `aria-current="step"`. |
+| Changements dynamiques | Statut d'une demande en zone `aria-live` ; chargements en `role="status"` ; erreurs en `role="alert"`. |
+| Formulaires | Étiquettes associées, champs obligatoires signalés en texte, `aria-invalid` et `aria-describedby` sur les champs en erreur, récapitulatif des erreurs qui reçoit le focus avec un lien vers chaque champ. |
+| Couleur | Le sens n'est jamais porté par la couleur seule : chaque statut est écrit en toutes lettres (WCAG 1.4.1). Contrastes AA (4,5:1 minimum). |
+| Boutons répétés | Nom accessible complet : « Se connecter en tant que Alice Admin », « Annuler le départ de Bruno Bientôt », « Marquer comme terminée : Lire la charte informatique ». |
+| Mise à jour automatique | Rafraîchissement sans voler le focus ni effacer une saisie (vérifié : texte et focus conservés après 8 rafraîchissements), et bouton « Suspendre » (WCAG 2.2.2). |
+| Mouvement | Animations désactivées si l'utilisateur le demande (`prefers-reduced-motion`). |
+| Zoom / mobile | Aucun défilement horizontal à 320 px de large (équivalent zoom 400 %, WCAG 1.4.10) ; les tableaux défilent dans leur propre zone. |
+
+### Ce que nous avons mesuré
+
+- **axe-core, WCAG 2.2 AA** : **0 violation sur 15 pages**, avec 5 rôles différents, y compris le formulaire avec ses erreurs affichées. Rejouable avec `npm run audit:a11y` → [`docs/a11y/rapport-axe.md`](docs/a11y/rapport-axe.md).
+- **Lighthouse** : **Accessibilité 100**, Bonnes pratiques 100, SEO 100 sur les pages publiques → [`docs/a11y/lighthouse.md`](docs/a11y/lighthouse.md).
+- **Tests manuels au clavier** : connexion, création de demande, actions, accueil, départ.
+
+**Défaut trouvé et corrigé pendant l'audit** : à 320 px, la page *Départs* débordait à 708 px. Un texte réservé aux lecteurs d'écran, positionné en absolu, sortait de la zone de défilement du tableau.
+
+![Formulaire avec erreurs accessibles](docs/captures/05-formulaire-erreurs-accessibles.png)
+
+## 6. Données personnelles (RGPD) et sécurité
+
+- **Minimisation** : deux durées de conservation seulement, expliquées en une phrase chacune.
+- **Suppression réelle** : à la fin de la conservation, le nom, l'e-mail, le poste et les notifications personnelles sont effacés. Seule une trace anonyme (dates, statuts) reste pour l'historique, et la notification de suppression ne contient volontairement pas le nom.
+- **Accès coupé immédiatement** : un compte fermé perd l'accès même si sa session est encore ouverte. Chaque page relit le compte en base.
+- **Session** : JWT signé (HS256) dans un cookie `HttpOnly`, `SameSite=Lax`, `Secure` en production, valable 8 h. Il ne contient que l'identifiant et le rôle.
+- **Autorisations** : vérifiées côté serveur à chaque page et chaque action. Un collaborateur qui ouvre la demande d'un autre obtient une page 404.
+- **Tâche automatique** : protégée par un secret (`CRON_SECRET`), comparé en temps constant.
+
+![Départs et échéances RGPD](docs/captures/07-departs-rgpd.png)
+
+## 7. Qualité et organisation
+
+- **GitHub** : une branche et une Pull Request par étape, chacune avec un objectif, la liste des changements et les vérifications faites. Le déploiement de prévisualisation Vercel est contrôlé avant chaque fusion.
+  1. Initialisation (Next.js, Tailwind, Prisma)
+  2. Base de données et données de démonstration — [PR #1](https://github.com/24257q/jour1-dernier-jour/pull/1)
+  3. Connexion par rôle — [PR #2](https://github.com/24257q/jour1-dernier-jour/pull/2)
+  4. Demandes et suivi en temps réel — [PR #3](https://github.com/24257q/jour1-dernier-jour/pull/3)
+  5. Accueil et départ RGPD — [PR #4](https://github.com/24257q/jour1-dernier-jour/pull/4)
+  6. Audit d'accessibilité, page « Nos choix », rapport
+- **Tests** :
+  - 14 tests unitaires des règles métier ;
+  - scénarios de bout en bout dans un vrai navigateur (Playwright), jusqu'à 5 utilisateurs simultanés ;
+  - audit d'accessibilité automatisé.
+- **Déploiement continu** : chaque fusion sur `main` est en ligne en moins d'une minute, migrations de base comprises.
+
+## 8. Limites et pistes
+
+Nous préférons les dire clairement :
+
+- **Connexion de démonstration sans mot de passe**, pour que le jury teste chaque rôle. En production, nous brancherions l'annuaire de l'entreprise (SSO / Microsoft Entra ID).
+- **Notifications dans l'application uniquement.** L'envoi d'e-mails (et la vraie surveillance de la boîte mail du partant) demanderait un accès à la messagerie de l'entreprise.
+- **Compte créé dans notre application**, pas dans les systèmes réels (Active Directory, Microsoft 365). L'étape « Valider et créer le compte » est l'endroit où brancher ces appels.
+- **Anonymisation** : les notifications reçues *par les autres* avant la suppression (« Compte fermé : Paul Partant ») gardent le nom. Une version suivante les anonymiserait aussi.
+- **Plan gratuit Vercel** : la tâche automatique ne passe qu'une fois par jour. C'est suffisant pour des échéances exprimées en jours.
+- **Internationalisation** : l'interface est en français. Le contexte international du défi appelle une version anglaise, que la structure des libellés permet d'ajouter.
+
+---
+
+*Captures d'écran complètes dans [`docs/captures/`](docs/captures/).*

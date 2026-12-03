@@ -2,6 +2,8 @@
 
 Projet réalisé pour la **Nuit de l'Info**, défi **FläktGroup** (thème : Ergonomie / Accessibilité).
 
+**Démo : https://jour1-dernier-jour.vercel.app** · **Rapport : [RAPPORT.md](RAPPORT.md)**
+
 L'application suit le **cycle de vie complet d'un compte utilisateur**, de la demande d'accès jusqu'à la fermeture. Plusieurs acteurs y interviennent (RH, IT, manager, administrateur) et chaque étape reste visible.
 
 ## Éléments attendus par le défi
@@ -12,8 +14,8 @@ L'application suit le **cycle de vie complet d'un compte utilisateur**, de la de
 | 2 | Suivi en temps réel de la demande | ✅ |
 | 3 | Récapitulatif d'activation et onboarding guidé | ✅ |
 | 4 | Départ maîtrisé : fermeture planifiée, durée de conservation, rappel avant suppression (RGPD) | ✅ |
-| 5 | Parcours accessible : clavier, lecteur d'écran, contrastes | ⏳ |
-| 6 | Explication des choix de conception | ⏳ |
+| 5 | Parcours accessible : clavier, lecteur d'écran, contrastes | ✅ 0 violation axe (WCAG 2.2 AA), Lighthouse 100 |
+| 6 | Explication des choix de conception | ✅ page `/choix` et [RAPPORT.md](RAPPORT.md) |
 
 ## Stack
 
@@ -58,6 +60,7 @@ Deux comptes déjà fermés (Claire Ancienne, Denis Expiré) servent à démontr
 | `npm run build` | Build de production |
 | `npm run lint` | Vérification ESLint |
 | `npm test` | Tests des règles métier (demandes et départs) |
+| `npm run audit:a11y [URL]` | Audit d'accessibilité axe-core sur 15 pages (application lancée) |
 | `npm run db:migrate` | Migrations Prisma (dev) |
 | `npm run db:deploy` | Migrations Prisma (production) |
 | `npm run db:seed` | Données de démonstration |

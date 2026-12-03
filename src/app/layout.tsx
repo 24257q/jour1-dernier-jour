@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
+import Link from "next/link";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
 
 const geistSans = Geist({
@@ -37,7 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <footer className="border-t border-border px-4 py-4 text-center text-sm text-muted">
-          Nuit de l&apos;Info — Défi FläktGroup
+          Nuit de l&apos;Info — Défi FläktGroup ·{" "}
+          <Link href="/choix" className="underline underline-offset-2">
+            Nos choix de conception
+          </Link>
         </footer>
       </body>
     </html>

@@ -74,7 +74,6 @@ async function RequestDetail({ params, searchParams }: PageProps<"/demandes/[id]
 
   return (
     <>
-      <LiveRefresh />
       {nouvelle && (
         <p role="status" className="mt-6 rounded-md border border-green-700 bg-green-50 px-4 py-3 text-green-800">
           Demande envoyée. Elle est maintenant visible par les administrateurs.
@@ -106,7 +105,9 @@ async function RequestDetail({ params, searchParams }: PageProps<"/demandes/[id]
           </p>
         )}
         <Progress status={request.status} />
-        <p className="mt-4 text-sm text-muted">Cette page se met à jour automatiquement.</p>
+        <div className="mt-4">
+          <LiveRefresh />
+        </div>
       </section>
 
       {actions.length > 0 && (

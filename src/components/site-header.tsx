@@ -2,46 +2,32 @@ import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { getCurrentUser } from "@/lib/dal";
 import { logout } from "@/app/actions/auth";
-import { ROLE_INFO } from "@/lib/roles";
-import { NavLinks } from "@/components/nav-links";
+import { getI18n } from "@/i18n/server";
 import type { Role } from "@/generated/prisma/enums";
+import { DesktopNav, LanguageSwitcher, MobileMenu, UserMenu, type NavItem } from "./header-client";
+
+type NavDict = Awaited<ReturnType<typeof getI18n>>["dict"]["nav"];
 
 /** Chaque rôle a son propre espace : seuls ses liens apparaissent. */
-const NAV: Record<Role, { href: string; label: string }[]> = {
-  EMPLOYEE: [
-    { href: "/dashboard", label: "Mon espace" },
-    { href: "/onboarding", label: "Mon accueil" },
-  ],
-  HR: [
-    { href: "/dashboard", label: "Tableau de bord" },
-    { href: "/demandes", label: "Demandes" },
-    { href: "/departs", label: "Départs" },
-  ],
-  IT: [
-    { href: "/dashboard", label: "Tableau de bord" },
-    { href: "/demandes", label: "Demandes" },
-    { href: "/departs", label: "Départs" },
-  ],
-  MANAGER: [
-    { href: "/dashboard", label: "Tableau de bord" },
-    { href: "/demandes", label: "Demandes" },
-    { href: "/departs", label: "Départs" },
-  ],
-  ADMIN: [
-    { href: "/dashboard", label: "Tableau de bord" },
-    { href: "/demandes", label: "Demandes" },
-    { href: "/departs", label: "Départs" },
-    { href: "/comptes", label: "Comptes" },
-  ],
-};
+function navFor(role: Role, n: NavDict): NavItem[] {
+  if (role === "EMPLOYEE")
+    return [
+      { href: "/dashboard", label: n.mySpace, icon: "dashboard" },
+      { href: "/onboarding", label: n.onboarding, icon: "onboarding" },
+    ];
+  const items: NavItem[] = [
+    { href: "/dashboard", label: n.dashboard, icon: "dashboard" },
+    { href: "/demandes", label: n.requests, icon: "requests" },
+    { href: "/departs", label: n.departures, icon: "departures" },
+  ];
+  if (role === "ADMIN") items.push({ href: "/comptes", label: n.accounts, icon: "accounts" });
+  return items;
+}
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <header className="on-ink bg-ink text-white">
-      <nav
-        aria-label="Navigation principale"
-        className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5"
-      >
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur-xl backdrop-saturate-150">
+      <nav aria-label={label} className="container-page relative flex h-16 items-center gap-4">
         {children}
       </nav>
     </header>
@@ -49,52 +35,60 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 export async function SiteHeader() {
-  const user = await getCurrentUser();
+  const [user, i18n] = await Promise.all([getCurrentUser(), getI18n()]);
+  const { dict, locale, format } = i18n;
+  const n = dict.nav;
+
+  const info = user && {
+    name: user.name,
+    space: format(n.space, { role: dict.roles[user.role].space }),
+    initials: user.name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase())
+      .join(""),
+  };
 
   return (
-    <Shell>
-      <div className="flex flex-wrap items-center gap-x-6">
-        <Link href={user ? "/dashboard" : "/"} className="py-4">
-          <Brand />
-        </Link>
-        {user && <NavLinks links={NAV[user.role]} />}
-      </div>
-
-      {user ? (
-        <div className="flex items-center gap-4 py-3">
-          <Link href="/compte" className="group text-right leading-tight">
-            <span className="block text-[0.9375rem] font-semibold group-hover:underline">{user.name}</span>
-            <span className="block text-sm text-white/75">
-              Espace {ROLE_INFO[user.role].label.toLowerCase()}
-            </span>
+    <Shell label={n.main}>
+      <Link href={user ? "/dashboard" : "/"} className="me-2 rounded-xl">
+        <Brand name={dict.meta.app} />
+      </Link>
+      {user && <DesktopNav items={navFor(user.role, n)} />}
+      <div className="ms-auto flex items-center gap-2.5">
+        {!user && (
+          <Link href="/choix" className="hidden rounded-full px-3 py-2 text-[0.9375rem] font-medium text-muted hover:text-ink sm:block">
+            {n.choices}
           </Link>
-          <form action={logout}>
-            <button
-              type="submit"
-              className="rounded-md border border-white/50 px-3 py-1.5 text-sm font-medium hover:border-white hover:bg-white/10"
-            >
-              Se déconnecter
-            </button>
-          </form>
-        </div>
-      ) : (
-        <Link
-          href="/login"
-          className="rounded-md bg-signal px-4 py-2 text-[0.9375rem] font-semibold text-ink hover:bg-[#f7cf6c]"
-        >
-          Se connecter
-        </Link>
-      )}
+        )}
+        <LanguageSwitcher current={locale} label={n.language} />
+        {info ? (
+          <>
+            <UserMenu user={info} accountLabel={n.account} logoutLabel={n.logout} logout={logout} />
+            <MobileMenu
+              items={navFor(user.role, n)}
+              user={info}
+              labels={{ open: n.openMenu, close: n.closeMenu, account: n.account, logout: n.logout }}
+              logout={logout}
+            />
+          </>
+        ) : (
+          <Link href="/login" className="btn btn-primary btn-sm h-10 px-4">
+            {n.login}
+          </Link>
+        )}
+      </div>
     </Shell>
   );
 }
 
-/** Affiché pendant le chargement de la session (même structure, sans compte). */
-export function SiteHeaderFallback() {
+/** Affiché pendant le chargement de la session (même hauteur, sans compte). */
+export async function SiteHeaderFallback() {
+  const { dict } = await getI18n();
   return (
-    <Shell>
-      <Link href="/" className="py-4">
-        <Brand />
+    <Shell label={dict.nav.main}>
+      <Link href="/" className="rounded-xl">
+        <Brand name={dict.meta.app} />
       </Link>
     </Shell>
   );

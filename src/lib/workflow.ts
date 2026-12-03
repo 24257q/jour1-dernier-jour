@@ -37,17 +37,5 @@ export function nextStatus(action: RequestAction): RequestStatus {
 /** Actions qui exigent un motif écrit (pour la traçabilité). */
 export const ACTIONS_REQUIRING_NOTE: RequestAction[] = ["REJECT", "PAUSE"];
 
-export const ACTION_LABELS: Record<RequestAction, string> = {
-  START_REVIEW: "Prendre en charge",
-  APPROVE: "Valider et créer le compte",
-  REJECT: "Refuser",
-  PAUSE: "Mettre en pause",
-  RESUME: "Reprendre le traitement",
-};
-
-/** Étapes affichées dans la barre de progression du suivi. */
-export const PROGRESS_STEPS: { status: RequestStatus; label: string }[] = [
-  { status: "SUBMITTED", label: "Envoyée" },
-  { status: "IN_REVIEW", label: "En cours" },
-  { status: "APPROVED", label: "Validée" },
-];
+/** Étapes affichées dans la barre de progression du suivi (libellés : dictionnaires). */
+export const PROGRESS_STEPS: RequestStatus[] = ["SUBMITTED", "IN_REVIEW", "APPROVED"];

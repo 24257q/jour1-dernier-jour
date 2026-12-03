@@ -15,17 +15,6 @@ export const RETENTION_DAYS: Record<RetentionPolicy, number> = {
   LONG: 90,
 };
 
-export const RETENTION_LABELS: Record<RetentionPolicy, { label: string; help: string }> = {
-  STANDARD: {
-    label: "Standard (30 jours)",
-    help: "Cas général : le temps de transférer les dossiers et de répondre aux derniers e-mails.",
-  },
-  LONG: {
-    label: "Longue (90 jours)",
-    help: "Si un dossier en cours ou une obligation légale impose de garder les données plus longtemps.",
-  },
-};
-
 /** Rappel envoyé avant la fermeture du compte. */
 export const CLOSE_REMINDER_DAYS = 3;
 /** Rappel envoyé avant la suppression définitive des données. */

@@ -34,7 +34,7 @@ function isDemoPassword(password: string) {
   return timingSafeEqual(a, b);
 }
 
-const GENERIC_ERROR = "E-mail ou mot de passe incorrect.";
+const GENERIC_ERROR = "errors.generic";
 
 /**
  * Connexion par e-mail et mot de passe. Le message d'erreur est le même que
@@ -47,10 +47,10 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   if (!email || !password) {
     return {
       email,
-      error: "Saisissez votre e-mail et votre mot de passe.",
+      error: "errors.missingLogin",
       fieldErrors: {
-        email: email ? undefined : ["Saisissez votre adresse e-mail."],
-        password: password ? undefined : ["Saisissez votre mot de passe."],
+        email: email ? undefined : ["errors.missingEmail"],
+        password: password ? undefined : ["errors.missingPassword"],
       },
     };
   }
@@ -71,7 +71,7 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   if (user?.lockedUntil && user.lockedUntil > new Date()) {
     return {
       email,
-      error: `Trop d'essais. Ce compte est verrouillé pendant ${LOCK_MINUTES} minutes : réessayez plus tard.`,
+      error: "errors.locked",
     };
   }
 
@@ -101,7 +101,7 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   }
 
   if (user.status === "CLOSED" || user.status === "DELETED") {
-    return { email, error: "Ce compte est fermé : il ne donne plus accès à l'application." };
+    return { email, error: "errors.closedAccount" };
   }
 
   await prisma.user.update({
@@ -121,13 +121,13 @@ const passwordSchema = z
   .object({
     password: z
       .string()
-      .min(PASSWORD_MIN_LENGTH, `Au moins ${PASSWORD_MIN_LENGTH} caractères.`)
-      .max(200, "200 caractères au maximum."),
+      .min(PASSWORD_MIN_LENGTH, "errors.passwordMin")
+      .max(200, "errors.passwordMax"),
     confirm: z.string(),
   })
   .refine((d) => d.password === d.confirm, {
     path: ["confirm"],
-    message: "Les deux mots de passe ne sont pas identiques.",
+    message: "errors.passwordMismatch",
   });
 
 /**
@@ -141,7 +141,7 @@ export async function activateAccount(_prev: FormState, formData: FormData): Pro
     confirm: formData.get("confirm"),
   });
   if (!parsed.success) {
-    return { error: "Le mot de passe n'est pas valide.", fieldErrors: z.flattenError(parsed.error).fieldErrors };
+    return { error: "errors.passwordInvalid", fieldErrors: z.flattenError(parsed.error).fieldErrors };
   }
 
   const user = await prisma.user.findUnique({
@@ -149,7 +149,7 @@ export async function activateAccount(_prev: FormState, formData: FormData): Pro
     select: { id: true, role: true, status: true, activationExpires: true, onboardingSteps: true },
   });
   if (!user || !user.activationExpires || user.activationExpires < new Date() || user.status === "CLOSED" || user.status === "DELETED") {
-    return { error: "Ce lien n'est plus valable. Demandez un nouveau lien aux ressources humaines." };
+    return { error: "errors.linkInvalid" };
   }
 
   await prisma.user.update({
@@ -177,17 +177,17 @@ export async function changePassword(_prev: FormState, formData: FormData): Prom
     confirm: formData.get("confirm"),
   });
   if (!parsed.success) {
-    return { error: "Le nouveau mot de passe n'est pas valide.", fieldErrors: z.flattenError(parsed.error).fieldErrors };
+    return { error: "errors.passwordInvalid", fieldErrors: z.flattenError(parsed.error).fieldErrors };
   }
   const user = await prisma.user.findUnique({ where: { id: session.id }, select: { passwordHash: true } });
   if (!(await verifyPassword(current, user?.passwordHash))) {
-    return { error: "Le mot de passe actuel est incorrect.", fieldErrors: { current: ["Le mot de passe actuel est incorrect."] } };
+    return { error: "errors.currentWrong", fieldErrors: { current: ["errors.currentWrong"] } };
   }
   await prisma.user.update({
     where: { id: session.id },
     data: { passwordHash: await hashPassword(parsed.data.password) },
   });
-  return { success: "Mot de passe modifié." };
+  return { success: "errors.passwordChanged" };
 }
 
 /**

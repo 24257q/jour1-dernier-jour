@@ -1,7 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// Schéma : cycle de vie complet d'un compte utilisateur
+// (demande → validation → activation → départ → suppression).
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +8,154 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+/// Les acteurs du processus.
+enum Role {
+  HR // Ressources humaines : demande la création du compte
+  IT // Informatique : vérifie le matériel, peut mettre en pause (budget)
+  MANAGER // Reçoit le récapitulatif, est relancé avant la fermeture
+  ADMIN // Valide ou refuse les demandes
+  EMPLOYEE // Le collaborateur dont le compte est géré
+}
+
+/// État d'une demande de création de compte.
+enum RequestStatus {
+  SUBMITTED // Envoyée
+  IN_REVIEW // En cours de traitement
+  PAUSED // En pause (ex. matériel manquant, demande de budget)
+  APPROVED // Validée : le compte est créé
+  REJECTED // Refusée
+}
+
+/// État du compte lui-même.
+enum AccountStatus {
+  ACTIVE
+  CLOSURE_SCHEDULED // Départ planifié
+  CLOSED // Fermé : boîte mail surveillée, données conservées
+  DELETED // Données supprimées définitivement
+}
+
+/// Durée de conservation des données après la fermeture (RGPD).
+enum RetentionPolicy {
+  STANDARD // 30 jours
+  LONG // 90 jours
+}
+
+enum ClosureStatus {
+  SCHEDULED
+  CLOSED
+  DELETED
+  CANCELLED
+}
+
+model User {
+  id                    String        @id @default(cuid())
+  name                  String
+  email                 String        @unique
+  role                  Role
+  status                AccountStatus @default(ACTIVE)
+  department            String?
+  jobTitle              String?
+  onboardingCompletedAt DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  managerId String?
+  manager   User?   @relation("ManagerReports", fields: [managerId], references: [id])
+  reports   User[]  @relation("ManagerReports")
+
+  requestsMade     AccountRequest[] @relation("RequestRequester")
+  requestsManaged  AccountRequest[] @relation("RequestManager")
+  requestsReviewed AccountRequest[] @relation("RequestReviewer")
+  originRequest    AccountRequest?  @relation("RequestCreatedUser")
+
+  events            RequestEvent[]
+  notifications     Notification[]
+  closure           Closure?       @relation("ClosureUser")
+  closuresScheduled Closure[]      @relation("ClosureScheduledBy")
+}
+
+model AccountRequest {
+  id           String        @id @default(cuid())
+  fullName     String
+  email        String
+  jobTitle     String
+  department   String
+  startDate    DateTime
+  equipment    String[] // Matériel demandé (ordinateur, écran, badge…)
+  comment      String?
+  status       RequestStatus @default(SUBMITTED)
+  pauseReason  String? // Pourquoi la demande est en pause
+  decisionNote String? // Motif de la décision (refus notamment)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  requesterId String
+  requester   User    @relation("RequestRequester", fields: [requesterId], references: [id])
+  managerId   String
+  manager     User    @relation("RequestManager", fields: [managerId], references: [id])
+  reviewerId  String?
+  reviewer    User?   @relation("RequestReviewer", fields: [reviewerId], references: [id])
+
+  createdUserId String? @unique
+  createdUser   User?   @relation("RequestCreatedUser", fields: [createdUserId], references: [id])
+
+  events RequestEvent[]
+
+  @@index([status])
+}
+
+/// Historique : chaque changement d'état est tracé (qui, quoi, quand).
+model RequestEvent {
+  id         String         @id @default(cuid())
+  fromStatus RequestStatus?
+  toStatus   RequestStatus
+  note       String?
+  createdAt  DateTime       @default(now())
+
+  requestId String
+  request   AccountRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  actorId   String?
+  actor     User?          @relation(fields: [actorId], references: [id])
+
+  @@index([requestId, createdAt])
+}
+
+/// Départ d'un collaborateur : fermeture planifiée puis suppression.
+model Closure {
+  id                     String          @id @default(cuid())
+  closeAt                DateTime // Date de fermeture du compte
+  retention              RetentionPolicy @default(STANDARD)
+  deleteAt               DateTime // closeAt + durée de conservation
+  mailboxWatchUntil      DateTime // Surveillance de la boîte mail jusqu'à
+  status                 ClosureStatus   @default(SCHEDULED)
+  reminderSentAt         DateTime? // Rappel envoyé avant la fermeture
+  deletionReminderSentAt DateTime? // Rappel envoyé avant la suppression
+  reason                 String?
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+
+  userId        String @unique
+  user          User   @relation("ClosureUser", fields: [userId], references: [id])
+  scheduledById String
+  scheduledBy   User   @relation("ClosureScheduledBy", fields: [scheduledById], references: [id])
+
+  @@index([status, closeAt])
+  @@index([status, deleteAt])
+}
+
+/// Notifications in-app (récapitulatifs, rappels, changements d'état).
+model Notification {
+  id        String    @id @default(cuid())
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
 }

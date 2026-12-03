@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Brand } from "@/components/brand";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jour 1 → Dernier jour",
+  title: "Jour 1 – Dernier jour",
   description:
     "Cycle de vie complet d'un compte utilisateur : demande, validation, activation, départ.",
 };
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3"
           >
             <Link href="/" className="font-semibold">
-              Jour 1 → Dernier jour
+              <Brand />
             </Link>
           </nav>
         </header>

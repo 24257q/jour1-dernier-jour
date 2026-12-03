@@ -11,7 +11,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "vercel-build": "prisma generate && if [ -n \"$DATABASE_URL\" ]; then prisma migrate deploy; else echo \"DATABASE_URL absente : migrations ignorées\"; fi && next build"
+    "vercel-build": "prisma generate && if [ -n \"$DATABASE_URL\" ]; then prisma migrate deploy; else echo \"DATABASE_URL absente : migrations ignorées\"; fi && next build",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -24,7 +25,8 @@
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -8,8 +8,8 @@ L'application suit le **cycle de vie complet d'un compte utilisateur**, de la de
 
 | # | Élément | Statut |
 |---|---|---|
-| 1 | Arrivée en plusieurs étapes : demande validée par un autre rôle (acceptée / refusée / en attente / en pause) | ⏳ |
-| 2 | Suivi en temps réel de la demande | ⏳ |
+| 1 | Arrivée en plusieurs étapes : demande validée par un autre rôle (acceptée / refusée / en attente / en pause) | ✅ |
+| 2 | Suivi en temps réel de la demande | ✅ |
 | 3 | Récapitulatif d'activation et onboarding guidé | ⏳ |
 | 4 | Départ maîtrisé : fermeture planifiée, durée de conservation, rappel avant suppression (RGPD) | ⏳ |
 | 5 | Parcours accessible : clavier, lecteur d'écran, contrastes | ⏳ |
@@ -53,10 +53,32 @@ La page `/login` propose un compte par rôle, sans mot de passe, pour que le jur
 | `npm run dev` | Serveur de développement |
 | `npm run build` | Build de production |
 | `npm run lint` | Vérification ESLint |
+| `npm test` | Tests de la machine à états des demandes |
 | `npm run db:migrate` | Migrations Prisma (dev) |
 | `npm run db:deploy` | Migrations Prisma (production) |
 | `npm run db:seed` | Données de démonstration |
 
 ## Choix de conception
 
-*(À compléter au fil du projet : voir élément 6 du défi.)*
+### Une machine à états unique
+
+Les règles « qui peut faire quoi, et quand » sont regroupées dans `src/lib/workflow.ts` et couvertes par des tests. Les pages et les actions serveur ne font que les appliquer : un bouton n'apparaît que si l'action est permise, et le serveur revérifie la règle avant d'écrire.
+
+```
+Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : valider)──► Validée → compte créé
+   │                                       │  ▲
+   │                                       │  └──(Admin/IT : reprendre)──┐
+   └──────(Admin/IT : mettre en pause)─────┴──► En pause ────────────────┘
+                                           └──(Admin : refuser)──► Refusée
+```
+
+### Rien n'est oublié
+
+- Chaque changement d'état est enregistré dans un **historique** (qui, quoi, quand, pourquoi).
+- Refuser ou mettre en pause **exige un motif**, visible de tous les acteurs.
+- Chaque étape **notifie** les personnes concernées (RH, manager, nouvel arrivant).
+- Deux personnes qui agissent en même temps ne peuvent pas écraser le travail de l'autre : la mise à jour est conditionnée à l'état lu.
+
+### Suivi en temps réel
+
+La page de suivi se rafraîchit toutes les 5 secondes, uniquement quand l'onglet est visible. Le statut est dans une zone `aria-live` : un lecteur d'écran annonce le changement sans que l'utilisateur ait à chercher.

@@ -1,0 +1,47 @@
+import "server-only";
+import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@/generated/prisma/client";
+import type { Role } from "@/generated/prisma/enums";
+
+/** Qui peut voir quelles demandes : filtre appliqué à chaque lecture. */
+export function requestVisibility(user: { id: string; role: Role }): Prisma.AccountRequestWhereInput {
+  switch (user.role) {
+    case "ADMIN":
+    case "IT":
+    case "HR":
+      return {};
+    case "MANAGER":
+      return { managerId: user.id };
+    case "EMPLOYEE":
+      return { createdUserId: user.id };
+  }
+}
+
+export async function getVisibleRequest(id: string, user: { id: string; role: Role }) {
+  return prisma.accountRequest.findFirst({
+    where: { id, ...requestVisibility(user) },
+    include: {
+      requester: { select: { name: true } },
+      manager: { select: { name: true } },
+      reviewer: { select: { name: true } },
+      createdUser: { select: { email: true } },
+      events: {
+        orderBy: { createdAt: "asc" },
+        include: { actor: { select: { name: true, role: true } } },
+      },
+    },
+  });
+}
+
+/** Crée une notification in-app pour chaque destinataire (sans doublon). */
+export async function notify(
+  tx: Prisma.TransactionClient,
+  userIds: (string | null | undefined)[],
+  notification: { title: string; body: string; link?: string },
+) {
+  const unique = [...new Set(userIds.filter((id): id is string => Boolean(id)))];
+  if (unique.length === 0) return;
+  await tx.notification.createMany({
+    data: unique.map((userId) => ({ userId, ...notification })),
+  });
+}

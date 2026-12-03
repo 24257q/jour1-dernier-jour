@@ -3,6 +3,7 @@ import { Brand } from "@/components/brand";
 import { getCurrentUser } from "@/lib/dal";
 import { logout } from "@/app/actions/auth";
 import { ROLE_INFO } from "@/lib/roles";
+import { NavLinks } from "@/components/nav-links";
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
@@ -16,6 +17,15 @@ export async function SiteHeader() {
         <Link href={user ? "/dashboard" : "/"} className="font-semibold">
           <Brand />
         </Link>
+
+        {user && (
+          <NavLinks
+            links={[
+              { href: "/dashboard", label: "Tableau de bord" },
+              { href: "/demandes", label: "Demandes" },
+            ]}
+          />
+        )}
 
         {user ? (
           <div className="flex items-center gap-4">

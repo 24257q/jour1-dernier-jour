@@ -15,7 +15,7 @@ L'application suit le **cycle de vie complet d'un compte utilisateur**, de la de
 | 3 | Récapitulatif d'activation et onboarding guidé | ✅ |
 | 4 | Départ maîtrisé : fermeture planifiée, durée de conservation, rappel avant suppression (RGPD) | ✅ |
 | 5 | Parcours accessible : clavier, lecteur d'écran, contrastes | ✅ 0 violation axe (WCAG 2.2 AA), Lighthouse 100 |
-| 6 | Explication des choix de conception | ✅ page `/choix` et [RAPPORT.md](RAPPORT.md) |
+| 6 | Explication des choix de conception | ✅ [RAPPORT.md](RAPPORT.md) (l'application elle-même ne contient aucun texte de démonstration) |
 | + | Trois langues : français, anglais, arabe (de droite à gauche) | ✅ sélecteur dans l'en-tête, choix mémorisé |
 
 ## Stack
@@ -40,7 +40,9 @@ npm run dev               # http://localhost:3000
 
 ## Comptes de démonstration
 
-Chaque personne se connecte avec son adresse e-mail et son propre mot de passe. Les comptes de démonstration partagent le mot de passe défini par la variable `DEMO_PASSWORD` (en local, sans variable : `demo-local-2026`). En production, c'est la valeur que vous avez saisie dans Vercel (Settings → Environment Variables → `DEMO_PASSWORD`) : elle n'apparaît ni sur le site ni dans le code. Pour la changer : modifier la variable, redéployer, puis « Réinitialiser la démo » depuis le compte Admin. Si la base est vide, un bouton permet de créer les données de démonstration.
+Chaque personne se connecte avec son adresse e-mail et son propre mot de passe. Les comptes de démonstration partagent le mot de passe défini par la variable `DEMO_PASSWORD` (en local, sans variable : `demo-local-2026`). En production, c'est la valeur que vous avez saisie dans Vercel (Settings → Environment Variables → `DEMO_PASSWORD`) : elle n'apparaît ni sur le site ni dans le code. Pour la changer : modifier la variable puis redéployer. Pour remettre les données de démonstration à zéro : `npm run db:seed` avec la `DATABASE_URL` de production.
+
+Le site n'affiche ni cette liste de comptes ni le mot de passe : ces informations ne figurent que dans ce fichier et dans le rapport.
 
 Les nouveaux comptes (créés à la validation d'une demande) n'ont pas de mot de passe : le collaborateur le choisit grâce à son **lien d'activation** personnel, affiché aux RH et à l'admin sur la page de la demande. L'admin peut créer un lien de réinitialisation depuis **Comptes**.
 
@@ -55,7 +57,7 @@ Les nouveaux comptes (créés à la validation d'une demande) n'ont pas de mot d
 | Collaborateur | Emma Employée (`emma@demo.fr`) | En poste, accueil terminé |
 | Collaborateur | Léa Arrivée | Compte validé, en attente d'activation (lien sur sa demande) |
 
-Deux comptes déjà fermés (Claire Ancienne, Denis Expiré) servent à démontrer le rappel avant suppression et la suppression RGPD : connecté en Admin, page **Départs**, bouton **Exécuter les échéances maintenant**. L'admin peut aussi **réinitialiser la démo** depuis son tableau de bord.
+Deux comptes déjà fermés (Claire Ancienne, Denis Expiré) servent à démontrer le rappel avant suppression et la suppression RGPD : connecté en Admin, page **Départs**, bouton **Exécuter les échéances maintenant**.
 
 ## Scripts
 
@@ -65,7 +67,7 @@ Deux comptes déjà fermés (Claire Ancienne, Denis Expiré) servent à démontr
 | `npm run build` | Build de production |
 | `npm run lint` | Vérification ESLint |
 | `npm test` | Tests des règles métier (demandes et départs) |
-| `npm run audit:a11y [URL]` | Audit d'accessibilité axe-core sur 19 pages × 3 langues (application lancée) |
+| `npm run audit:a11y [URL]` | Audit d'accessibilité axe-core sur 18 pages × 3 langues (application lancée) |
 | `npm run db:migrate` | Migrations Prisma (dev) |
 | `npm run db:deploy` | Migrations Prisma (production) |
 | `npm run db:seed` | Données de démonstration |

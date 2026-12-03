@@ -56,11 +56,6 @@ export async function SiteHeader() {
       </Link>
       {user && <DesktopNav items={navFor(user.role, n)} />}
       <div className="ms-auto flex items-center gap-2.5">
-        {!user && (
-          <Link href="/choix" className="hidden rounded-full px-3 py-2 text-[0.9375rem] font-medium text-muted hover:text-ink sm:block">
-            {n.choices}
-          </Link>
-        )}
         <LanguageSwitcher current={locale} label={n.language} />
         {info ? (
           <>

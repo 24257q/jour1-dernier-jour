@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import type { FormState } from "@/app/actions/auth";
 import { Field } from "@/components/field";
 import { useI18n } from "@/i18n/client";
+import { PasswordInput } from "@/components/password-input";
 
 /** Formulaire « nouveau mot de passe » (activation ou changement). */
 export function PasswordForm({
@@ -43,7 +44,7 @@ export function PasswordForm({
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       {askCurrent && (
         <Field id="current" label={d.password.current} required errors={state.fieldErrors?.current}>
-          {(p) => <input {...p} type="password" autoComplete="current-password" />}
+          {(p) => <PasswordInput {...p} autoComplete="current-password" />}
         </Field>
       )}
       <Field
@@ -53,10 +54,10 @@ export function PasswordForm({
         required
         errors={state.fieldErrors?.password}
       >
-        {(p) => <input {...p} type="password" autoComplete="new-password" />}
+        {(p) => <PasswordInput {...p} autoComplete="new-password" />}
       </Field>
       <Field id="confirm" label={d.password.confirm} required errors={state.fieldErrors?.confirm}>
-        {(p) => <input {...p} type="password" autoComplete="new-password" />}
+        {(p) => <PasswordInput {...p} autoComplete="new-password" />}
       </Field>
       <button type="submit" disabled={pending} className="btn btn-primary w-full sm:w-auto">
         {pending ? d.common.saving : submitLabel}

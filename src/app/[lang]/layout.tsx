@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Readex_Pro } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
-import Link from "next/link";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
 import { Brand } from "@/components/brand";
 import { I18nProvider } from "@/i18n/client";
@@ -43,19 +42,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             {children}
           </main>
           <footer className="border-t border-line bg-surface">
-            <div className="container-page flex flex-wrap items-center justify-between gap-4 py-7 text-sm text-muted">
-              <div className="flex items-center gap-4">
-                <Brand name={dict.meta.app} compact />
-                <p>{dict.nav.footer}</p>
-              </div>
-              <p className="flex gap-5">
-                <Link href="/choix" className="link">
-                  {dict.meta.choices}
-                </Link>
-                <a href="https://github.com/24257q/jour1-dernier-jour" className="link">
-                  {dict.nav.source}
-                </a>
-              </p>
+            <div className="container-page flex items-center gap-3 py-6 text-sm text-muted">
+              <Brand name={dict.meta.app} compact />
+              <p>© 2026 {dict.meta.app}</p>
             </div>
           </footer>
         </I18nProvider>

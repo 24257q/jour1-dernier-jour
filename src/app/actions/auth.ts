@@ -7,7 +7,6 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { createSession, deleteSession } from "@/lib/session";
 import { requireUser } from "@/lib/dal";
-import { resetDemoData } from "@/lib/demo-data";
 import {
   ACTIVATION_DAYS,
   LOCK_MINUTES,
@@ -206,23 +205,4 @@ export async function issueActivationLink(formData: FormData) {
     },
   });
   revalidatePath("/comptes");
-}
-
-/** Crée les données de démo, uniquement si la base ne contient aucun compte. */
-export async function initDemoData() {
-  const count = await prisma.user.count();
-  if (count === 0) await resetDemoData(prisma);
-  redirect("/login");
-}
-
-/**
- * Remet la démonstration à zéro (Admin uniquement) : utile avant de présenter
- * l'application au jury. La session est fermée car les comptes sont recréés.
- */
-export async function resetDemo(formData: FormData) {
-  await requireUser(["ADMIN"]);
-  if (formData.get("confirm") !== "on") redirect("/dashboard?reset=confirm");
-  await resetDemoData(prisma);
-  await deleteSession();
-  redirect("/login");
 }

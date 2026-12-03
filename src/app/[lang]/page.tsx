@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BadgeCheck,
   BellRing,
-  Compass,
   Languages,
   ShieldCheck,
   Sparkles,
@@ -13,7 +12,7 @@ import { HeroLifeline } from "@/components/lifeline";
 import { getI18n } from "@/i18n/server";
 import type { Role } from "@/generated/prisma/enums";
 
-const FEATURE_ICONS = [UserRoundCheck, BellRing, Sparkles, ShieldCheck, Languages, Compass];
+const FEATURE_ICONS = [UserRoundCheck, BellRing, Sparkles, ShieldCheck, Languages];
 const ROLES: Role[] = ["HR", "ADMIN", "IT", "MANAGER", "EMPLOYEE"];
 
 /** Courants d'air décoratifs du héros (animés sauf si l'utilisateur réduit les animations). */
@@ -38,7 +37,7 @@ async function Preview() {
     { label: dict.detail.stepActivated, state: "todo" },
   ] as const;
   return (
-    <figure className="relative">
+    <figure className="relative hidden sm:block">
       <figcaption className="sr-only">{h.previewLabel}</figcaption>
       <div aria-hidden="true" className="rise relative rounded-[22px] border border-white/10 bg-white/[0.06] p-2 shadow-2xl backdrop-blur">
         <div className="rounded-2xl bg-surface p-5 text-ink sm:p-6">
@@ -96,13 +95,9 @@ export default async function Home() {
     <>
       <section aria-labelledby="hero-title" className="on-dark surface-ink relative overflow-hidden">
         <Airflow />
-        <div className="container-page relative grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:pb-24">
+        <div className="container-page relative grid items-center gap-14 pb-14 pt-10 sm:pb-20 sm:pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:pb-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-white/85">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
-              {h.badge}
-            </p>
-            <h1 id="hero-title" className="tracking-display mt-6 text-[clamp(2.5rem,6.2vw,4.5rem)] font-bold leading-[1.02]">
+            <h1 id="hero-title" className="tracking-display text-[clamp(2.25rem,6.2vw,4.5rem)] font-bold leading-[1.02]">
               {h.title}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{h.lede}</p>
@@ -111,15 +106,12 @@ export default async function Home() {
                 {h.ctaLogin}
                 <ArrowRight aria-hidden="true" size={18} className="rtl:-scale-x-100" />
               </Link>
-              <Link href="/choix" className="btn h-12 border-white/25 px-6 text-base text-white hover:border-white/60 hover:bg-white/5">
-                {h.ctaChoices}
-              </Link>
             </div>
           </div>
           <Preview />
         </div>
 
-        <div className="container-page relative border-t border-white/10 pb-20 pt-14">
+        <div className="container-page relative border-t border-white/10 pb-14 pt-10 sm:pb-20 sm:pt-14">
           <h2 className="text-sm font-semibold text-aqua">{h.cycleTitle}</h2>
           <div className="mt-8">
             <HeroLifeline stages={h.stages} />
@@ -127,23 +119,25 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="features-title" className="container-page py-20">
+      <section aria-labelledby="features-title" className="container-page py-14 sm:py-20">
         <div className="max-w-2xl">
           <h2 id="features-title" className="tracking-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold">
             {h.featuresTitle}
           </h2>
           <p className="lede">{h.featuresLede}</p>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {h.features.map((f, i) => {
             const Icon = FEATURE_ICONS[i] ?? BadgeCheck;
             return (
-              <li key={f.title} className="card card-pad group transition-transform duration-200 hover:-translate-y-0.5">
-                <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+              <li key={f.title} className={`card group flex gap-4 p-5 transition-transform sm:block sm:p-7 duration-200 hover:-translate-y-0.5 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === h.features.length - 1 && i % 2 === 0 ? "sm:col-span-2" : ""}`}>
+                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                   <Icon size={21} />
                 </span>
-                <h3 className="mt-5 text-lg font-semibold">{f.title}</h3>
-                <p className="mt-1.5 text-muted">{f.text}</p>
+                <span>
+                  <h3 className="text-lg font-semibold sm:mt-5">{f.title}</h3>
+                  <p className="mt-1 text-[0.9375rem] text-muted sm:mt-1.5 sm:text-base">{f.text}</p>
+                </span>
               </li>
             );
           })}
@@ -151,16 +145,16 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="roles-title" className="border-y border-line bg-surface">
-        <div className="container-page grid gap-10 py-20 lg:grid-cols-[1fr_1.6fr]">
+        <div className="container-page grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <h2 id="roles-title" className="tracking-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold">
               {h.rolesTitle}
             </h2>
             <p className="lede">{h.rolesLede}</p>
           </div>
-          <dl className="grid gap-3 sm:grid-cols-2">
+          <dl className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
             {ROLES.map((role, i) => (
-              <div key={role} className={`rounded-2xl border border-line bg-mist p-5 ${i === 0 ? "sm:col-span-2" : ""}`}>
+              <div key={role} className={`rounded-2xl border border-line bg-mist p-4 sm:p-5 ${i === 0 ? "sm:col-span-2" : ""}`}>
                 <dt className="flex items-center gap-2.5 font-semibold">
                   <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand" />
                   {dict.roles[role].label}
@@ -172,7 +166,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="cta-title" className="container-page py-20">
+      <section aria-labelledby="cta-title" className="container-page py-14 sm:py-20">
         <div className="on-dark surface-ink relative overflow-hidden rounded-[28px] px-6 py-14 text-center sm:px-12">
           <h2 id="cta-title" className="tracking-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold">
             {h.ctaTitle}

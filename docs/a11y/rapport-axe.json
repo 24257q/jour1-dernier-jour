@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T22:27:02.205Z",
+  "date": "2026-12-03T23:15:41.470Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -20,21 +20,14 @@
       "page": "Connexion [fr]",
       "lang": "fr",
       "url": "/login",
-      "passes": 50,
+      "passes": 42,
       "violations": []
     },
     {
       "page": "Connexion, erreur affichée [fr]",
       "lang": "fr",
       "url": "/login",
-      "passes": 50,
-      "violations": []
-    },
-    {
-      "page": "Nos choix [fr]",
-      "lang": "fr",
-      "url": "/choix",
-      "passes": 40,
+      "passes": 42,
       "violations": []
     },
     {
@@ -83,13 +76,13 @@
       "page": "Tableau de bord (Admin) [fr]",
       "lang": "fr",
       "url": "/dashboard",
-      "passes": 45,
+      "passes": 42,
       "violations": []
     },
     {
       "page": "Suivi d'une demande (avec actions) [fr]",
       "lang": "fr",
-      "url": "/demandes/cmx84iktn0006x07dfa262zif",
+      "url": "/demandes/cmx869czu0006rs7d9qindued",
       "passes": 45,
       "violations": []
     },
@@ -153,21 +146,14 @@
       "page": "Connexion [en]",
       "lang": "en",
       "url": "/login",
-      "passes": 50,
+      "passes": 42,
       "violations": []
     },
     {
       "page": "Connexion, erreur affichée [en]",
       "lang": "en",
       "url": "/login",
-      "passes": 50,
-      "violations": []
-    },
-    {
-      "page": "Nos choix [en]",
-      "lang": "en",
-      "url": "/choix",
-      "passes": 40,
+      "passes": 42,
       "violations": []
     },
     {
@@ -216,13 +202,13 @@
       "page": "Tableau de bord (Admin) [en]",
       "lang": "en",
       "url": "/dashboard",
-      "passes": 45,
+      "passes": 42,
       "violations": []
     },
     {
       "page": "Suivi d'une demande (avec actions) [en]",
       "lang": "en",
-      "url": "/demandes/cmx84iktn0006x07dfa262zif",
+      "url": "/demandes/cmx869czu0006rs7d9qindued",
       "passes": 45,
       "violations": []
     },
@@ -286,21 +272,14 @@
       "page": "Connexion [ar]",
       "lang": "ar",
       "url": "/login",
-      "passes": 50,
+      "passes": 42,
       "violations": []
     },
     {
       "page": "Connexion, erreur affichée [ar]",
       "lang": "ar",
       "url": "/login",
-      "passes": 50,
-      "violations": []
-    },
-    {
-      "page": "Nos choix [ar]",
-      "lang": "ar",
-      "url": "/choix",
-      "passes": 40,
+      "passes": 42,
       "violations": []
     },
     {
@@ -314,7 +293,7 @@
       "page": "Tableau de bord (RH) [ar]",
       "lang": "ar",
       "url": "/dashboard",
-      "passes": 41,
+      "passes": 42,
       "violations": []
     },
     {
@@ -349,13 +328,13 @@
       "page": "Tableau de bord (Admin) [ar]",
       "lang": "ar",
       "url": "/dashboard",
-      "passes": 44,
+      "passes": 42,
       "violations": []
     },
     {
       "page": "Suivi d'une demande (avec actions) [ar]",
       "lang": "ar",
-      "url": "/demandes/cmx84iktn0006x07dfa262zif",
+      "url": "/demandes/cmx869czu0006rs7d9qindued",
       "passes": 45,
       "violations": []
     },
@@ -384,28 +363,28 @@
       "page": "Tableau de bord (collaborateur) [ar]",
       "lang": "ar",
       "url": "/dashboard",
-      "passes": 39,
+      "passes": 40,
       "violations": []
     },
     {
       "page": "Mon accueil [ar]",
       "lang": "ar",
       "url": "/onboarding",
-      "passes": 39,
+      "passes": 40,
       "violations": []
     },
     {
       "page": "Tableau de bord (départ planifié) [ar]",
       "lang": "ar",
       "url": "/dashboard",
-      "passes": 39,
+      "passes": 40,
       "violations": []
     },
     {
       "page": "Page introuvable [ar]",
       "lang": "ar",
       "url": "/demandes/inexistante",
-      "passes": 38,
+      "passes": 39,
       "violations": []
     }
   ]

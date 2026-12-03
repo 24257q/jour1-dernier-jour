@@ -101,11 +101,19 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium text-ink hover:border-line-strong"
+        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-2.5 text-sm font-medium text-ink hover:border-line-strong sm:px-3"
       >
         <Languages aria-hidden="true" size={17} />
         <span className="sr-only">{label} : </span>
-        <span lang={current}>{LOCALE_NAMES[current]}</span>
+        <span lang={current} className="hidden sm:inline">
+          {LOCALE_NAMES[current]}
+        </span>
+        <span lang={current} aria-hidden="true" className="text-xs font-semibold uppercase sm:hidden">
+          {current}
+        </span>
+        <span lang={current} className="sr-only sm:hidden">
+          {LOCALE_NAMES[current]}
+        </span>
         <ChevronDown aria-hidden="true" size={15} />
       </button>
       {open && (

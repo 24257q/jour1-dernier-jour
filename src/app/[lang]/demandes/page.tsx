@@ -96,11 +96,11 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
             </thead>
             <tbody>
               {requests.map((req) => (
-                <tr key={req.id}>
+                <tr key={req.id} className="clickable-row">
                   <th scope="row" className="font-medium">
                     <span className="flex items-center gap-3">
                       <Avatar name={req.fullName} />
-                      <Link href={`/demandes/${req.id}`} className="link">
+                      <Link href={`/demandes/${req.id}`} className="link after:absolute after:inset-0">
                         {req.fullName}
                       </Link>
                     </span>

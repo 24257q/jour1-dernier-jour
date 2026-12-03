@@ -79,7 +79,6 @@ for (lang of LANGS) {
     await p.locator(SUBMIT).click();
     await p.locator("form [role=alert]").waitFor();
   });
-  await audit(anon, "Nos choix", "/choix");
   await audit(anon, "Lien d'activation expiré", "/activation/lien-invalide");
 
   // --- RH ---

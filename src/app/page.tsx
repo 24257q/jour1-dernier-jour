@@ -36,6 +36,9 @@ export default function Home() {
       >
         Essayer la démonstration
       </Link>
+      <Link href="/choix" className="ml-4 inline-block font-medium text-primary underline underline-offset-2">
+        Nos choix de conception
+      </Link>
 
       <h2 className="mt-12 text-2xl font-semibold">Les étapes</h2>
       <ol className="mt-6 grid gap-4 sm:grid-cols-2">

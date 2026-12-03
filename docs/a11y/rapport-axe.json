@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-03T21:09:45.286Z",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "results": [
+    {
+      "page": "Accueil",
+      "url": "/",
+      "passes": 37,
+      "violations": []
+    },
+    {
+      "page": "Connexion",
+      "url": "/login",
+      "passes": 39,
+      "violations": []
+    },
+    {
+      "page": "Nos choix",
+      "url": "/choix",
+      "passes": 38,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (RH)",
+      "url": "/dashboard",
+      "passes": 42,
+      "violations": []
+    },
+    {
+      "page": "Liste des demandes",
+      "url": "/demandes",
+      "passes": 44,
+      "violations": []
+    },
+    {
+      "page": "Nouvelle demande",
+      "url": "/demandes/nouvelle",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Nouvelle demande, erreurs affichées",
+      "url": "/demandes/nouvelle",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Départs (RH)",
+      "url": "/departs",
+      "passes": 49,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (Admin)",
+      "url": "/dashboard",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Suivi d'une demande (avec actions)",
+      "url": "/demandes/cmx81shgv0006vu7dm065mhe9",
+      "passes": 45,
+      "violations": []
+    },
+    {
+      "page": "Départs (Admin)",
+      "url": "/departs",
+      "passes": 49,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (collaborateur)",
+      "url": "/dashboard",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Mon accueil",
+      "url": "/onboarding",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Tableau de bord (départ planifié)",
+      "url": "/dashboard",
+      "passes": 40,
+      "violations": []
+    },
+    {
+      "page": "Page introuvable",
+      "url": "/demandes/inexistante",
+      "passes": 39,
+      "violations": []
+    }
+  ]
+}

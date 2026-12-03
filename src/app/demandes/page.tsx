@@ -35,7 +35,6 @@ async function RequestsContent({ searchParams }: PageProps<"/demandes">) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
-      <LiveRefresh />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">Demandes de compte</h1>
         {user.role === "HR" && (
@@ -46,6 +45,10 @@ async function RequestsContent({ searchParams }: PageProps<"/demandes">) {
             Nouvelle demande
           </Link>
         )}
+      </div>
+
+      <div className="mt-2">
+        <LiveRefresh />
       </div>
 
       <nav aria-label="Filtrer par statut" className="mt-6">
@@ -74,7 +77,7 @@ async function RequestsContent({ searchParams }: PageProps<"/demandes">) {
       {requests.length === 0 ? (
         <p className="mt-8 text-muted">Aucune demande pour le moment.</p>
       ) : (
-        <div className="mt-8 overflow-x-auto">
+        <div className="relative mt-8 overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">
               Liste des demandes de compte{status ? `, statut : ${REQUEST_STATUS_INFO[status].label}` : ""}

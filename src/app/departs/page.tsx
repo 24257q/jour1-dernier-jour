@@ -63,7 +63,7 @@ async function DeparturesContent() {
         {closures.length === 0 ? (
           <p className="mt-4 text-muted">Aucun départ.</p>
         ) : (
-          <div className="mt-4 overflow-x-auto">
+          <div className="relative mt-4 overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Départs planifiés, en cours et terminés</caption>
               <thead>

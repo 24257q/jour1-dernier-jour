@@ -17,7 +17,7 @@ export function StatusBadge({ status }: { status: RequestStatus }) {
   const info = REQUEST_STATUS_INFO[status];
   return (
     <span
-      className={`inline-block rounded-full border px-2.5 py-0.5 text-sm font-medium ${info.className}`}
+      className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-sm font-medium ${info.className}`}
     >
       {info.label}
     </span>

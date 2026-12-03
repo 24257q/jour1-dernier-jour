@@ -4,6 +4,9 @@ import { decrypt } from "@/lib/session";
 /**
  * Vérification « optimiste » : on lit seulement le cookie (pas de base de
  * données). La vérification complète est faite par la DAL dans chaque page.
+ * Le proxy ne renvoie PAS /login vers /dashboard : il ne sait pas si le
+ * compte est encore actif (ce serait une boucle pour un compte fermé).
+ * C'est la page /login qui le fait, après vérification en base.
  */
 
 const PROTECTED_PREFIXES = ["/dashboard", "/demandes", "/departs", "/notifications", "/onboarding"];
@@ -18,9 +21,6 @@ export default async function proxy(req: NextRequest) {
 
   if (isProtected && !session) {
     return NextResponse.redirect(new URL("/login", req.nextUrl));
-  }
-  if (path === "/login" && session) {
-    return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
   }
   return NextResponse.next();
 }

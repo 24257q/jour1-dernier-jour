@@ -4,11 +4,16 @@ import { Loading } from "@/components/loading";
 import { prisma } from "@/lib/prisma";
 import { initDemoData, loginAs } from "@/app/actions/auth";
 import { ROLE_INFO, ROLE_ORDER } from "@/lib/roles";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/dal";
 
 export const metadata: Metadata = { title: "Connexion – Jour 1 – Dernier jour" };
 
 async function LoginPageContent({ searchParams }: PageProps<"/login">) {
-  const { erreur } = await searchParams;
+  const { erreur, ferme } = await searchParams;
+
+  // Déjà connecté avec un compte actif : directement au tableau de bord.
+  if (await getCurrentUser()) redirect("/dashboard");
 
   const users = await prisma.user.findMany({
     where: { status: { in: ["ACTIVE", "CLOSURE_SCHEDULED"] } },
@@ -26,6 +31,15 @@ async function LoginPageContent({ searchParams }: PageProps<"/login">) {
         Mode démonstration : choisissez un compte pour découvrir le parcours
         de chaque acteur. Aucun mot de passe n&apos;est demandé.
       </p>
+
+      {ferme && (
+        <p
+          role="alert"
+          className="mt-6 rounded-md border border-amber-600 bg-amber-50 px-4 py-3 text-amber-900"
+        >
+          Votre session a été fermée : ce compte n&apos;est plus actif.
+        </p>
+      )}
 
       {erreur && (
         <p

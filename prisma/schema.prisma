@@ -58,6 +58,7 @@ model User {
   department            String?
   jobTitle              String?
   onboardingCompletedAt DateTime?
+  onboardingSteps       String[]      @default([]) // Étapes d'accueil terminées
   createdAt             DateTime      @default(now())
   updatedAt             DateTime      @updatedAt
 

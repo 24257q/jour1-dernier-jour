@@ -120,7 +120,7 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
                 {format(t.created, { email: created.email })} {activated ? t.activated : t.waiting}
               </p>
             )}
-            <div className="mt-5 rounded-lg border border-line bg-surface-2 p-4">
+            <div className="mt-5 rounded-xl border border-line bg-surface-2 p-4">
               <Progress status={request.status} activated={activated} i18n={i18n} />
             </div>
           </section>
@@ -128,12 +128,12 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
           {handoff && <HandoffCard h={handoff} i18n={i18n} viewerTimeZone={user.timeZone} now={now} />}
 
           {showLink && (
-            <section aria-labelledby="activation-title" className="card card-pad border-brand shadow-[0_0_0_3px_var(--brand-soft)]">
-              <h2 id="activation-title" className="section-title flex items-center gap-2.5">
-                <KeyRound aria-hidden="true" size={16} className="text-brand" />
+            <section aria-labelledby="activation-title" className="card card-pad card-accent">
+              <h2 id="activation-title" className="section-title flex items-center gap-3">
+                <span aria-hidden="true" className="tile tile-sm"><KeyRound size={16} /></span>
                 {t.linkTitle}
               </h2>
-              <p className="mt-2 max-w-2xl text-muted">
+              <p className="mt-1.5 text-sm text-muted">
                 {format(t.linkText, { name: request.fullName, date: created!.activationExpires!.toISOString() })}
               </p>
               <div className="mt-4">
@@ -154,8 +154,8 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
           )}
 
           <section aria-labelledby="history-title" className="card card-pad">
-            <h2 id="history-title" className="section-title flex items-center gap-2.5">
-              <History aria-hidden="true" size={16} className="text-brand" />
+            <h2 id="history-title" className="section-title flex items-center gap-3">
+              <span aria-hidden="true" className="tile tile-sm tile-sand"><History size={16} /></span>
               {t.history}
             </h2>
             <ol className="mt-5 space-y-5 border-s-2 border-line ps-6">

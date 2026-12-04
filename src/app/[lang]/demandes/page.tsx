@@ -46,7 +46,6 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="page-title">{r.title}</h1>
-          <p className="lede">{r.lede}</p>
         </div>
         {user.role === "HR" && (
           <Link href="/demandes/nouvelle" className="btn btn-primary">
@@ -58,7 +57,7 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 sm:mt-6 sm:gap-4">
         <nav aria-label={r.filter} className="-mx-1 max-w-full overflow-x-auto px-1 pb-1">
-          <ul className="flex w-max gap-0.5 rounded-lg border border-line bg-mist p-0.5">
+          <ul className="flex w-max gap-1 rounded-full border border-line bg-surface p-1 shadow-card">
             {filters.map((f) => {
               const active = f.value === status;
               return (
@@ -66,8 +65,8 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                   <Link
                     href={f.value ? `/demandes?statut=${f.value}` : "/demandes"}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex min-h-8 items-center whitespace-nowrap rounded-md px-2.5 text-[0.8125rem] font-medium transition-colors sm:px-3 ${
-                      active ? "bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08),0_0_0_1px_var(--line)]" : "text-muted hover:text-ink"
+                    className={`inline-flex min-h-8 items-center whitespace-nowrap rounded-full px-3 text-[0.8125rem] font-medium transition-colors sm:px-3.5 ${
+                      active ? "bg-ink text-surface" : "text-muted hover:bg-sand hover:text-ink"
                     }`}
                   >
                     {f.label}

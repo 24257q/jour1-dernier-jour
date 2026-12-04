@@ -1,89 +1,114 @@
 @import "tailwindcss";
 
 /*
- * Identité visuelle : « l'air ». Des gris neutres et froids, beaucoup de
- * blanc, et un seul bleu cobalt pour agir (le bleu des conduits d'air
- * FläktGroup). Le vert, l'ambre et le rouge ne servent qu'aux états.
- * Interface dense, à la manière des outils actuels (Linear, Vercel, Stripe) :
- * texte de 14 px, interlignage 1,5, rayons de 8 à 12 px, ombres presque nulles.
- * Tous les couples texte / fond respectent WCAG AA.
+ * Identité visuelle : des cartes en relief sur un fond sable chaud.
+ * Le fond porte de fines lignes de niveau ; chaque carte s'en détache par
+ * une ombre en trois couches (contact, diffusion, halo) et un liseré clair.
+ * Un seul bleu cobalt pour agir ; le vert, l'ambre et le rouge ne servent
+ * qu'aux états. Tous les couples texte / fond respectent WCAG AA.
  */
 :root {
-  --mist: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f9fafb;
-  --ink: #15171c;
-  --ink-soft: #5c6370; /* 6,2:1 sur blanc */
-  --line: #e6e8ec;
-  --line-strong: #8a909c; /* contour de champ : 3,3:1 (WCAG 1.4.11) */
-  --brand: #3d5afe; /* 5,1:1 sur blanc */
+  --mist: #f3eee6; /* fond de page, sable */
+  --surface: #fffdf9; /* cartes */
+  --surface-2: #f8f3eb; /* zones internes, en-têtes de tableau */
+  --ink: #1f1a14;
+  --ink-soft: #675d52; /* 6,1:1 sur les cartes, 5,4:1 sur le fond */
+  --line: #ebe3d6;
+  --line-strong: #8c8172; /* contour de champ : 3,8:1 (WCAG 1.4.11) */
+  --brand: #3752ee; /* 5,7:1 sur les cartes, 5,0:1 sur le fond sable */
   --brand-strong: #2c44d8;
-  --brand-soft: #eef1ff;
+  --brand-soft: #eceffe;
   --aqua: #8ea2ff;
-  --signal: #3d5afe;
+  --signal: #3752ee;
   --ok: #13795b;
-  --ok-soft: #e9f7f1;
-  --danger: #c8233b;
-  --danger-soft: #fdf0f2;
+  --ok-soft: #e8f5ee;
+  --danger: #c4253a;
+  --danger-soft: #fcefee;
   --warn-ink: #8a4b00;
-  --warn-soft: #fff6e5;
+  --warn-soft: #fdf3e1;
   --info-ink: #2f45b8;
-  --info-soft: #eef1ff;
-  --shadow: 0 1px 2px rgb(21 23 28 / 0.05);
-  --shadow-pop: 0 1px 2px rgb(21 23 28 / 0.06), 0 12px 32px -12px rgb(21 23 28 / 0.18);
-  --night: #15171c;
+  --info-soft: #eceffe;
+  --sand: #efe6d8; /* boutons secondaires */
+  --sand-line: #e0d4c1;
+  --contour: rgb(120 96 64 / 0.1); /* lignes de niveau du fond */
+  --shadow: 0 1px 2px rgb(74 52 26 / 0.06);
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 2px rgb(74 52 26 / 0.05),
+    0 6px 16px -6px rgb(74 52 26 / 0.1),
+    0 22px 44px -22px rgb(74 52 26 / 0.18);
+  --shadow-pop:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 2px 4px rgb(74 52 26 / 0.06),
+    0 14px 28px -10px rgb(74 52 26 / 0.18),
+    0 36px 64px -28px rgb(74 52 26 / 0.24);
+  --glow-brand: 0 10px 24px -10px rgb(55 82 238 / 0.6);
+  --night: #1f1a14;
   --on-brand: #ffffff;
   --brand-hover: #2c44d8;
   --signal-hover: #2c44d8;
-  --row-hover: #f9fafb;
+  --row-hover: #faf6ef;
   --alert-danger-ink: #8c1527;
   --alert-ok-ink: #0d5c45;
   --warn-line: #e3a73c;
-  --b-neutral: #f2f3f5;
-  --b-neutral-ink: #3d434d;
-  --b-neutral-line: #dfe1e6;
-  --b-info-line: #c9d1ff;
-  --b-ok-line: #b5e3d0;
+  --b-neutral: #f3ede3;
+  --b-neutral-ink: #4a4239;
+  --b-neutral-line: #e3d9ca;
+  --b-info-line: #cbd3fd;
+  --b-ok-line: #bfe3cf;
   --b-danger-ink: #a51d31;
-  --b-danger-line: #f5c2ca;
-  --b-warn-line: #f3d9a4;
+  --b-danger-line: #f4c6c9;
+  --b-warn-line: #f0d6a6;
   color-scheme: light;
 }
 
-/* Mode sombre : mêmes rôles, valeurs recalculées pour garder le niveau AA. */
+/* Mode sombre : même relief, fond brun très sombre, valeurs recalculées pour le niveau AA. */
 :root[data-theme="dark"] {
-  --mist: #0c0d10;
-  --surface: #141519;
-  --surface-2: #1a1c21;
-  --ink: #ecedf0;
-  --ink-soft: #a0a6b1;
-  --line: #262931;
-  --line-strong: #6b7280;
+  --mist: #12100d;
+  --surface: #1c1915;
+  --surface-2: #23201b;
+  --ink: #f1ebe2;
+  --ink-soft: #b2a797;
+  --line: #2f2a23;
+  --line-strong: #7d7264;
   --brand: #8ea2ff;
   --brand-strong: #b3c0ff;
-  --brand-soft: #1b2142;
+  --brand-soft: #1e2340;
   --signal: #8ea2ff;
   --ok: #4ade9b;
-  --ok-soft: #10261d;
+  --ok-soft: #10251b;
   --danger: #ff7a8a;
-  --danger-soft: #2a1418;
+  --danger-soft: #2b1517;
   --warn-ink: #f5c060;
-  --warn-soft: #261d0e;
+  --warn-soft: #29200f;
   --info-ink: #b3c0ff;
-  --info-soft: #1b2142;
+  --info-soft: #1e2340;
+  --sand: #2a251f;
+  --sand-line: #3a332a;
+  --contour: rgb(255 240 220 / 0.05);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -12px rgb(0 0 0 / 0.7);
-  --night: #ecedf0;
-  --on-brand: #0c0d10;
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 8px 20px -8px rgb(0 0 0 / 0.5),
+    0 24px 48px -24px rgb(0 0 0 / 0.6);
+  --shadow-pop:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 2px 4px rgb(0 0 0 / 0.4),
+    0 16px 32px -12px rgb(0 0 0 / 0.6),
+    0 40px 72px -32px rgb(0 0 0 / 0.7);
+  --glow-brand: 0 10px 24px -10px rgb(142 162 255 / 0.45);
+  --night: #f1ebe2;
+  --on-brand: #12100d;
   --brand-hover: #b3c0ff;
   --signal-hover: #b3c0ff;
-  --row-hover: #1a1c21;
+  --row-hover: #23201b;
   --alert-danger-ink: #ffc2ca;
   --alert-ok-ink: #a7f0cc;
   --warn-line: #7a5a1c;
-  --b-neutral: #1f2127;
-  --b-neutral-ink: #c9cdd4;
-  --b-neutral-line: #33363e;
+  --b-neutral: #2a251f;
+  --b-neutral-ink: #d3cabd;
+  --b-neutral-line: #3a332a;
   --b-info-line: #2e3870;
   --b-ok-line: #1d4a37;
   --b-danger-ink: #ffa3ae;
@@ -117,7 +142,10 @@
   --color-info-soft: var(--info-soft);
   --font-sans: var(--font-geist), var(--font-plex-arabic), system-ui, sans-serif;
   --font-display: var(--font-geist), var(--font-plex-arabic), system-ui, sans-serif;
+  --color-sand: var(--sand);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --shadow-soft: var(--shadow);
+  --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
 }
 
@@ -129,6 +157,8 @@
     font-feature-settings: "cv11", "ss01";
   }
   body {
+    position: relative;
+    isolation: isolate;
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     line-height: 1.5;
@@ -178,9 +208,9 @@
     line-height: 1.4;
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 8px;
+    border-radius: 10px;
     color: var(--ink);
-    box-shadow: var(--shadow);
+    box-shadow: inset 0 1px 2px rgb(74 52 26 / 0.06);
     transition: border-color 120ms, box-shadow 120ms;
   }
   @media (max-width: 39.99rem) {
@@ -200,6 +230,8 @@
   select:focus-visible,
   textarea:focus-visible {
     border-color: var(--brand);
+    box-shadow: 0 0 0 4px var(--brand-soft);
+    outline-offset: 1px;
   }
   input[aria-invalid="true"],
   select[aria-invalid="true"],
@@ -265,16 +297,16 @@
     color: var(--ink-soft);
   }
   .page-title {
-    font-size: 1.375rem;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 650;
   }
   @media (min-width: 40rem) {
     .page-title {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
     }
   }
   .section-title {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
   }
   .lede {
@@ -283,22 +315,68 @@
     color: var(--ink-soft);
   }
 
-  /* Carte : surface blanche, trait fin, presque pas d'ombre. */
+  /* Carte : elle se détache du fond (ombre en couches, liseré clair en haut). */
   .card {
     /* relative : garde les textes « sr-only » des tableaux dans la zone défilante */
     position: relative;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
   }
   .card-pad {
-    padding: 1rem;
+    padding: 1.125rem;
   }
   @media (min-width: 40rem) {
     .card-pad {
-      padding: 1.25rem 1.5rem;
+      padding: 1.5rem 1.625rem;
     }
+  }
+  /* Carte cliquable : elle se soulève au survol. */
+  .card-hover {
+    transition: transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 180ms, border-color 180ms;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-pop);
+  }
+  /* Carte mise en avant (contour coloré, comme la carte sélectionnée). */
+  .card-accent {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-soft), var(--shadow-card);
+  }
+
+  /* Pastille d'icône : un carré arrondi teinté, en tête de carte. */
+  .tile {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+  .tile-sm {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 10px;
+  }
+  .tile-ok { background: var(--ok-soft); color: var(--ok); }
+  .tile-warn { background: var(--warn-soft); color: var(--warn-ink); }
+  .tile-danger { background: var(--danger-soft); color: var(--danger); }
+  .tile-sand { background: var(--sand); color: var(--ink-soft); }
+  .tile-violet { background: color-mix(in srgb, #8b5cf6 13%, var(--surface)); color: #6d3fd6; }
+  :root[data-theme="dark"] .tile-violet { color: #c4b0ff; }
+
+  /* Gros chiffre des cartes de mesure. */
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Boutons */
@@ -307,11 +385,11 @@
     align-items: center;
     justify-content: center;
     gap: 0.375rem;
-    min-height: 2.25rem; /* 36 px, au-delà du minimum WCAG 2.5.8 (24 px) */
-    padding: 0.375rem 0.875rem;
+    min-height: 2.5rem; /* 40 px, au-delà du minimum WCAG 2.5.8 (24 px) */
+    padding: 0.5rem 1rem;
     font-size: 0.875rem;
-    border-radius: 8px;
-    font-weight: 500;
+    border-radius: 12px;
+    font-weight: 600;
     line-height: 1.2;
     text-align: center;
     border: 1px solid transparent;
@@ -321,7 +399,7 @@
   }
   @media (max-width: 39.99rem) {
     .btn {
-      min-height: 2.5rem; /* doigt sur écran tactile */
+      min-height: 2.75rem; /* doigt sur écran tactile */
     }
   }
   .btn:active {
@@ -332,33 +410,45 @@
     opacity: 0.6;
   }
   .btn-sm {
-    min-height: 2rem;
-    padding: 0.25rem 0.625rem;
+    min-height: 2.125rem;
+    padding: 0.3125rem 0.75rem;
     font-size: 0.8125rem;
-    border-radius: 7px;
+    border-radius: 10px;
   }
   .btn-primary,
   .btn-signal {
-    background: var(--brand);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 88%, white), var(--brand) 50%);
+    background-color: var(--brand);
     color: var(--on-brand);
-    box-shadow: 0 1px 2px rgb(61 90 254 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.12);
+    border-color: color-mix(in srgb, var(--brand) 80%, black);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), var(--glow-brand);
   }
   .btn-primary:hover,
   .btn-signal:hover {
     background: var(--brand-hover);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 14px 28px -10px rgb(55 82 238 / 0.65);
+  }
+  :root[data-theme="dark"] :is(.btn-primary, .btn-signal) {
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+  :root[data-theme="dark"] :is(.btn-primary, .btn-signal):hover {
+    background: var(--brand-hover);
   }
   .btn-secondary {
-    background: var(--surface);
-    border-color: var(--line);
+    background: var(--sand);
+    border-color: var(--sand-line);
     color: var(--ink);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 2px rgb(74 52 26 / 0.06);
+  }
+  :root[data-theme="dark"] .btn-secondary {
     box-shadow: var(--shadow);
   }
   .btn-secondary:hover {
     border-color: var(--line-strong);
-    background: var(--surface-2);
   }
   .btn-danger {
-    background: var(--surface);
+    background: var(--danger-soft);
     border-color: var(--b-danger-line);
     color: var(--danger);
   }
@@ -381,9 +471,9 @@
 
   /* Messages */
   .alert {
-    border-radius: 10px;
+    border-radius: 14px;
     border: 1px solid;
-    padding: 0.75rem 0.875rem;
+    padding: 0.75rem 1rem;
   }
   .alert-danger {
     background: var(--danger-soft);
@@ -413,14 +503,17 @@
     font-size: 0.75rem;
     font-weight: 500;
     color: var(--ink-soft);
-    background: var(--surface-2);
+    background: transparent;
     border-bottom: 1px solid var(--line);
     white-space: nowrap;
     text-align: start;
   }
+  .data-table thead th {
+    padding-block: 0.75rem;
+  }
   .data-table tbody th,
   .data-table tbody td {
-    padding: 0.625rem 1rem;
+    padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--line);
     vertical-align: middle;
     text-align: start;
@@ -475,11 +568,11 @@
     align-items: center;
     gap: 0.375rem;
     white-space: nowrap;
-    border-radius: 6px;
-    padding: 0.0625rem 0.5rem;
+    border-radius: 999px;
+    padding: 0.0625rem 0.625rem;
     font-size: 0.75rem;
     line-height: 1.25rem;
-    font-weight: 500;
+    font-weight: 600;
     border: 1px solid;
   }
   .badge::before {
@@ -520,9 +613,9 @@
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 999px;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 12px;
     background: var(--brand-soft);
     color: var(--info-ink);
     font-weight: 600;
@@ -533,19 +626,6 @@
   .surface-grid {
     position: relative;
     isolation: isolate;
-    background-color: var(--surface);
-  }
-  .surface-grid::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
   }
   .surface-grid::after {
     content: "";
@@ -557,6 +637,18 @@
   }
 }
 
+
+/* Lignes de niveau du fond : fixes, très discrètes, derrière tout le contenu. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--contour);
+  -webkit-mask: url("/contours.svg") 0 0 / 1600px 1000px repeat;
+  mask: url("/contours.svg") 0 0 / 1600px 1000px repeat;
+}
 
 /* Lien d'évitement : caché jusqu'au focus clavier */
 .skip-link {
@@ -660,7 +752,8 @@
 :root:not([data-easy="on"]) .easy-only {
   display: none;
 }
-.easy-on {
+.easy-on,
+.easy-only {
   white-space: pre-line;
 }
 :root[data-easy="on"] {

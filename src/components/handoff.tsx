@@ -39,10 +39,10 @@ export function HandoffCard({
   const local = single && single.timeZone !== viewerTimeZone ? i18n.localTime(now, single.timeZone) : null;
 
   return (
-    <section aria-labelledby="handoff-title" className={`card card-pad ${h.overdue ? "border-danger" : ""}`}>
+    <section aria-labelledby="handoff-title" className={`card card-pad ${h.overdue ? "border-danger shadow-[0_0_0_3px_var(--danger-soft),var(--shadow-card)]" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="handoff-title" className="section-title flex items-center gap-2.5">
-          <Hand aria-hidden="true" size={16} className="text-brand" />
+        <h2 id="handoff-title" className="section-title flex items-center gap-3">
+          <span aria-hidden="true" className="tile tile-sm tile-warn"><Hand size={16} /></span>
           {t.title}
         </h2>
         <DelayBadge h={h} i18n={i18n} />
@@ -67,7 +67,7 @@ export function HandoffCard({
         </div>
       </div>
 
-      <dl className="mt-4 grid grid-cols-1 gap-3 rounded-lg border border-line bg-surface-2 p-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-4">
+      <dl className="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-line bg-surface-2 p-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-4">
         <div>
           <dt className="text-sm text-muted">{t.next}</dt>
           <dd className="font-semibold">{t.stages[h.stage]}</dd>
@@ -81,6 +81,7 @@ export function HandoffCard({
         </div>
       </dl>
 
+      {(h.nudgedAt || local) && (
       <ul className="mt-3 space-y-1.5 text-sm">
         {h.nudgedAt && (
           <li className={`flex items-start gap-2 ${h.nudgeLevel >= 2 ? "font-medium text-danger" : "text-muted"}`}>
@@ -98,8 +99,8 @@ export function HandoffCard({
             {format(t.localTime, { time: local.time, name: single.name, zone: local.zone })}
           </li>
         )}
-        {h.stage === "ACTIVATE" && <li className="text-muted">{t.activateHint}</li>}
       </ul>
+      )}
     </section>
   );
 }

@@ -37,10 +37,9 @@ async function AccountContent() {
     <div className="page grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-2 lg:gap-8">
       <div>
         <h1 className="page-title">{m.title}</h1>
-        <p className="lede">{m.lede}</p>
         <div className="card mt-5 overflow-hidden sm:mt-6">
-          <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-4 sm:gap-4 sm:px-5 sm:py-4">
-            <Avatar name={user.name} className="h-10 w-10 bg-ink text-sm text-surface" />
+          <div className="flex items-center gap-3 border-b border-line px-4 py-5 sm:gap-4 sm:px-6">
+            <Avatar name={user.name} className="h-12 w-12 rounded-2xl bg-brand text-base text-on-brand" />
             <div>
               <p className="text-base font-semibold">{user.name}</p>
               <p className="text-sm text-muted">{dict.roles[user.role].label}</p>
@@ -63,22 +62,21 @@ async function AccountContent() {
           </dl>
         </div>
       </div>
-      <div className="space-y-5 sm:space-y-8 lg:mt-[7.5rem]">
-      <section aria-labelledby="pwd-title" className="card p-4 sm:p-9">
-        <h2 id="pwd-title" className="section-title flex items-center gap-2.5">
-          <Lock aria-hidden="true" size={16} className="text-brand" />
+      <div className="space-y-5 sm:space-y-8 lg:mt-[3.25rem]">
+      <section aria-labelledby="pwd-title" className="card card-pad">
+        <h2 id="pwd-title" className="section-title flex items-center gap-3">
+          <span aria-hidden="true" className="tile tile-sm"><Lock size={16} /></span>
           {m.pwdTitle}
         </h2>
         <div className="mt-4 sm:mt-6">
           <PasswordForm action={changePassword} askCurrent submitLabel={m.pwdSubmit} />
         </div>
       </section>
-      <section aria-labelledby="tz-title" className="card p-4 sm:p-9">
-        <h2 id="tz-title" className="section-title flex items-center gap-2.5">
-          <Globe2 aria-hidden="true" size={16} className="text-brand" />
+      <section aria-labelledby="tz-title" className="card card-pad">
+        <h2 id="tz-title" className="section-title flex items-center gap-3">
+          <span aria-hidden="true" className="tile tile-sm tile-ok"><Globe2 size={16} /></span>
           {m.tzTitle}
         </h2>
-        <p className="mt-1.5 text-muted">{m.tzLede}</p>
         <div className="mt-4 sm:mt-5">
           <TimeZoneForm
             options={options}

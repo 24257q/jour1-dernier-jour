@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CalendarPlus, Timer } from "lucide-react";
+import { CalendarClock, CalendarPlus, Eraser, Lock, Timer } from "lucide-react";
 import { Loading } from "@/components/loading";
 import { Avatar, Badge } from "@/components/status-badge";
 import { requireUser } from "@/lib/dal";
@@ -65,14 +65,31 @@ async function DeparturesContent() {
   return (
     <>
       <section aria-labelledby="list-title" className="mt-5 sm:mt-6">
-        <h2 id="list-title" className="section-title">
+        <h2 id="list-title" className="sr-only">
           {t.list}
         </h2>
+        <ul className="mb-5 grid grid-cols-3 gap-3 lg:gap-4">
+          {([
+            ["SCHEDULED", CalendarClock, "tile"],
+            ["CLOSED", Lock, "tile tile-warn"],
+            ["DELETED", Eraser, "tile tile-sand"],
+          ] as const).map(([status, Icon, tone]) => (
+            <li key={status} className="card flex flex-col-reverse gap-3 p-4 sm:p-5">
+              <span className="text-[0.8125rem] font-medium text-muted">{dict.closure[status]}</span>
+              <span className="flex items-end justify-between gap-2">
+                <span className="stat-num">{closures.filter((c) => c.status === status).length}</span>
+                <span aria-hidden="true" className={`${tone} max-sm:hidden`}>
+                  <Icon size={18} />
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
         {closures.length === 0 ? (
-          <p className="card card-pad mt-4 text-muted">{t.empty}</p>
+          <p className="card card-pad text-muted">{t.empty}</p>
         ) : (
           <>
-          <ul className="card m-list mt-3 sm:hidden">
+          <ul className="card m-list sm:hidden">
             {closures.map((c) => (
               <li key={c.id} className="flex-wrap">
                 <Avatar name={c.user.name} />
@@ -95,7 +112,7 @@ async function DeparturesContent() {
               </li>
             ))}
           </ul>
-          <div className="card mt-4 hidden overflow-x-auto sm:block">
+          <div className="card hidden overflow-x-auto sm:block">
             <table className="data-table">
               <caption className="sr-only">{t.caption}</caption>
               <thead>
@@ -161,8 +178,8 @@ async function DeparturesContent() {
       <div className="mt-5 grid grid-cols-1 items-start gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         {canManage && (
           <section aria-labelledby="new-title" className="card card-pad">
-            <h2 id="new-title" className="section-title flex items-center gap-2.5">
-              <CalendarPlus aria-hidden="true" size={16} className="text-brand" />
+            <h2 id="new-title" className="section-title flex items-center gap-3">
+              <span aria-hidden="true" className="tile tile-sm"><CalendarPlus size={16} /></span>
               {t.planTitle}
             </h2>
             <div className="mt-5">
@@ -173,11 +190,10 @@ async function DeparturesContent() {
 
         {user.role === "ADMIN" && (
           <section aria-labelledby="run-title" className="card card-pad">
-            <h2 id="run-title" className="section-title flex items-center gap-2.5">
-              <Timer aria-hidden="true" size={16} className="text-brand" />
+            <h2 id="run-title" className="section-title flex items-center gap-3">
+              <span aria-hidden="true" className="tile tile-sm tile-violet"><Timer size={16} /></span>
               {t.runTitle}
             </h2>
-            <p className="mt-2 text-muted">{t.runText}</p>
             <div className="mt-5">
               <RunPanel />
             </div>
@@ -193,7 +209,6 @@ export default async function DeparturesPage() {
   return (
     <div className="page">
       <h1 className="page-title">{dict.departures.title}</h1>
-      <p className="lede">{dict.departures.lede}</p>
       <Suspense fallback={<Loading label={dict.common.loading} />}>
         <DeparturesContent />
       </Suspense>

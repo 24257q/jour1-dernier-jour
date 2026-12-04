@@ -32,7 +32,6 @@ export default async function NewRequestPage() {
         {dict.requests.back}
       </Link>
       <h1 className="page-title mt-5">{dict.form.title}</h1>
-      <p className="lede">{dict.form.lede}</p>
       <Suspense fallback={<Loading label={dict.common.loading} />}>
         <NewRequestContent />
       </Suspense>

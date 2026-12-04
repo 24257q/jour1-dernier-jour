@@ -13,3 +13,13 @@ export function Ez({ text, easy }: { text: string; easy?: string }) {
     </>
   );
 }
+
+/**
+ * Texte qui n'existe qu'en « lecture facile » : en mode courant la page reste
+ * épurée, sans phrase d'explication ; en lecture facile, la consigne simple
+ * apparaît.
+ */
+export function EzOnly({ easy, as: Tag = "p", className = "" }: { easy?: string; as?: "p" | "span"; className?: string }) {
+  if (!easy) return null;
+  return <Tag className={`easy-only ${className}`}>{easy}</Tag>;
+}

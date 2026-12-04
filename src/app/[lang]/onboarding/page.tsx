@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Check, Handshake, KeyRound, Laptop, PartyPopper, ScrollText, Smartphone, type LucideIcon } from "lucide-react";
-import { Ez } from "@/components/easy";
+import { Ez, EzOnly } from "@/components/easy";
 import { EasyToggle } from "@/components/display-prefs";
 import { Loading } from "@/components/loading";
 import { requireUser } from "@/lib/dal";
@@ -64,8 +64,7 @@ async function OnboardingContent() {
     <>
       <header className="card card-pad">
         <h1 className="page-title">{format(o.welcome, { name: user.name.split(" ")[0] })}</h1>
-        <p className="lede"><Ez {...i18n.ez("onboarding.lede")} />
-        </p>
+        <EzOnly className="lede" easy={i18n.ez("onboarding.lede").easy} />
         <div className="mt-5">
           <label htmlFor="onboarding-progress" className="flex items-baseline justify-between text-[0.8125rem] font-medium text-muted">
             {format(o.progress, { n: doneCount, total: steps.length })}
@@ -77,7 +76,7 @@ async function OnboardingContent() {
             id="onboarding-progress"
             value={doneCount}
             max={steps.length}
-            className="mt-2 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-line [&::-moz-progress-bar]:bg-brand [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-brand"
+            className="mt-2 block h-2 w-full appearance-none overflow-hidden rounded-full bg-line [&::-moz-progress-bar]:bg-brand [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-brand"
           />
         </div>
       </header>
@@ -99,7 +98,7 @@ async function OnboardingContent() {
         {steps.map((step, i) => {
           const done = user.onboardingSteps.includes(step.key);
           return (
-            <li key={step.key} className={`card flex gap-3 p-4 transition-colors sm:gap-3.5 sm:px-5 ${done ? "bg-surface-2" : ""}`}>
+            <li key={step.key} className={`card flex items-start gap-3 p-4 sm:gap-4 sm:p-5 ${step.key === nextKey ? "card-accent" : ""}`}>
               <span
                 aria-hidden="true"
                 className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-semibold ${
@@ -111,8 +110,8 @@ async function OnboardingContent() {
               {(() => {
                 const Picto = PICTO[step.key];
                 return (
-                  <span aria-hidden="true" className="easy-only grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand sm:h-12 sm:w-12">
-                    <Picto className="h-5 w-5 sm:h-6 sm:w-6" />
+                  <span aria-hidden="true" className={`tile max-sm:hidden ${done ? "tile-ok" : ""}`}>
+                    <Picto className="h-5 w-5" />
                   </span>
                 );
               })()}
@@ -122,9 +121,11 @@ async function OnboardingContent() {
                   <Ez {...step.title} />
                   {done && <span className="sr-only"> ({dict.track.done})</span>}
                 </h2>
-                <p className="mt-0.5 text-muted">
-                  <Ez {...step.description} />
-                </p>
+                {!done && (
+                  <p className="mt-0.5 text-muted">
+                    <Ez {...step.description} />
+                  </p>
+                )}
                 <form action={toggleOnboardingStep} className="mt-3">
                   <input type="hidden" name="step" value={step.key} />
                   <input type="hidden" name="total" value={steps.length} />

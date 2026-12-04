@@ -29,11 +29,11 @@ export function LiveRefresh({ intervalMs = 5000 }: { intervalMs?: number }) {
   }, [router, intervalMs, paused]);
 
   return (
-    <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
-      <span className="inline-flex items-center gap-2">
-        <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
-          {!paused && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />}
-          <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${paused ? "bg-line-strong" : "bg-brand"}`} />
+    <div className="inline-flex items-center gap-1 rounded-full border border-line bg-surface p-1 ps-3 text-[0.8125rem] shadow-card">
+      <span className={`inline-flex items-center gap-2 font-semibold ${paused ? "text-muted" : "text-ok"}`}>
+        <span aria-hidden="true" className="relative flex h-2 w-2">
+          {!paused && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60" />}
+          <span className={`relative inline-flex h-2 w-2 rounded-full ${paused ? "bg-line-strong" : "bg-ok"}`} />
         </span>
         {paused ? dict.live.off : format(dict.live.on, { s: intervalMs / 1000 })}
       </span>
@@ -41,7 +41,7 @@ export function LiveRefresh({ intervalMs = 5000 }: { intervalMs?: number }) {
         type="button"
         aria-pressed={paused}
         onClick={() => setPaused((p) => !p)}
-        className="rounded-md border border-line bg-surface px-2.5 py-1 text-[0.8125rem] font-medium text-ink hover:border-line-strong"
+        className="ms-1 inline-flex min-h-7 items-center rounded-full bg-sand px-3 font-medium text-ink hover:bg-line"
       >
         {paused ? dict.live.resume : dict.live.pause}
         <span className="sr-only"> {dict.live.srSuffix}</span>

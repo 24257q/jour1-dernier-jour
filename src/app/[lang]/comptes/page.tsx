@@ -131,7 +131,6 @@ export default async function AccountsPage() {
   return (
     <div className="page">
       <h1 className="page-title">{dict.accounts.title}</h1>
-      <p className="lede">{dict.accounts.lede}</p>
       <Suspense fallback={<Loading label={dict.common.loading} />}>
         <AccountsContent />
       </Suspense>

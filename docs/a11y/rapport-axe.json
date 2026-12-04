@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04T02:58:45.841Z",
+  "date": "2026-12-04T04:38:08.979Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -13,7 +13,7 @@
       "page": "Accueil [fr]",
       "lang": "fr",
       "url": "/",
-      "passes": 42,
+      "passes": 41,
       "violations": []
     },
     {
@@ -82,7 +82,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [fr]",
       "lang": "fr",
-      "url": "/demandes/cmx8e85mo0006vb7d6mub70xn",
+      "url": "/demandes/cmx8hrx79002r4t7deqccxd4u",
       "passes": 45,
       "violations": []
     },
@@ -139,7 +139,7 @@
       "page": "Accueil [en]",
       "lang": "en",
       "url": "/",
-      "passes": 42,
+      "passes": 41,
       "violations": []
     },
     {
@@ -208,7 +208,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [en]",
       "lang": "en",
-      "url": "/demandes/cmx8e85mo0006vb7d6mub70xn",
+      "url": "/demandes/cmx8hrx79002r4t7deqccxd4u",
       "passes": 45,
       "violations": []
     },
@@ -265,7 +265,7 @@
       "page": "Accueil [ar]",
       "lang": "ar",
       "url": "/",
-      "passes": 42,
+      "passes": 41,
       "violations": []
     },
     {
@@ -334,7 +334,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [ar]",
       "lang": "ar",
-      "url": "/demandes/cmx8e85mo0006vb7d6mub70xn",
+      "url": "/demandes/cmx8hrx79002r4t7deqccxd4u",
       "passes": 45,
       "violations": []
     },

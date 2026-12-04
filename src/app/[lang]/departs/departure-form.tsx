@@ -85,11 +85,8 @@ export function DepartureForm({ employees, today }: { employees: { id: string; n
                 min={today}
                 required
                 aria-invalid={e.closeAt ? true : undefined}
-                aria-describedby={e.closeAt ? "closeAt-error closeAt-hint" : "closeAt-hint"}
+                aria-describedby={e.closeAt ? "closeAt-error" : undefined}
               />
-              <p id="closeAt-hint" className="mt-1 text-sm text-muted">
-                {t.closeHint}
-              </p>
               {fieldError("closeAt-error", "closeAt")}
             </div>
           </div>
@@ -99,12 +96,11 @@ export function DepartureForm({ employees, today }: { employees: { id: string; n
               {t.retentionLegend}
               {star}
             </legend>
-            <p className="text-sm text-muted">{t.retentionHint}</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {RETENTIONS.map((key) => (
                 <div
                   key={key}
-                  className="flex gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-strong has-[:checked]:border-brand has-[:checked]:bg-brand-soft"
+                  className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-line-strong has-[:checked]:border-brand has-[:checked]:bg-brand-soft"
                 >
                   <input
                     type="radio"
@@ -112,15 +108,10 @@ export function DepartureForm({ employees, today }: { employees: { id: string; n
                     name="retention"
                     value={key}
                     defaultChecked={key === "STANDARD"}
-                    aria-describedby={`retention-${key}-help`}
-                    className="mt-1"
                   />
-                  <div>
-                    <label htmlFor={`retention-${key}`}>{dict.retention[key].label}</label>
-                    <p id={`retention-${key}-help`} className="text-sm text-muted">
-                      {dict.retention[key].help}
-                    </p>
-                  </div>
+                  <label htmlFor={`retention-${key}`} className="flex-1 cursor-pointer">
+                    {dict.retention[key].label}
+                  </label>
                 </div>
               ))}
             </div>

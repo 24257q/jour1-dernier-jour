@@ -5,7 +5,7 @@ import { Loading } from "@/components/loading";
 import { Brand } from "@/components/brand";
 import { getCurrentUser } from "@/lib/dal";
 import { getI18n } from "@/i18n/server";
-import { Ez } from "@/components/easy";
+import { EzOnly } from "@/components/easy";
 import { EasyToggle } from "@/components/display-prefs";
 import { LoginForm } from "./login-form";
 
@@ -24,14 +24,12 @@ async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
 
   return (
     <div className="grid min-h-[calc(100dvh-8rem)] place-items-center px-4 py-6 sm:py-16">
-      <div className="card w-full max-w-sm p-5 sm:p-7">
+      <div className="card w-full max-w-sm p-6 sm:p-8">
         <div aria-hidden="true">
           <Brand name={dict.meta.app} compact />
         </div>
         <h1 className="page-title mt-4 sm:mt-6">{l.title}</h1>
-        <p className="mt-2 text-muted">
-          <Ez {...i18n.ez("login.lede")} />
-        </p>
+        <EzOnly className="mt-2 text-muted" easy={i18n.ez("login.lede").easy} />
 
         {ferme && (
           <p role="alert" className="alert alert-warn mt-6">
@@ -43,10 +41,8 @@ async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
           <LoginForm />
         </div>
 
-        <p className="mt-6 border-t border-line pt-5 text-sm text-muted">
-          <Ez {...i18n.ez("login.newcomer")} />
-        </p>
-        <div className="mt-4">
+        <EzOnly className="mt-6 text-sm text-muted" easy={i18n.ez("login.newcomer").easy} />
+        <div className="mt-6 border-t border-line pt-4">
           <EasyToggle label={dict.nav.easy} hint={dict.nav.easyHint} />
         </div>
       </div>

@@ -24,7 +24,8 @@ L'application suit le **cycle de vie complet d'un compte utilisateur**, de la de
 ## Stack
 
 - [Next.js](https://nextjs.org) (App Router) + TypeScript
-- Tailwind CSS, polices Geist (latin) et IBM Plex Sans Arabic (arabe), icônes Lucide
+- Tailwind CSS, polices Geist et Geist Mono (latin, chiffres) et IBM Plex Sans Arabic (arabe), icônes Lucide
+- Interface épurée : cartes en relief sur fond sable, très peu de texte ; les explications sont dans ce README, le rapport et la vidéo
 - Internationalisation maison : dictionnaires `src/i18n/dictionaries/{fr,en,ar}.ts`, segment `[lang]` réécrit par `src/proxy.ts` (adresses sans préfixe, langue dans le cookie `lang` ; `/ar/...` choisit l'arabe)
 - Prisma + PostgreSQL
 - Déploiement : Vercel

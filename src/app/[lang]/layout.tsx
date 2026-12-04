@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
@@ -12,6 +12,13 @@ import { LOCALES, dirOf } from "@/i18n/config";
 const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
+});
+
+// Chiffres des cartes de mesure : Geist Mono, chasse fixe.
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["500", "600"],
 });
 
 // Arabe : IBM Plex Sans Arabic, de la même famille d'esprit (sobre, technique).
@@ -42,7 +49,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={locale}
       dir={dirOf(locale)}
-      className={`${geist.variable} ${plexArabic.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${plexArabic.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -59,7 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <main id="contenu" tabIndex={-1} className="flex-1 focus:outline-none">
             {children}
           </main>
-          <footer className="border-t border-line">
+          <footer>
             <div className="container-page flex items-center gap-2.5 py-5 text-[0.8125rem] text-muted">
               <Brand name={dict.meta.app} compact />
               <p>© 2026 {dict.meta.app}</p>

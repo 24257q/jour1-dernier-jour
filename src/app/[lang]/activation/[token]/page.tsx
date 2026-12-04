@@ -6,7 +6,7 @@ import { PasswordForm } from "@/components/password-form";
 import { activateAccount } from "@/app/actions/auth";
 import { prisma } from "@/lib/prisma";
 import { getI18n } from "@/i18n/server";
-import { Ez } from "@/components/easy";
+import { Ez, EzOnly } from "@/components/easy";
 import { EasyToggle } from "@/components/display-prefs";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -57,11 +57,8 @@ async function ActivationContent({ params }: PageProps<"/[lang]/activation/[toke
   return (
     <div className="page grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-16">
       <div className="lg:pt-6">
-        <p className="eyebrow">{a.eyebrow}</p>
-        <h1 className="page-title mt-2">{i18n.format(a.welcome, { name: user.name })}</h1>
-        <p className="lede">
-          <Ez {...i18n.ez("activation.lede")} />
-        </p>
+        <h1 className="page-title">{i18n.format(a.welcome, { name: user.name })}</h1>
+        <EzOnly className="lede" easy={i18n.ez("activation.lede").easy} />
         <div className="mt-5">
           <EasyToggle label={i18n.dict.nav.easy} hint={i18n.dict.nav.easyHint} />
         </div>

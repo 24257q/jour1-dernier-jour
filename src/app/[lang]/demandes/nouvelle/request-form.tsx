@@ -146,7 +146,6 @@ export function RequestForm({ managers }: { managers: Manager[] }) {
           <legend id="equipment-legend" tabIndex={-1}>
             {f.equipment}
           </legend>
-          <p className="text-sm text-muted">{f.equipmentHint}</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {EQUIPMENT_OPTIONS.map((item, i) => (
               <label

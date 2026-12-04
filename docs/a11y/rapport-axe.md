@@ -1,10 +1,10 @@
 # Audit d'accessibilité automatisé (axe-core)
 
-Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice. Date : 04/12/2026 03:58:45.
+Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice. Date : 04/12/2026 05:38:08.
 
 | Page | Règles respectées | Violations |
 |---|---|---|
-| Accueil [fr] | 42 | 0 ✅ |
+| Accueil [fr] | 41 | 0 ✅ |
 | Connexion [fr] | 42 | 0 ✅ |
 | Connexion, erreur affichée [fr] | 42 | 0 ✅ |
 | Lien d'activation expiré [fr] | 37 | 0 ✅ |
@@ -22,7 +22,7 @@ Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice
 | Mon accueil [fr] | 40 | 0 ✅ |
 | Tableau de bord (départ planifié) [fr] | 40 | 0 ✅ |
 | Page introuvable [fr] | 39 | 0 ✅ |
-| Accueil [en] | 42 | 0 ✅ |
+| Accueil [en] | 41 | 0 ✅ |
 | Connexion [en] | 42 | 0 ✅ |
 | Connexion, erreur affichée [en] | 42 | 0 ✅ |
 | Lien d'activation expiré [en] | 37 | 0 ✅ |
@@ -40,7 +40,7 @@ Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice
 | Mon accueil [en] | 40 | 0 ✅ |
 | Tableau de bord (départ planifié) [en] | 40 | 0 ✅ |
 | Page introuvable [en] | 39 | 0 ✅ |
-| Accueil [ar] | 42 | 0 ✅ |
+| Accueil [ar] | 41 | 0 ✅ |
 | Connexion [ar] | 42 | 0 ✅ |
 | Connexion, erreur affichée [ar] | 42 | 0 ✅ |
 | Lien d'activation expiré [ar] | 37 | 0 ✅ |

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Bell, CalendarClock, Hand, Plus } from "lucide-react";
+import { ArrowRight, Bell, CalendarClock, CircleCheck, CircleX, Hand, Hourglass, Pause, Plus, Send } from "lucide-react";
 import { Loading } from "@/components/loading";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/dal";
@@ -10,7 +10,7 @@ import { REQUEST_STATUSES } from "@/components/status-badge";
 import type { RequestStatus } from "@/generated/prisma/enums";
 import { Track, type TrackState } from "@/components/lifeline";
 import { getI18n } from "@/i18n/server";
-import { Ez } from "@/components/easy";
+import { Ez, EzOnly } from "@/components/easy";
 import { requestVisibility } from "@/lib/requests";
 import { HANDOFF_INCLUDE, handoffOf, loadTeams, type Handoff } from "@/lib/handoff-data";
 import { DelayBadge } from "@/components/handoff";
@@ -21,13 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: dict.meta.dashboard };
 }
 
-/** Couleur du chiffre de chaque état (le libellé reste écrit en toutes lettres). */
-const STAT_DOT: Record<RequestStatus, string> = {
-  SUBMITTED: "bg-line-strong",
-  IN_REVIEW: "bg-info-ink",
-  PAUSED: "bg-[#e3a73c]",
-  APPROVED: "bg-ok",
-  REJECTED: "bg-danger",
+/** Pastille de chaque état (le libellé reste écrit en toutes lettres). */
+const STAT_TILE: Record<RequestStatus, { tone: string; Icon: typeof Send }> = {
+  SUBMITTED: { tone: "tile-sand", Icon: Send },
+  IN_REVIEW: { tone: "", Icon: Hourglass },
+  PAUSED: { tone: "tile-warn", Icon: Pause },
+  APPROVED: { tone: "tile-ok", Icon: CircleCheck },
+  REJECTED: { tone: "tile-danger", Icon: CircleX },
 };
 
 async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboard">) {
@@ -129,9 +129,7 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
           <div>
             <p className="eyebrow">{format(dict.nav.space, { role: dict.roles[user.role].space })}</p>
             <h1 className="page-title mt-0.5">{format(d.hello, { name: firstName })}</h1>
-            <p className="lede">
-              <Ez {...i18n.ez(`roles.${user.role}.you`)} />
-            </p>
+            <EzOnly className="lede" easy={i18n.ez(`roles.${user.role}.you`).easy} />
           </div>
           {seesRequests && (
             <div className="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -149,6 +147,39 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
           )}
         </div>
       </header>
+
+      {seesRequests && (
+        <section aria-labelledby="requests-title" className="mt-6">
+          <h2 id="requests-title" className="sr-only">
+            {d.byStatus}
+          </h2>
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+            {REQUEST_STATUSES.map((status) => {
+              const { tone, Icon } = STAT_TILE[status];
+              return (
+                <div key={status} className="card card-hover group relative flex flex-col-reverse gap-3 p-4 sm:p-5">
+                  <dt className="flex items-center justify-between gap-2 text-[0.8125rem] font-medium text-muted">
+                    {dict.status[status]}
+                  </dt>
+                  <dd className="flex items-end justify-between gap-2">
+                    <Link
+                      href={`/demandes?statut=${status}`}
+                      className="stat-num rounded-sm after:absolute after:inset-0 after:rounded-[18px] group-hover:text-brand"
+                    >
+                      {countFor(status)}
+                      <span className="sr-only"> : {format(d.seeStatus, { status: dict.status[status] })}</span>
+                    </Link>
+                    <span aria-hidden="true" className={`tile ${tone}`}>
+                      <Icon size={18} />
+                    </span>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
+      )}
+
 
       {employee && (
         <section aria-labelledby="track-title" className="card card-pad mt-4 sm:mt-6">
@@ -191,8 +222,8 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
       {user.role !== "EMPLOYEE" && (
         <section aria-labelledby="waiting-title" className="mt-6 sm:mt-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 id="waiting-title" className="section-title flex items-center gap-2.5">
-              <Hand aria-hidden="true" size={16} className="text-brand" />
+            <h2 id="waiting-title" className="section-title flex items-center gap-3">
+              <span aria-hidden="true" className="tile tile-sm tile-warn"><Hand size={16} /></span>
               {ho.waitingTitle}
             </h2>
             {waiting.length > 0 && (
@@ -201,7 +232,6 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
               </p>
             )}
           </div>
-          <p className="mt-0.5 max-w-3xl text-muted">{ho.waitingLede}</p>
           {waiting.length === 0 ? (
             <p className="card card-pad mt-3 text-muted sm:mt-3">{ho.noneWaiting}</p>
           ) : (
@@ -238,36 +268,9 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
         </section>
       )}
 
-      {seesRequests && (
-        <section aria-labelledby="requests-title" className="mt-6 sm:mt-6">
-          <h2 id="requests-title" className="section-title">
-            {d.byStatus}
-          </h2>
-          <dl className="mt-3 grid grid-cols-3 gap-2 lg:grid-cols-5">
-            {REQUEST_STATUSES.map((status) => (
-              <div
-                key={status}
-                className="card group relative flex flex-col-reverse gap-1 p-3 transition-colors hover:border-line-strong sm:p-4"
-              >
-                <dt className="flex items-center gap-1.5 text-xs text-muted sm:gap-2 sm:text-[0.8125rem]">
-                  <span aria-hidden="true" className={`h-2 w-2 rounded-full ${STAT_DOT[status]}`} />
-                  {dict.status[status]}
-                </dt>
-                <dd className="text-2xl font-semibold tabular-nums">
-                  <Link href={`/demandes?statut=${status}`} className="rounded-sm after:absolute after:inset-0 after:rounded-[12px] group-hover:text-brand">
-                    {countFor(status)}
-                    <span className="sr-only"> : {format(d.seeStatus, { status })}</span>
-                  </Link>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
       <section aria-labelledby="notif-title" className="mt-6 sm:mt-6">
-        <h2 id="notif-title" className="section-title flex items-center gap-2.5">
-          <Bell aria-hidden="true" size={16} className="text-brand" />
+        <h2 id="notif-title" className="section-title flex items-center gap-3">
+          <span aria-hidden="true" className="tile tile-sm tile-violet"><Bell size={16} /></span>
           {d.notifications}
         </h2>
         {notifications.length === 0 ? (

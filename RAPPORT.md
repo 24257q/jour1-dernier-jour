@@ -1,6 +1,6 @@
 # Rapport — Défi FläktGroup « Jour 1 → Dernier jour »
 
-**Nuit de l'Info 2026** · Thème : Ergonomie / Accessibilité
+**Nuit de l'Info 2026** · Sujet : *le musée des réussites de l'Humanité (2006–2046)* · Défi transversal FläktGroup : Ergonomie / Accessibilité
 
 | | |
 |---|---|
@@ -15,6 +15,21 @@
 Chez FläktGroup, l'arrivée et le départ d'un collaborateur font intervenir plusieurs personnes : les RH demandent le compte, l'IT vérifie le matériel (et peut suspendre le dossier le temps d'une demande de budget), le manager reçoit un récapitulatif. Au départ, la boîte mail doit être surveillée un temps, puis l'IT et le manager doivent être relancés avant la fermeture. Dans un contexte international, des étapes sont oubliées.
 
 **Notre objectif : que chaque étape soit visible, et que personne ne soit oublié.**
+
+### Dans le sujet de la nuit : le musée des réussites de l'Humanité
+
+Le défi FläktGroup est transversal : il s'ajoute au sujet national. Notre équipe a choisi le **musée des réussites de l'Humanité (2006–2046)**. Un musée qui veut être « ouvert à tous » doit d'abord bien accueillir les personnes qui le font vivre : guides-conférenciers, commissaires d'exposition, médiateurs numériques, restaurateurs d'œuvres et agents d'accueil, sur plusieurs sites et dans plusieurs fuseaux horaires.
+
+L'application gère donc le cycle de vie du compte de **chaque membre de l'équipe du musée** :
+
+| Étape | Au musée |
+|---|---|
+| Demande | Les RH demandent le compte d'une nouvelle guide-conférencière, avec son matériel : tablette de visite, audioguide, badge d'accès aux réserves |
+| Validation | L'équipe numérique peut mettre la demande en pause (« Tablette de visite indisponible : demande de budget en cours ») |
+| Accueil | Charte d'accueil des visiteurs (accueillir chaque visiteur quel que soit son handicap, protéger leurs données), puis tour des salles avec son manager |
+| Départ | Fermeture du compte à la date prévue, puis effacement des données après la durée de conservation |
+
+Le moteur reste le même : le musée n'est que le contexte. L'accessibilité que nous demandons au musée pour ses visiteurs, nous l'appliquons à son outil interne (lecture facile, trois langues dont l'arabe, clavier, lecteurs d'écran).
 
 ## 2. Notre réponse aux 6 éléments attendus
 
@@ -67,7 +82,7 @@ Chaque personne se connecte avec **son adresse e-mail et son propre mot de passe
 1. **RH (`rh@demo.fr`)** → *Demandes* → *Nouvelle demande*. Envoyer le formulaire vide : les erreurs sont listées en haut et reliées à chaque champ. Le remplir et l'envoyer.
 2. Dans **une seconde fenêtre privée**, **Admin (`admin@demo.fr`)** → ouvrir la même demande → *Prendre en charge*.
    → **Dans la fenêtre du RH, le statut change tout seul en moins de 5 secondes.**
-3. **IT (`it@demo.fr`)** → *Mettre en pause* sans motif : refusé. Avec motif (« Écran en rupture ») : en pause. Puis *Reprendre le traitement*.
+3. **IT (`it@demo.fr`)** → *Mettre en pause* sans motif : refusé. Avec motif (« Tablette de visite en rupture ») : en pause. Puis *Reprendre le traitement*.
 4. **Admin** → *Valider et créer le compte* : un **lien d'activation** s'affiche (bouton *Copier*). L'ouvrir dans une autre fenêtre privée : le nouvel arrivant choisit son mot de passe et arrive directement sur son accueil, première étape cochée. Le lien ne fonctionne plus ensuite. Le récapitulatif est dans les notifications du manager.
 5. **Collaborateur (`yanis@demo.fr`)** → *Mon accueil* : cocher les étapes, le manager est prévenu à la fin.
 6. **Admin** → *Tableau de bord* : « Ce qui attend quelqu'un ». Samir est en pause depuis 16 jours chez Inès (IT), en retard ; Nora attend d'être prise en charge.

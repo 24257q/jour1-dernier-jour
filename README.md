@@ -1,6 +1,8 @@
 # Jour 1 → Dernier jour
 
-Projet réalisé pour la **Nuit de l'Info**, défi **FläktGroup** (thème : Ergonomie / Accessibilité).
+Projet réalisé pour la **Nuit de l'Info 2026**, sujet **le musée des réussites de l'Humanité (2006–2046)**, avec le défi transversal **FläktGroup** (thème : Ergonomie / Accessibilité).
+
+L'application gère le compte de chaque membre de l'équipe du musée (guides-conférenciers, commissaires d'exposition, médiateurs numériques…), de la demande d'accès au départ.
 
 **Démo : https://jour1-dernier-jour.vercel.app** · **Rapport : [RAPPORT.md](RAPPORT.md)**
 

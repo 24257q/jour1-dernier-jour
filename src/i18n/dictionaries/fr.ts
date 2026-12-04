@@ -7,7 +7,7 @@
 export const fr = {
   meta: {
     app: "Jour 1 – Dernier jour",
-    description: "Le cycle de vie complet d'un compte : demande, validation, activation, accueil, départ.",
+    description: "Musée des réussites de l'Humanité (2006–2046) : le cycle de vie complet du compte de chaque membre de l'équipe, de la demande au départ.",
     home: "Accueil",
     login: "Connexion",
     dashboard: "Tableau de bord",
@@ -112,6 +112,9 @@ export const fr = {
     RESUME: "Reprendre le traitement",
   },
   equipment: {
+    "Tablette de visite": "Tablette de visite guidée",
+    "Audioguide": "Audioguide",
+    "Badge d'accès aux réserves": "Badge d'accès aux réserves",
     "Ordinateur portable": "Ordinateur portable",
     "Écran": "Écran",
     "Écran 27\"": "Écran 27 pouces",
@@ -142,13 +145,14 @@ export const fr = {
     todo: "à venir",
   },
   home: {
+    context: "Musée des réussites de l'Humanité · 2006–2046",
     title: "Du premier jour au dernier, sans étape oubliée.",
     lede: "Chaque compte suit un seul parcours, de la demande d'accès à l'effacement des données. Chacun voit où il en est, et ce qu'il lui reste à faire.",
     ctaLogin: "Se connecter",
     previewLabel: "Aperçu : suivi d'une demande de compte",
     previewName: "Nora Nouvelle",
-    previewJob: "Chargée de projet, Ingénierie",
-    previewToast: "Inès (Informatique) a repris le traitement",
+    previewJob: "Commissaire d'exposition, Salle Climat",
+    previewToast: "Inès (Numérique) a repris le traitement",
     previewLive: "En direct",
     cycleTitle: "Le cycle de vie d'un compte",
     stages: [
@@ -168,7 +172,7 @@ export const fr = {
     submit: "Se connecter",
     pending: "Connexion…",
     closed: "Votre session a été fermée : ce compte n'est plus actif.",
-    newcomer: "Nouveau dans l'entreprise ? Utilisez le lien d'activation transmis par les ressources humaines pour choisir votre mot de passe.",
+    newcomer: "Nouveau au musée ? Utilisez le lien d'activation transmis par les ressources humaines pour choisir votre mot de passe.",
   },
   activation: {
     eyebrow: "Activation du compte",
@@ -232,7 +236,7 @@ export const fr = {
     allRequests: "Toutes les demandes",
     byStatus: "Demandes de compte, par état",
     seeStatus: "voir les demandes « {status} »",
-    myJourney: "Mon parcours dans l'entreprise",
+    myJourney: "Mon parcours au musée",
     journey: {
       validated: "Compte validé",
       activated: "Compte activé",
@@ -325,8 +329,8 @@ export const fr = {
       mfa: { title: "Activer la double authentification", text: "Installez une application d'authentification et associez-la à votre compte." },
       equipment: { title: "Récupérer votre matériel", text: "Auprès de l'équipe IT : {equipment}." },
       equipmentNone: { title: "Récupérer votre matériel", text: "Aucun matériel n'a été demandé pour vous. Contactez l'IT si besoin." },
-      charter: { title: "Lire la charte informatique", text: "Elle explique l'usage des outils, la sécurité et la protection des données." },
-      manager: { title: "Rencontrer votre manager", text: "Planifiez un premier échange avec {manager}." },
+      charter: { title: "Lire la charte d'accueil des publics", text: "Accueillir chaque visiteur, quel que soit son handicap, et protéger les données des visiteurs." },
+      manager: { title: "Visiter les salles avec votre manager", text: "Planifiez un premier tour des salles avec {manager}." },
     },
   },
   departures: {

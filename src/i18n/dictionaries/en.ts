@@ -3,7 +3,7 @@ import type { Dict } from "./fr";
 export const en: Dict = {
   meta: {
     app: "Day 1 – Last Day",
-    description: "The full lifecycle of an account: request, approval, activation, onboarding, departure.",
+    description: "Museum of Humanity's Achievements (2006–2046): the full account lifecycle of every team member, from request to departure.",
     home: "Home",
     login: "Sign in",
     dashboard: "Dashboard",
@@ -108,6 +108,9 @@ export const en: Dict = {
     RESUME: "Resume review",
   },
   equipment: {
+    "Tablette de visite": "Guided-tour tablet",
+    "Audioguide": "Audio guide",
+    "Badge d'accès aux réserves": "Storage-room access badge",
     "Ordinateur portable": "Laptop",
     "Écran": "Monitor",
     "Écran 27\"": "27-inch monitor",
@@ -138,13 +141,14 @@ export const en: Dict = {
     todo: "upcoming",
   },
   home: {
+    context: "Museum of Humanity's Achievements · 2006–2046",
     title: "From day one to the last day, no step forgotten.",
     lede: "Every account follows a single journey, from the access request to the deletion of its data. Everyone sees where things stand, and what is left to do.",
     ctaLogin: "Sign in",
     previewLabel: "Preview: tracking an account request",
     previewName: "Nora Nouvelle",
-    previewJob: "Project officer, Engineering",
-    previewToast: "Inès (IT) resumed the review",
+    previewJob: "Exhibition curator, Climate gallery",
+    previewToast: "Inès (Digital) resumed the review",
     previewLive: "Live",
     cycleTitle: "The lifecycle of an account",
     stages: [
@@ -164,7 +168,7 @@ export const en: Dict = {
     submit: "Sign in",
     pending: "Signing in…",
     closed: "Your session was closed: this account is no longer active.",
-    newcomer: "New to the company? Use the activation link sent by human resources to choose your password.",
+    newcomer: "New to the museum? Use the activation link sent by human resources to choose your password.",
   },
   activation: {
     eyebrow: "Account activation",
@@ -228,7 +232,7 @@ export const en: Dict = {
     allRequests: "All requests",
     byStatus: "Account requests by state",
     seeStatus: "see “{status}” requests",
-    myJourney: "My journey in the company",
+    myJourney: "My journey at the museum",
     journey: {
       validated: "Account approved",
       activated: "Account activated",
@@ -321,8 +325,8 @@ export const en: Dict = {
       mfa: { title: "Turn on two-factor authentication", text: "Install an authenticator app and link it to your account." },
       equipment: { title: "Collect your equipment", text: "From the IT team: {equipment}." },
       equipmentNone: { title: "Collect your equipment", text: "No equipment was requested for you. Contact IT if needed." },
-      charter: { title: "Read the IT policy", text: "It explains how to use the tools, security and data protection." },
-      manager: { title: "Meet your manager", text: "Schedule a first conversation with {manager}." },
+      charter: { title: "Read the visitor welcome charter", text: "Welcome every visitor, whatever their disability, and protect visitor data." },
+      manager: { title: "Tour the galleries with your manager", text: "Schedule a first tour of the galleries with {manager}." },
     },
   },
   departures: {

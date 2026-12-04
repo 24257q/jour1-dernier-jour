@@ -52,7 +52,10 @@ export const fr = {
     closeMenu: "Fermer le menu",
     language: "Langue",
     space: "Espace {role}",
+    display: "Affichage",
     themeDark: "Mode sombre",
+    easy: "Lecture facile",
+    easyHint: "Textes simples, plus grands",
   },
   roles: {
     HR: {

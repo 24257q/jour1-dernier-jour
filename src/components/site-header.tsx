@@ -4,7 +4,8 @@ import { getCurrentUser } from "@/lib/dal";
 import { logout } from "@/app/actions/auth";
 import { getI18n } from "@/i18n/server";
 import type { Role } from "@/generated/prisma/enums";
-import { DesktopNav, LanguageSwitcher, ThemeToggle, MobileMenu, UserMenu, type NavItem } from "./header-client";
+import { DesktopNav, LanguageSwitcher, MobileMenu, UserMenu, type NavItem } from "./header-client";
+import { DisplayMenu } from "./display-prefs";
 
 type NavDict = Awaited<ReturnType<typeof getI18n>>["dict"]["nav"];
 
@@ -56,7 +57,7 @@ export async function SiteHeader() {
       </Link>
       {user && <DesktopNav items={navFor(user.role, n)} />}
       <div className="ms-auto flex items-center gap-1.5 sm:gap-2.5">
-        <ThemeToggle label={n.themeDark} />
+        <DisplayMenu labels={{ menu: n.display, dark: n.themeDark, easy: n.easy, easyHint: n.easyHint }} />
         <LanguageSwitcher current={locale} label={n.language} />
         {info ? (
           <>
@@ -69,7 +70,7 @@ export async function SiteHeader() {
             />
           </>
         ) : (
-          <Link href="/login" className="btn btn-primary btn-sm h-10 px-3 sm:px-4">
+          <Link href="/login" className="header-login btn btn-primary btn-sm h-10 px-3 sm:px-4">
             {n.login}
           </Link>
         )}

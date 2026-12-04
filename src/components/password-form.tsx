@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import type { FormState } from "@/app/actions/auth";
 import { Field } from "@/components/field";
 import { useI18n } from "@/i18n/client";
+import { Ez } from "@/components/easy";
 import { PasswordInput } from "@/components/password-input";
 
 /** Formulaire « nouveau mot de passe » (activation ou changement). */
@@ -50,7 +51,7 @@ export function PasswordForm({
       <Field
         id="password"
         label={askCurrent ? d.password.new : d.password.choose}
-        hint={d.password.hint}
+        hint={<Ez {...i18n.ez("password.hint")} />}
         required
         errors={state.fieldErrors?.password}
       >

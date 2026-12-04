@@ -29,6 +29,8 @@ async function newPage(email) {
   const context = await browser.newContext({ colorScheme: process.env.COLOR_SCHEME === "dark" ? "dark" : "light" });
   // La langue est choisie par le cookie « lang », comme le fait le sélecteur de langue.
   await context.addCookies([{ name: "lang", value: lang, url: BASE }]);
+  // EASY=on pour auditer la lecture facile.
+  if (process.env.EASY === "on") await context.addInitScript(() => localStorage.setItem("easy", "on"));
   const page = await context.newPage();
   if (email) {
     await page.goto(`${BASE}/login`);

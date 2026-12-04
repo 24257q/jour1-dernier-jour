@@ -20,8 +20,8 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
 });
 
-// Appliqué avant le premier rendu pour éviter un éclair de mauvais thème.
-const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
+// Thème et « lecture facile », appliqués avant le premier rendu (pas d'éclair).
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(localStorage.getItem("easy")==="on")document.documentElement.dataset.easy="on"}catch(e){}`;
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));

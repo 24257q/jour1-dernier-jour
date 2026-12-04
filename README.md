@@ -18,6 +18,7 @@ L'application suit le **cycle de vie complet d'un compte utilisateur**, de la de
 | 6 | Explication des choix de conception | ✅ [RAPPORT.md](RAPPORT.md) (l'application elle-même ne contient aucun texte de démonstration) |
 | + | Trois langues : français, anglais, arabe (de droite à gauche) | ✅ sélecteur dans l'en-tête, choix mémorisé |
 | + | « Qui a la main ? » : une personne, une action, une échéance par dossier ; relance puis alerte automatiques ; heure locale de chacun | ✅ tableau de bord, liste et page de chaque demande |
+| + | Lecture facile (FALC) : textes simplifiés du parcours du nouvel arrivant, pictogrammes, texte plus grand | ✅ interrupteur sur les pages concernées et menu *Affichage* |
 
 ## Stack
 
@@ -66,9 +67,13 @@ Le site n'affiche ni cette liste de comptes ni le mot de passe : ces information
 
 Les nouveaux comptes (créés à la validation d'une demande) n'ont pas de mot de passe : le collaborateur le choisit grâce à son **lien d'activation** personnel, affiché aux RH et à l'admin sur la page de la demande (bouton *Copier*), à transmettre à la personne. L'admin peut créer un lien de réinitialisation depuis **Comptes**.
 
-### Mode sombre
+### Mode sombre et lecture facile
 
-Un bouton lune / soleil dans l'en-tête bascule entre mode clair et mode sombre ; le choix est mémorisé dans le navigateur. À la première visite, le site suit le réglage du système. Les deux modes passent l'audit d'accessibilité (contrastes AA).
+Le menu **Affichage** de l'en-tête (icône réglages) contient deux interrupteurs.
+
+**Lecture facile** (FALC, *facile à lire et à comprendre*) : les textes du parcours du nouvel arrivant (connexion, activation, accueil, tableau de bord, départ, notifications) sont réécrits avec une idée par phrase et une phrase par ligne, des mots courants et sans abréviation ; les étapes d'accueil ont un pictogramme ; le texte est plus grand et plus espacé. Textes : `src/i18n/easy.ts`, en français, anglais et arabe. L'interrupteur est aussi sur les pages de connexion, d'activation et d'accueil.
+
+**Mode sombre** : bascule entre mode clair et mode sombre ; le choix est mémorisé dans le navigateur. À la première visite, le site suit le réglage du système. Les trois modes (clair, sombre, lecture facile) passent l'audit d'accessibilité : `COLOR_SCHEME=dark` ou `EASY=on` avant `npm run audit:a11y`.
 
 | Rôle | Compte | Ce qu'il fait |
 |---|---|---|

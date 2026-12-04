@@ -48,7 +48,10 @@ export const ar: Dict = {
     closeMenu: "إغلاق القائمة",
     language: "اللغة",
     space: "مساحة {role}",
+    display: "العرض",
     themeDark: "الوضع الليلي",
+    easy: "قراءة سهلة",
+    easyHint: "نصوص بسيطة وخط أكبر",
   },
   roles: {
     HR: {

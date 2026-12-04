@@ -1,5 +1,6 @@
 import { intlTag, type Locale } from "./config";
 import type { Dict } from "./dictionaries/fr";
+import { EASY, type TextPath } from "./easy";
 
 /**
  * Traduction partagée serveur / navigateur.
@@ -57,6 +58,14 @@ export function createTranslator(dict: Dict, locale: Locale) {
     /** Traduit une clé (« login.title ») ; la clé elle-même si elle est inconnue. */
     t(key: string, params?: Record<string, Param>) {
       return format(lookup(dict, key) ?? key, params);
+    },
+    /**
+     * Un texte et, s'il existe, sa version « lecture facile » (FALC).
+     * À afficher avec <Ez> : le mode choisi par la personne décide lequel se voit.
+     */
+    ez(key: TextPath, params?: Record<string, Param>) {
+      const easy = EASY[locale][key];
+      return { text: format(lookup(dict, key) ?? key, params), easy: easy ? format(easy, params) : undefined };
     },
     /** Traduit un message d'action serveur. */
     msg(m: Msg | undefined | null) {

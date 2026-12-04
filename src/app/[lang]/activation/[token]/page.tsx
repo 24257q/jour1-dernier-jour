@@ -6,6 +6,8 @@ import { PasswordForm } from "@/components/password-form";
 import { activateAccount } from "@/app/actions/auth";
 import { prisma } from "@/lib/prisma";
 import { getI18n } from "@/i18n/server";
+import { Ez } from "@/components/easy";
+import { EasyToggle } from "@/components/display-prefs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { dict } = await getI18n();
@@ -41,7 +43,9 @@ async function ActivationContent({ params }: PageProps<"/[lang]/activation/[toke
       <div className="page-narrow">
         <div className="card card-pad text-center sm:p-12">
           <h1 className="page-title">{a.invalidTitle}</h1>
-          <p className="lede mx-auto">{a.invalidText}</p>
+          <p className="lede mx-auto">
+            <Ez {...i18n.ez("activation.invalidText")} />
+          </p>
           <Link href="/login" className="btn btn-primary mt-8">
             {a.toLogin}
           </Link>
@@ -55,7 +59,12 @@ async function ActivationContent({ params }: PageProps<"/[lang]/activation/[toke
       <div className="lg:pt-6">
         <p className="eyebrow">{a.eyebrow}</p>
         <h1 className="page-title mt-2">{i18n.format(a.welcome, { name: user.name })}</h1>
-        <p className="lede">{a.lede}</p>
+        <p className="lede">
+          <Ez {...i18n.ez("activation.lede")} />
+        </p>
+        <div className="mt-5">
+          <EasyToggle label={i18n.dict.nav.easy} hint={i18n.dict.nav.easyHint} />
+        </div>
         <dl className="card mt-8 max-w-lg divide-y divide-line">
           {[
             [a.id, user.email],

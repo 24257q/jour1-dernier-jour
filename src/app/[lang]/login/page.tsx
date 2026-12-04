@@ -5,6 +5,8 @@ import { Loading } from "@/components/loading";
 import { Brand } from "@/components/brand";
 import { getCurrentUser } from "@/lib/dal";
 import { getI18n } from "@/i18n/server";
+import { Ez } from "@/components/easy";
+import { EasyToggle } from "@/components/display-prefs";
 import { LoginForm } from "./login-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
-  const [{ ferme }, { dict }] = await Promise.all([searchParams, getI18n()]);
+  const [{ ferme }, i18n] = await Promise.all([searchParams, getI18n()]);
+  const { dict } = i18n;
   const l = dict.login;
 
   // Déjà connecté avec un compte actif : directement à son espace.
@@ -26,7 +29,9 @@ async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
           <Brand name={dict.meta.app} compact />
         </div>
         <h1 className="page-title mt-4 sm:mt-6">{l.title}</h1>
-        <p className="mt-2 text-muted">{l.lede}</p>
+        <p className="mt-2 text-muted">
+          <Ez {...i18n.ez("login.lede")} />
+        </p>
 
         {ferme && (
           <p role="alert" className="alert alert-warn mt-6">
@@ -38,7 +43,12 @@ async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
           <LoginForm />
         </div>
 
-        <p className="mt-6 border-t border-line pt-5 text-sm text-muted">{l.newcomer}</p>
+        <p className="mt-6 border-t border-line pt-5 text-sm text-muted">
+          <Ez {...i18n.ez("login.newcomer")} />
+        </p>
+        <div className="mt-4">
+          <EasyToggle label={dict.nav.easy} hint={dict.nav.easyHint} />
+        </div>
       </div>
     </div>
   );

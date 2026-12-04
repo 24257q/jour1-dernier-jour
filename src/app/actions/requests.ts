@@ -7,7 +7,6 @@ import { prisma } from "@/lib/prisma";
 import { ACTIVATION_DAYS, newActivationToken } from "@/lib/password";
 import { requireUser } from "@/lib/dal";
 import { notify } from "@/lib/requests";
-import { deliverActivationLink } from "@/lib/activation-mail";
 import {
   ACTIONS_REQUIRING_NOTE,
   canPerform,
@@ -24,8 +23,6 @@ const RequestSchema = z.object({
   // Les messages sont des clés de traduction (dictionnaire « errors »).
   fullName: z.string().trim().min(2, "errors.fullName"),
   email: z.email("errors.email").trim().toLowerCase(),
-  // Facultative : sinon le lien d'activation part à l'adresse professionnelle.
-  personalEmail: z.union([z.literal(""), z.email("errors.personalEmail").trim().toLowerCase()]),
   jobTitle: z.string().trim().min(2, "errors.jobTitle"),
   department: z.string().trim().min(2, "errors.department"),
   startDate: z.iso.date("errors.startDate"),
@@ -49,7 +46,6 @@ export async function createRequest(
   const raw = {
     fullName: String(formData.get("fullName") ?? ""),
     email: String(formData.get("email") ?? ""),
-    personalEmail: String(formData.get("personalEmail") ?? "").trim(),
     jobTitle: String(formData.get("jobTitle") ?? ""),
     department: String(formData.get("department") ?? ""),
     startDate: String(formData.get("startDate") ?? ""),
@@ -92,7 +88,6 @@ export async function createRequest(
       data: {
         fullName: data.fullName,
         email: data.email,
-        personalEmail: data.personalEmail || null,
         jobTitle: data.jobTitle,
         department: data.department,
         startDate: new Date(data.startDate),
@@ -142,7 +137,6 @@ export async function transitionRequest(
   }
 
   const to = nextStatus(action);
-  let createdUserId: string | null = null;
 
   try {
     await prisma.$transaction(async (tx) => {
@@ -191,7 +185,6 @@ export async function transitionRequest(
           where: { id: request.id },
           data: { createdUserId: employee.id },
         });
-        createdUserId = employee.id;
 
         const start = request.startDate.toISOString();
 
@@ -230,31 +223,6 @@ export async function transitionRequest(
     throw e;
   }
 
-  // Le lien d'activation part par e-mail (adresse personnelle si les RH l'ont donnée).
-  if (createdUserId) await deliverActivationLink(createdUserId, "welcome", request.personalEmail);
-
   revalidatePath("/", "layout");
   return {};
-}
-
-/** Renvoie par e-mail le lien d'activation encore valable d'un compte (RH, Admin). */
-export async function resendActivationEmail(formData: FormData) {
-  await requireUser(["HR", "ADMIN"]);
-  const userId = String(formData.get("userId") ?? "");
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: {
-      passwordHash: true,
-      activationToken: true,
-      activationExpires: true,
-      originRequest: { select: { personalEmail: true } },
-    },
-  });
-  if (!user?.activationToken || !user.activationExpires || user.activationExpires < new Date()) return;
-  await deliverActivationLink(
-    userId,
-    user.passwordHash ? "reset" : "welcome",
-    user.passwordHash ? null : user.originRequest?.personalEmail,
-  );
-  revalidatePath("/", "layout");
 }

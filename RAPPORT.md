@@ -22,7 +22,7 @@ Chez FläktGroup, l'arrivée et le départ d'un collaborateur font intervenir pl
 |---|---|---|---|
 | 1 | Arrivée en plusieurs étapes, validée par un autre rôle (acceptée / refusée / en attente / en pause) | Le RH crée la demande ; l'administrateur la prend en charge puis la valide ou la refuse (motif obligatoire) ; l'administrateur ou l'IT peut la mettre en pause (motif obligatoire) et la reprendre. | `/demandes`, `/demandes/nouvelle` |
 | 2 | Suivi en temps réel | Barre de progression, statut en toutes lettres, historique complet (qui, quoi, quand, pourquoi). La page se met à jour toute seule toutes les 5 s, et le changement est annoncé aux lecteurs d'écran. | `/demandes/[id]` |
-| 3 | Récapitulatif d'activation et onboarding guidé | À la validation, le compte est créé avec un **lien d'activation personnel** (usage unique, 7 jours), **envoyé par e-mail** à l'adresse personnelle donnée par les RH (ou à l'adresse professionnelle) : le nouvel arrivant choisit lui-même son mot de passe. Un récapitulatif (identifiant, accès, matériel, date d'arrivée) est envoyé au RH, au manager et au nouvel arrivant. Celui-ci suit un parcours d'accueil en 5 étapes ; son manager est prévenu à la fin. | `/onboarding` |
+| 3 | Récapitulatif d'activation et onboarding guidé | À la validation, le compte est créé avec un **lien d'activation personnel** (usage unique, 7 jours), que les RH ou l'admin copient et transmettent : le nouvel arrivant choisit lui-même son mot de passe. Un récapitulatif (identifiant, accès, matériel, date d'arrivée) est envoyé au RH, au manager et au nouvel arrivant. Celui-ci suit un parcours d'accueil en 5 étapes ; son manager est prévenu à la fin. | `/onboarding` |
 | 4 | Départ maîtrisé, conservation au choix, rappel avant suppression (RGPD) | Fermeture planifiée, conservation standard (30 j) ou longue (90 j), rappel 3 jours avant la fermeture, rappel 7 jours avant la suppression, puis anonymisation des données. Tâche automatique quotidienne. | `/departs` |
 | 5 | Parcours accessible (clavier, lecteur d'écran, contrastes) | Voir la partie 5 : 0 violation axe-core (WCAG 2.2 AA) sur 54 pages (18 pages × 3 langues), Lighthouse Accessibilité 100. | Toute l'application |
 | 6 | Explication des choix de conception | Ce rapport. L'application reste un produit fini, sans texte explicatif ni éléments de démonstration. | — |
@@ -131,7 +131,7 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
   7. Comptes personnels avec mot de passe, nouvelle identité visuelle — [PR #6](https://github.com/24257q/jour1-dernier-jour/pull/6), [PR #7](https://github.com/24257q/jour1-dernier-jour/pull/7)
   8. Trois langues (français, anglais, arabe de droite à gauche) et refonte du design — [PR #8](https://github.com/24257q/jour1-dernier-jour/pull/8)
   9. Finitions : retrait des textes de démonstration, lignes de tableau cliquables, affichage du mot de passe, adaptation à toutes les tailles d'écran — [PR #9](https://github.com/24257q/jour1-dernier-jour/pull/9), [PR #10](https://github.com/24257q/jour1-dernier-jour/pull/10)
-  10. Envoi du lien d'activation par e-mail, mode sombre, police de titres
+  10. Mode sombre et police de titres — [PR #11](https://github.com/24257q/jour1-dernier-jour/pull/11)
 - **Tests** :
   - 18 tests unitaires (règles métier et mots de passe) ;
   - 25 vérifications de sécurité de bout en bout (accès anonyme, accès hors de son rôle, verrouillage, activation, lien à usage unique) ;
@@ -144,7 +144,7 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 Nous préférons les dire clairement :
 
 - **Mot de passe commun aux comptes de démonstration**, pour que le jury teste chaque rôle. Les comptes créés pendant la démonstration ont leur propre mot de passe. En production, nous brancherions l'annuaire de l'entreprise (SSO / Microsoft Entra ID, avec double authentification).
-- **E-mails** : seuls les liens d'activation et de réinitialisation partent par e-mail (via un serveur SMTP configurable). Les autres notifications restent dans l'application ; la vraie surveillance de la boîte mail du partant demanderait un accès à la messagerie de l'entreprise.
+- **Pas d'envoi d'e-mails** : les liens d'activation sont copiés et transmis par les RH, et les notifications restent dans l'application. Un envoi réel passerait par la messagerie de l'entreprise (Microsoft 365), branchée à l'étape « Valider et créer le compte » ; nous ne l'avons pas lié à une boîte personnelle pour que le jury puisse tout tester.
 - **Compte créé dans notre application**, pas dans les systèmes réels (Active Directory, Microsoft 365). L'étape « Valider et créer le compte » est l'endroit où brancher ces appels.
 - **Anonymisation** : les notifications reçues *par les autres* avant la suppression (« Compte fermé : Paul Partant ») gardent le nom. Une version suivante les anonymiserait aussi.
 - **Plan gratuit Vercel** : la tâche automatique ne passe qu'une fois par jour. C'est suffisant pour des échéances exprimées en jours.
@@ -154,6 +154,6 @@ Nous préférons les dire clairement :
 
 ![Accueil en arabe, de droite à gauche](docs/captures/12-accueil-arabe.png)
 ![Espace collaborateur en anglais](docs/captures/14-espace-collaborateur-anglais.png)
-![Mode sombre : lien d'activation envoyé par e-mail](docs/captures/16-mode-sombre.png)
+![Mode sombre](docs/captures/16-mode-sombre.png)
 
 *Captures d'écran complètes dans [`docs/captures/`](docs/captures/).*

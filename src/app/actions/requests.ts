@@ -146,6 +146,10 @@ export async function transitionRequest(
         where: { id: request.id, status: request.status },
         data: {
           status: to,
+          // Nouvelle étape : le compteur « qui a la main » repart de zéro.
+          stageSince: new Date(),
+          nudgeLevel: 0,
+          nudgedAt: null,
           reviewerId: user.role === "ADMIN" ? user.id : request.reviewerId,
           pauseReason: action === "PAUSE" ? note : action === "RESUME" ? null : request.pauseReason,
           decisionNote: action === "REJECT" ? note : request.decisionNote,

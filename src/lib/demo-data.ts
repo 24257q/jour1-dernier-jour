@@ -26,6 +26,7 @@ export function demoPassword() {
 
 const DAY = 24 * 60 * 60 * 1000;
 const inDays = (n: number) => new Date(Date.now() + n * DAY);
+const inHours = (n: number) => new Date(Date.now() + n * 60 * 60 * 1000);
 
 export async function resetDemoData(prisma: PrismaClient) {
   // On repart d'une base propre (ordre imposé par les clés étrangères).
@@ -44,10 +45,11 @@ export async function resetDemoData(prisma: PrismaClient) {
     data: { name: "Hugo RH", email: "rh@demo.fr", role: "HR", department: "Ressources humaines" },
   });
   const it = await prisma.user.create({
-    data: { name: "Inès IT", email: "it@demo.fr", role: "IT", department: "Informatique" },
+    // Équipes internationales : l'IT travaille depuis Bangalore, le manager depuis Dubaï.
+    data: { name: "Inès IT", email: "it@demo.fr", role: "IT", department: "Informatique", timeZone: "Asia/Kolkata" },
   });
   const manager = await prisma.user.create({
-    data: { name: "Marc Manager", email: "manager@demo.fr", role: "MANAGER", department: "Ingénierie" },
+    data: { name: "Marc Manager", email: "manager@demo.fr", role: "MANAGER", department: "Ingénierie", timeZone: "Asia/Dubai" },
   });
   const employee = await prisma.user.create({
     data: {
@@ -84,7 +86,8 @@ export async function resetDemoData(prisma: PrismaClient) {
       equipment: ["Ordinateur portable", "Badge"],
       requesterId: hr.id,
       managerId: manager.id,
-      events: { create: [{ toStatus: "SUBMITTED", actorId: hr.id, note: "Demande créée" }] },
+      // Envoyée il y a 36 h et pas encore prise en charge : la tâche quotidienne relancera.
+      events: { create: [{ toStatus: "SUBMITTED", actorId: hr.id, note: "Demande créée", createdAt: inHours(-36) }] },
     },
   });
 
@@ -103,14 +106,15 @@ export async function resetDemoData(prisma: PrismaClient) {
       reviewerId: admin.id,
       events: {
         create: [
-          { toStatus: "SUBMITTED", actorId: hr.id, note: "Demande créée", createdAt: inDays(-3) },
-          { fromStatus: "SUBMITTED", toStatus: "IN_REVIEW", actorId: admin.id, createdAt: inDays(-2) },
+          // En pause depuis 16 jours (délai prévu : 7) : dossier bloqué, l'alerte partira.
+          { toStatus: "SUBMITTED", actorId: hr.id, note: "Demande créée", createdAt: inDays(-19) },
+          { fromStatus: "SUBMITTED", toStatus: "IN_REVIEW", actorId: admin.id, createdAt: inDays(-18) },
           {
             fromStatus: "IN_REVIEW",
             toStatus: "PAUSED",
             actorId: it.id,
             note: "Écran indisponible : demande de budget en cours",
-            createdAt: inDays(-1),
+            createdAt: inDays(-16),
           },
         ],
       },
@@ -281,6 +285,14 @@ export async function resetDemoData(prisma: PrismaClient) {
       },
     },
   });
+
+  // --- « Qui a la main ? » : chaque étape a commencé au dernier changement d'état ---
+  await prisma.$executeRaw`
+    UPDATE "AccountRequest" r
+    SET "stageSince" = COALESCE(
+      (SELECT MAX(e."createdAt") FROM "RequestEvent" e WHERE e."requestId" = r."id"),
+      r."createdAt"
+    )`;
 
   // --- Mots de passe : tous les comptes déjà actifs reçoivent le mot de passe de démo ---
   await prisma.user.updateMany({

@@ -27,6 +27,22 @@ Chez FläktGroup, l'arrivée et le départ d'un collaborateur font intervenir pl
 | 5 | Parcours accessible (clavier, lecteur d'écran, contrastes) | Voir la partie 5 : 0 violation axe-core (WCAG 2.2 AA) sur 54 pages (18 pages × 3 langues), Lighthouse Accessibilité 100. | Toute l'application |
 | 6 | Explication des choix de conception | Ce rapport. L'application reste un produit fini, sans texte explicatif ni éléments de démonstration. | — |
 
+### Au-delà de la consigne : « Qui a la main ? »
+
+Le défi part d'un constat : *« il est vite arrivé qu'une étape soit oubliée »*. Un statut (« En pause ») ne dit pas **qui** doit agir. Nous avons donc fait de chaque dossier ouvert une **balle qui est toujours dans le camp de quelqu'un** :
+
+- **Une personne nommée, une action, une échéance.** Chaque dossier affiche qui a la main (« Inès IT »), ce qu'on attend d'elle (« Lever la pause : matériel, budget »), depuis quand (« 16 jours ») et avant quand. Si personne n'est encore désigné, c'est toute l'équipe concernée qui a la main.
+- **Des délais par étape** : 1 jour pour prendre en charge, 2 jours pour décider, 7 jours de pause (le temps d'une demande d'investissement), 3 jours pour activer son compte.
+- **Relance, puis alerte, automatiquement.** Délai dépassé : la tâche quotidienne relance la personne qui a la main. Deux fois le délai : elle alerte aussi les RH, le manager et les administrateurs. Chaque niveau n'est envoyé qu'une fois, et tout repart de zéro à l'étape suivante.
+- **Le bon destinataire.** Le nouvel arrivant ne peut pas encore se connecter : si son compte n'est pas activé, ce sont les RH, qui lui ont transmis le lien, qui sont relancés.
+- **Des équipes dans plusieurs pays.** Chacun choisit son fuseau horaire. Quand un dossier attend quelqu'un d'un autre pays, on voit son heure locale (« Il est 07:15 pour Inès IT, heure de l'Inde ») : on sait s'il est raisonnable de l'appeler.
+- **Une vue d'ensemble.** Le tableau de bord liste « Ce qui attend quelqu'un », les retards en premier, avec « C'est à vous » sur ce qui vous concerne. La liste des demandes a une colonne « Qui a la main ».
+
+Les règles sont dans `src/lib/handoff.ts`, pures et testées (6 tests). Le retard est toujours écrit en toutes lettres (« En retard de 10 jours »), jamais signalé par la seule couleur.
+
+![Qui a la main : tableau de bord](docs/captures/17-qui-a-la-main.png)
+![Qui a la main : la page d'un dossier en retard](docs/captures/18-qui-a-la-main-dossier.png)
+
 ## 3. Démonstration en 5 minutes
 
 Chaque personne se connecte avec **son adresse e-mail et son propre mot de passe**. Les adresses des comptes de démonstration (`admin@demo.fr`, `rh@demo.fr`, `it@demo.fr`, `manager@demo.fr`, `yanis@demo.fr`, `paul@demo.fr`, `emma@demo.fr`, `bruno@demo.fr`) et **le mot de passe commun de démonstration sont fournis au jury avec le dossier** (ils ne sont ni sur le site ni dans le code).
@@ -37,7 +53,9 @@ Chaque personne se connecte avec **son adresse e-mail et son propre mot de passe
 3. **IT (`it@demo.fr`)** → *Mettre en pause* sans motif : refusé. Avec motif (« Écran en rupture ») : en pause. Puis *Reprendre le traitement*.
 4. **Admin** → *Valider et créer le compte* : un **lien d'activation** s'affiche (bouton *Copier*). L'ouvrir dans une autre fenêtre privée : le nouvel arrivant choisit son mot de passe et arrive directement sur son accueil, première étape cochée. Le lien ne fonctionne plus ensuite. Le récapitulatif est dans les notifications du manager.
 5. **Collaborateur (`yanis@demo.fr`)** → *Mon accueil* : cocher les étapes, le manager est prévenu à la fin.
-6. **Admin** → *Départs* → *Exécuter les échéances maintenant* : rappel avant fermeture (Bruno), rappel avant suppression (Claire), suppression RGPD (Denis devient « Compte supprimé »).
+6. **Admin** → *Tableau de bord* : « Ce qui attend quelqu'un ». Samir est en pause depuis 16 jours chez Inès (IT), en retard ; Nora attend d'être prise en charge.
+7. **Admin** → *Départs* → *Exécuter les échéances maintenant* : Nora est relancée, Samir déclenche une alerte (Inès, RH, manager, administrateurs), puis rappel avant fermeture (Bruno), rappel avant suppression (Claire), suppression RGPD (Denis devient « Compte supprimé »). Relancer la tâche : rien n'est envoyé deux fois.
+8. **Manager (`manager@demo.fr`)**, qui travaille depuis Dubaï : l'alerte sur Samir est dans ses notifications. Dans *Mon compte*, il peut changer de fuseau horaire.
 
 > Les données de démonstration se remettent à zéro avec `npm run db:seed`. Le mot de passe des comptes de démonstration est la valeur de `DEMO_PASSWORD`, communiquée avec le dossier : il n'apparaît pas sur le site.
 
@@ -52,12 +70,13 @@ Chaque personne se connecte avec **son adresse e-mail et son propre mot de passe
 | Données | **PostgreSQL** (Prisma Postgres) + **Prisma 7** | Schéma typé, migrations versionnées et appliquées automatiquement à chaque déploiement. |
 | Hébergement | **Vercel** + **Vercel Cron** | Déploiement à chaque fusion sur `main`, tâche quotidienne pour les échéances. |
 
-### Le cœur : deux ensembles de règles, testés
+### Le cœur : trois ensembles de règles, testés
 
 - **`src/lib/workflow.ts`** : la machine à états des demandes (qui peut faire quoi, et depuis quel état).
 - **`src/lib/lifecycle.ts`** : le calendrier du départ (quand relancer, fermer, supprimer).
+- **`src/lib/handoff.ts`** : qui a la main sur un dossier, son échéance, et quand relancer ou alerter.
 
-Les pages et les actions serveur ne font qu'appliquer ces règles. Un bouton n'apparaît que si l'action est permise, et **le serveur revérifie la règle avant d'écrire**. 18 tests unitaires (`npm test`).
+Les pages et les actions serveur ne font qu'appliquer ces règles. Un bouton n'apparaît que si l'action est permise, et **le serveur revérifie la règle avant d'écrire**. 24 tests unitaires (`npm test`).
 
 ```
 Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : valider)──► Validée → compte créé
@@ -74,7 +93,7 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 ### Robustesse
 
 - **Concurrence** : une mise à jour n'est appliquée que si l'état n'a pas changé depuis sa lecture. Deux personnes qui agissent en même temps ne s'écrasent pas.
-- **Idempotence** : chaque échéance (rappel, fermeture, suppression) n'est exécutée qu'une fois, même si la tâche tourne plusieurs fois.
+- **Idempotence** : chaque échéance (relance, alerte, rappel, fermeture, suppression) n'est exécutée qu'une fois, même si la tâche tourne plusieurs fois.
 - **Transactions** : chaque changement d'état, son historique et ses notifications sont enregistrés ensemble, ou pas du tout.
 
 ## 5. Accessibilité
@@ -132,8 +151,9 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
   8. Trois langues (français, anglais, arabe de droite à gauche) et refonte du design — [PR #8](https://github.com/24257q/jour1-dernier-jour/pull/8)
   9. Finitions : retrait des textes de démonstration, lignes de tableau cliquables, affichage du mot de passe, adaptation à toutes les tailles d'écran — [PR #9](https://github.com/24257q/jour1-dernier-jour/pull/9), [PR #10](https://github.com/24257q/jour1-dernier-jour/pull/10)
   10. Mode sombre et police de titres — [PR #11](https://github.com/24257q/jour1-dernier-jour/pull/11)
+  11. « Qui a la main ? » : échéances, relances et alertes automatiques, fuseaux horaires
 - **Tests** :
-  - 18 tests unitaires (règles métier et mots de passe) ;
+  - 24 tests unitaires (règles métier, relances et mots de passe) ;
   - 25 vérifications de sécurité de bout en bout (accès anonyme, accès hors de son rôle, verrouillage, activation, lien à usage unique) ;
   - scénarios de bout en bout dans un vrai navigateur (Playwright), jusqu'à 5 utilisateurs simultanés ;
   - audit d'accessibilité automatisé.
@@ -148,6 +168,7 @@ Nous préférons les dire clairement :
 - **Compte créé dans notre application**, pas dans les systèmes réels (Active Directory, Microsoft 365). L'étape « Valider et créer le compte » est l'endroit où brancher ces appels.
 - **Anonymisation** : les notifications reçues *par les autres* avant la suppression (« Compte fermé : Paul Partant ») gardent le nom. Une version suivante les anonymiserait aussi.
 - **Plan gratuit Vercel** : la tâche automatique ne passe qu'une fois par jour. C'est suffisant pour des échéances exprimées en jours.
+- **Délais en jours calendaires** : les week-ends et jours fériés de chaque pays ne sont pas encore décomptés. Le fuseau de chacun est connu, c'est la prochaine étape.
 - **Traductions** : l'interface est en français, anglais et arabe, mais les données saisies (postes, services, motifs) restent dans la langue de celui qui les écrit. Les anciennes notifications, créées avant l'ajout des langues, restent en français.
 
 ---

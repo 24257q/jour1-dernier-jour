@@ -66,7 +66,8 @@ model User {
   activationExpires  DateTime?
   failedLogins       Int       @default(0)
   lockedUntil        DateTime? // Verrouillage après trop d'échecs
-  // Envoi du lien d'activation par e-mail : à qui, quand, et l'éventuelle erreur.
+  // Fuseau horaire (IANA) : managers et équipes dans plusieurs pays.
+  timeZone           String    @default("Europe/Paris")
   createdAt             DateTime      @default(now())
   updatedAt             DateTime      @updatedAt
 
@@ -97,6 +98,10 @@ model AccountRequest {
   status       RequestStatus @default(SUBMITTED)
   pauseReason  String? // Pourquoi la demande est en pause
   decisionNote String? // Motif de la décision (refus notamment)
+  // « Qui a la main ? » : début de l'étape en cours et relances déjà envoyées.
+  stageSince   DateTime      @default(now())
+  nudgeLevel   Int           @default(0) // 0 aucune, 1 relance, 2 alerte
+  nudgedAt     DateTime?
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 

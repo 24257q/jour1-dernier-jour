@@ -17,6 +17,7 @@ L'application suit le **cycle de vie complet d'un compte utilisateur**, de la de
 | 5 | Parcours accessible : clavier, lecteur d'écran, contrastes | ✅ 0 violation axe (WCAG 2.2 AA), Lighthouse 100 |
 | 6 | Explication des choix de conception | ✅ [RAPPORT.md](RAPPORT.md) (l'application elle-même ne contient aucun texte de démonstration) |
 | + | Trois langues : français, anglais, arabe (de droite à gauche) | ✅ sélecteur dans l'en-tête, choix mémorisé |
+| + | « Qui a la main ? » : une personne, une action, une échéance par dossier ; relance puis alerte automatiques ; heure locale de chacun | ✅ tableau de bord, liste et page de chaque demande |
 
 ## Stack
 
@@ -115,6 +116,19 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 - Refuser ou mettre en pause **exige un motif**, visible de tous les acteurs.
 - Chaque étape **notifie** les personnes concernées (RH, manager, nouvel arrivant).
 - Deux personnes qui agissent en même temps ne peuvent pas écraser le travail de l'autre : la mise à jour est conditionnée à l'état lu.
+
+### Qui a la main ?
+
+Chaque dossier ouvert attend **une personne précise** (ou l'équipe concernée si personne n'est encore désigné), pour **une action précise**, avec **un délai** :
+
+| Étape | Qui a la main | Délai |
+|---|---|---|
+| Demande envoyée | Les administrateurs | 1 jour pour la prendre en charge |
+| En cours | L'administrateur qui l'a prise en charge | 2 jours pour décider |
+| En pause | Celui qui l'a mise en pause (souvent l'IT) | 7 jours (matériel, budget) |
+| Validée, compte pas encore activé | Le nouvel arrivant (les RH sont relancés à sa place) | 3 jours |
+
+Délai dépassé : la tâche quotidienne relance la personne. Deux fois le délai : elle alerte aussi les RH, le manager et les administrateurs. Chaque niveau n'est envoyé qu'une fois par étape. Chacun choisit son fuseau horaire dans *Mon compte* ; quand un dossier attend quelqu'un d'un autre pays, son heure locale est affichée. Règles : `src/lib/handoff.ts` (testées).
 
 ### Suivi en temps réel
 

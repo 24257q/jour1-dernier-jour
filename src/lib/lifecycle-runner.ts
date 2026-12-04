@@ -2,6 +2,18 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { notify } from "@/lib/requests";
 import { lifecycleSteps, type LifecycleStep } from "@/lib/lifecycle";
+import { levelAfter, nudgeDue, nudgeRecipients, STAGE_DAYS, type Nudge } from "@/lib/handoff";
+import { HANDOFF_INCLUDE, handoffOf, loadTeams } from "@/lib/handoff-data";
+
+/**
+ * Exécute les échéances dues à la date `now` : relances des dossiers qui
+ * attendent quelqu'un, puis rappels, fermetures et suppressions des départs.
+ */
+export async function runLifecycle(now = new Date()): Promise<LifecycleReport> {
+  const nudges = await runNudges(now);
+  const departures = await runDepartures(now);
+  return [...nudges, ...departures];
+}
 
 /**
  * Exécute les échéances de départ dues à la date `now` : rappels, fermeture,
@@ -10,9 +22,9 @@ import { lifecycleSteps, type LifecycleStep } from "@/lib/lifecycle";
  */
 
 
-export type LifecycleReport = { name: string; step: LifecycleStep }[];
+export type LifecycleReport = { name: string; step: LifecycleStep | `NUDGE_${Nudge}` }[];
 
-export async function runLifecycle(now = new Date()): Promise<LifecycleReport> {
+async function runDepartures(now: Date): Promise<LifecycleReport> {
   const closures = await prisma.closure.findMany({
     where: { status: { in: ["SCHEDULED", "CLOSED"] } },
     include: { user: { select: { id: true, name: true, managerId: true } } },
@@ -90,6 +102,67 @@ export async function runLifecycle(now = new Date()): Promise<LifecycleReport> {
     }
   }
 
+  return report;
+}
+
+/**
+ * « Qui a la main ? » : un dossier qui dépasse son délai relance la personne
+ * qui a la main ; au double du délai, les RH, le manager et les
+ * administrateurs sont alertés. Personne n'est oublié.
+ */
+async function runNudges(now: Date): Promise<LifecycleReport> {
+  const [requests, teams] = await Promise.all([
+    prisma.accountRequest.findMany({
+      where: {
+        OR: [
+          { status: { in: ["SUBMITTED", "IN_REVIEW", "PAUSED"] } },
+          { status: "APPROVED", createdUser: { passwordHash: null, status: "ACTIVE" } },
+        ],
+      },
+      include: HANDOFF_INCLUDE,
+    }),
+    loadTeams(),
+  ]);
+
+  const report: LifecycleReport = [];
+  for (const request of requests) {
+    const handoff = handoffOf(request, teams, "", now);
+    if (!handoff) continue;
+    const nudge = nudgeDue(handoff.stage, handoff.since, request.nudgeLevel, now);
+    if (!nudge) continue;
+
+    const { users, roles } = nudgeRecipients(handoff.stage, nudge, {
+      holder: { role: handoff.role, userId: handoff.team ? null : handoff.people[0]?.id ?? null },
+      requesterId: request.requesterId,
+      managerId: request.managerId,
+    });
+    const level = levelAfter(nudge);
+
+    const sent = await prisma.$transaction(async (tx) => {
+      // Conditionnel : si la tâche tourne deux fois, la relance n'est envoyée qu'une fois.
+      const updated = await tx.accountRequest.updateMany({
+        where: { id: request.id, stageSince: request.stageSince, nudgeLevel: { lt: level } },
+        data: { nudgeLevel: level, nudgedAt: now },
+      });
+      if (updated.count === 0) return false;
+      const byRole = roles.length
+        ? await tx.user.findMany({ where: { role: { in: roles }, status: "ACTIVE" }, select: { id: true } })
+        : [];
+      await notify(tx, [...users, ...byRole.map((u) => u.id)], {
+        kind: nudge === "ESCALATE" ? "nudgeEscalate" : "nudgeRemind",
+        params: {
+          name: request.fullName,
+          stage: handoff.stage,
+          holder: handoff.people.map((p) => p.name),
+          since: handoff.since.toISOString(),
+          days: String(STAGE_DAYS[handoff.stage]),
+        },
+        link: `/demandes/${request.id}`,
+      });
+      return true;
+    });
+    if (sent) report.push({ name: request.fullName, step: `NUDGE_${nudge}` });
+  }
   return report;
 }
 

@@ -8,6 +8,9 @@ import { LiveRefresh } from "@/components/live-refresh";
 import { Avatar, Badge, STATUS_TONE } from "@/components/status-badge";
 import { requireUser } from "@/lib/dal";
 import { getVisibleRequest } from "@/lib/requests";
+import { prisma } from "@/lib/prisma";
+import { HANDOFF_INCLUDE, handoffOf, loadTeams } from "@/lib/handoff-data";
+import { HandoffCard } from "@/components/handoff";
 import { availableActions, PROGRESS_STEPS } from "@/lib/workflow";
 import type { RequestStatus } from "@/generated/prisma/enums";
 import { ActionPanel } from "./action-panel";
@@ -58,6 +61,13 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
 
   const request = await getVisibleRequest(id, user);
   if (!request) notFound();
+
+  const now = new Date();
+  const [withHandoff, teams] = await Promise.all([
+    prisma.accountRequest.findUniqueOrThrow({ where: { id: request.id }, include: HANDOFF_INCLUDE }),
+    loadTeams(),
+  ]);
+  const handoff = handoffOf(withHandoff, teams, user.id, now);
 
   const actions = availableActions(request.status, user.role);
   const created = request.createdUser;
@@ -114,6 +124,8 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
               <Progress status={request.status} activated={activated} i18n={i18n} />
             </div>
           </section>
+
+          {handoff && <HandoffCard h={handoff} i18n={i18n} viewerTimeZone={user.timeZone} now={now} />}
 
           {showLink && (
             <section aria-labelledby="activation-title" className="card card-pad border-2 border-brand">

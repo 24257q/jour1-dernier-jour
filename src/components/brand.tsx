@@ -4,18 +4,18 @@
  */
 export function Brand({ name, compact = false }: { name: string; compact?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap font-semibold">
+    <span className="inline-flex items-center gap-2 whitespace-nowrap font-semibold">
       <span
         aria-hidden="true"
-        className="grid h-9 w-9 place-items-center rounded-xl bg-night text-white shadow-[0_6px_16px_-8px_rgb(11_31_38/0.8)]"
+        className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-on-brand"
       >
-        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" className="rtl:-scale-x-100">
-          <circle cx="4" cy="6" r="3.5" fill="var(--signal)" />
-          <path d="M8 6c2-3 4-3 6 0" stroke="var(--aqua)" strokeWidth="1.8" strokeLinecap="round" />
-          <circle cx="18" cy="6" r="3" stroke="currentColor" strokeWidth="1.8" />
+        <svg width="18" height="10" viewBox="0 0 22 12" fill="none" className="rtl:-scale-x-100">
+          <circle cx="4" cy="6" r="3.5" fill="currentColor" />
+          <path d="M8 6c2-3 4-3 6 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.7" />
+          <circle cx="18" cy="6" r="3" stroke="currentColor" strokeWidth="2" />
         </svg>
       </span>
-      {!compact && <span className="sr-only text-[1.0625rem] sm:not-sr-only">{name}</span>}
+      {!compact && <span className="sr-only text-sm tracking-tight sm:not-sr-only">{name}</span>}
     </span>
   );
 }

@@ -120,7 +120,7 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 
 | Critère | Mise en œuvre |
 |---|---|
-| Clavier | Lien d'évitement « Aller au contenu principal » en premier ; focus toujours visible (contour encre 3 px et halo jaune) ; aucun piège clavier. |
+| Clavier | Lien d'évitement « Aller au contenu principal » en premier ; focus toujours visible (anneau cobalt de 2 px détaché du contrôle) ; aucun piège clavier. |
 | Lecteur d'écran | Langue de la page (`fr`, `en`, `ar`) et sens de lecture (`dir="rtl"` en arabe) ; titres hiérarchisés ; repères (`header`, `nav`, `main`, `footer`) ; tableaux avec `caption` et `th scope` ; page courante en `aria-current` ; étape courante de la progression en `aria-current="step"`. |
 | Changements dynamiques | Statut d'une demande en zone `aria-live` ; chargements en `role="status"` ; erreurs en `role="alert"`. |
 | Formulaires | Étiquettes associées, champs obligatoires signalés en texte, `aria-invalid` et `aria-describedby` sur les champs en erreur, récapitulatif des erreurs qui reçoit le focus avec un lien vers chaque champ. Bouton « Afficher le mot de passe » (`aria-pressed`) pour éviter les erreurs de saisie. |
@@ -129,6 +129,7 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 | Mise à jour automatique | Rafraîchissement sans voler le focus ni effacer une saisie (vérifié : texte et focus conservés après 8 rafraîchissements), et bouton « Suspendre » (WCAG 2.2.2). |
 | Mouvement | Animations désactivées si l'utilisateur le demande (`prefers-reduced-motion`). |
 | Compréhension | Mode **Lecture facile** (FALC) : textes réécrits pour le parcours du nouvel arrivant, pictogrammes, texte plus grand et plus espacé (voir partie 2). |
+| Densité | Interface compacte, à la manière des outils de travail actuels (Linear, Vercel, Stripe) : texte de 14 px, interlignage 1,5 (1,7 en arabe). Les cibles restent confortables : 36 px sur ordinateur, 40 px sur téléphone, bien au-delà du minimum de 24 px (WCAG 2.5.8). Les champs passent à 16 px sur téléphone pour éviter le zoom automatique. |
 | Zoom / mobile | Testé de 320 px (petit téléphone) à 1440 px (grand écran) en français et en arabe : aucun défilement horizontal à 320 px de large (équivalent zoom 400 %, WCAG 1.4.10) ; les tableaux défilent dans leur propre zone. |
 
 ### Ce que nous avons mesuré

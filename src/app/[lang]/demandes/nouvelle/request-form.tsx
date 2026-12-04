@@ -65,14 +65,14 @@ export function RequestForm({ managers }: { managers: Manager[] }) {
 
   return (
     // key : remonte le formulaire après chaque envoi pour réafficher les valeurs saisies
-    <form action={action} noValidate className="mt-5 space-y-4 sm:mt-8 sm:space-y-6" key={JSON.stringify(state.values ?? {})}>
+    <form action={action} noValidate className="mt-5 space-y-4 sm:mt-6 sm:space-y-6" key={JSON.stringify(state.values ?? {})}>
       {state.errors && (
         <div ref={summaryRef} tabIndex={-1} role="alert" className="alert alert-danger">
           <h2 className="font-semibold">{i18n.msg(state.message)}</h2>
-          <ul className="mt-2 list-disc ps-5">
+          <ul className="mt-2 list-disc space-y-1.5 ps-5">
             {Object.entries(errors).map(([name, messages]) => (
               <li key={name}>
-                <a href={`#${name === "equipment" ? "equipment-legend" : name}`} className="underline">
+                <a href={`#${name === "equipment" ? "equipment-legend" : name}`} className="inline-block py-0.5 underline">
                   {labels[name]} : {i18n.msg(messages?.[0])}
                 </a>
               </li>
@@ -173,7 +173,7 @@ export function RequestForm({ managers }: { managers: Manager[] }) {
         </div>
       </section>
 
-      <button type="submit" disabled={pending} className="btn btn-primary h-12 px-6">
+      <button type="submit" disabled={pending} className="btn btn-primary h-10 px-5">
         {pending ? i18n.dict.common.sending : f.submit}
         {!pending && <Send aria-hidden="true" size={17} className="rtl:-scale-x-100" />}
       </button>

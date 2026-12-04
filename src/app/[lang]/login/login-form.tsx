@@ -31,9 +31,9 @@ export function LoginForm() {
       <Field id="password" label={d.login.password} errors={state.fieldErrors?.password}>
         {(p) => <PasswordInput {...p} autoComplete="current-password" />}
       </Field>
-      <button type="submit" disabled={pending} className="btn btn-primary h-12 w-full text-base">
+      <button type="submit" disabled={pending} className="btn btn-primary h-10 w-full">
         {pending ? d.login.pending : d.login.submit}
-        {!pending && <ArrowRight aria-hidden="true" size={18} className="rtl:-scale-x-100" />}
+        {!pending && <ArrowRight aria-hidden="true" size={16} className="rtl:-scale-x-100" />}
       </button>
     </form>
   );

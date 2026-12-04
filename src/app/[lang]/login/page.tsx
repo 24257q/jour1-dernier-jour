@@ -24,7 +24,7 @@ async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
 
   return (
     <div className="grid min-h-[calc(100dvh-8rem)] place-items-center px-4 py-6 sm:py-16">
-      <div className="card w-full max-w-md p-5 sm:p-10">
+      <div className="card w-full max-w-sm p-5 sm:p-7">
         <div aria-hidden="true">
           <Brand name={dict.meta.app} compact />
         </div>
@@ -39,7 +39,7 @@ async function LoginPageContent({ searchParams }: PageProps<"/[lang]/login">) {
           </p>
         )}
 
-        <div className="mt-6 sm:mt-8">
+        <div className="mt-6 sm:mt-6">
           <LoginForm />
         </div>
 

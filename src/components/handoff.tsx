@@ -39,10 +39,10 @@ export function HandoffCard({
   const local = single && single.timeZone !== viewerTimeZone ? i18n.localTime(now, single.timeZone) : null;
 
   return (
-    <section aria-labelledby="handoff-title" className={`card card-pad ${h.overdue ? "border-2 border-danger" : ""}`}>
+    <section aria-labelledby="handoff-title" className={`card card-pad ${h.overdue ? "border-danger" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="handoff-title" className="section-title flex items-center gap-2.5">
-          <Hand aria-hidden="true" size={19} className="text-brand" />
+          <Hand aria-hidden="true" size={16} className="text-brand" />
           {t.title}
         </h2>
         <DelayBadge h={h} i18n={i18n} />
@@ -50,14 +50,14 @@ export function HandoffCard({
 
       <div className="mt-4 flex items-center gap-3">
         {single ? (
-          <Avatar name={single.name} className="h-11 w-11 bg-night text-white" />
+          <Avatar name={single.name} className="h-10 w-10 bg-ink text-surface" />
         ) : (
-          <span aria-hidden="true" className="avatar h-11 w-11 bg-brand-soft text-brand">
-            <UsersRound size={20} />
+          <span aria-hidden="true" className="avatar h-10 w-10 bg-brand-soft text-brand">
+            <UsersRound size={17} />
           </span>
         )}
         <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-lg font-semibold">
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base font-semibold">
             {holderNames(h, i18n)}
             {h.mine && <Badge tone="badge-warn">{t.you}</Badge>}
           </p>
@@ -67,7 +67,7 @@ export function HandoffCard({
         </div>
       </div>
 
-      <dl className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-surface-2 p-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-4">
+      <dl className="mt-4 grid grid-cols-1 gap-3 rounded-lg border border-line bg-surface-2 p-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-4">
         <div>
           <dt className="text-sm text-muted">{t.next}</dt>
           <dd className="font-semibold">{t.stages[h.stage]}</dd>

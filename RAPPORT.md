@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Équipe | *[Nom de l'équipe]* |
+| Équipe | **APK build** |
 | Application | https://jour1-dernier-jour.vercel.app |
 | Code source | https://github.com/24257q/jour1-dernier-jour |
 

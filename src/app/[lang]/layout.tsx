@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Readex_Pro } from "next/font/google";
+import { Bricolage_Grotesque, Readex_Pro } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
@@ -13,6 +13,15 @@ const readex = Readex_Pro({
   variable: "--font-readex",
   subsets: ["latin", "arabic"],
 });
+
+// Titres latins : une grotesque expressive ; l'arabe retombe sur Readex Pro.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+});
+
+// Appliqué avant le premier rendu pour éviter un éclair de mauvais thème.
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -29,7 +38,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const { locale, dict } = await getI18n();
   return (
-    <html lang={locale} dir={dirOf(locale)} className={`${readex.variable} h-full antialiased`}>
+    <html
+      lang={locale}
+      dir={dirOf(locale)}
+      className={`${readex.variable} ${bricolage.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale} dict={DICTIONARIES[locale]}>
           <a href="#contenu" className="skip-link">

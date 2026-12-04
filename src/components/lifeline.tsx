@@ -19,7 +19,7 @@ function Check({ size = 12 }: { size?: number }) {
 function Marker({ state }: { state: TrackState }) {
   if (state === "done")
     return (
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white shadow-[0_4px_10px_-4px_rgb(15_118_110/0.8)]">
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-on-brand shadow-[0_4px_10px_-4px_rgb(15_118_110/0.8)]">
         <Check />
       </span>
     );
@@ -27,12 +27,12 @@ function Marker({ state }: { state: TrackState }) {
     return (
       <span className="relative grid h-7 w-7 place-items-center">
         <span className="absolute inset-0 animate-ping rounded-full bg-signal/50" />
-        <span className="relative block h-7 w-7 rounded-full border-[7px] border-signal bg-ink" />
+        <span className="relative block h-7 w-7 rounded-full border-[7px] border-signal bg-night" />
       </span>
     );
   if (state === "blocked")
     return (
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-danger text-white">
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-danger text-surface">
         <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
           <rect x="2" y="1.5" width="2" height="7" rx="0.5" />
           <rect x="6" y="1.5" width="2" height="7" rx="0.5" />
@@ -109,9 +109,9 @@ export function HeroLifeline({ stages }: { stages: { label: string; who: string;
                 {first ? (
                   <span className="h-7 w-7 rounded-full bg-signal shadow-[0_0_24px_rgb(245_192_66/0.6)]" />
                 ) : last ? (
-                  <span className="h-7 w-7 rounded-full border-[3px] border-aqua bg-ink" />
+                  <span className="h-7 w-7 rounded-full border-[3px] border-aqua bg-night" />
                 ) : (
-                  <span className="h-4 w-4 rounded-full border-[3px] border-aqua bg-ink" />
+                  <span className="h-4 w-4 rounded-full border-[3px] border-aqua bg-night" />
                 )}
               </span>
               <h3 className="text-lg font-semibold text-white">{s.label}</h3>

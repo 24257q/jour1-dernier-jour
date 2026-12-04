@@ -25,7 +25,8 @@ let lang = "fr";
 const SUBMIT = "main form button[type=submit]";
 
 async function newPage(email) {
-  const context = await browser.newContext();
+  // COLOR_SCHEME=dark pour auditer le mode sombre.
+  const context = await browser.newContext({ colorScheme: process.env.COLOR_SCHEME === "dark" ? "dark" : "light" });
   // La langue est choisie par le cookie « lang », comme le fait le sélecteur de langue.
   await context.addCookies([{ name: "lang", value: lang, url: BASE }]);
   const page = await context.newPage();

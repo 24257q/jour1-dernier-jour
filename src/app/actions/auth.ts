@@ -7,6 +7,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { createSession, deleteSession } from "@/lib/session";
 import { requireUser } from "@/lib/dal";
+import { deliverActivationLink } from "@/lib/activation-mail";
 import {
   ACTIVATION_DAYS,
   LOCK_MINUTES,
@@ -204,5 +205,17 @@ export async function issueActivationLink(formData: FormData) {
       activationExpires: new Date(Date.now() + ACTIVATION_DAYS * 24 * 60 * 60 * 1000),
     },
   });
+  // Lien de réinitialisation (compte déjà actif) ou d'activation (jamais activé), envoyé par e-mail.
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { passwordHash: true, originRequest: { select: { personalEmail: true } } },
+  });
+  if (user) {
+    await deliverActivationLink(
+      userId,
+      user.passwordHash ? "reset" : "welcome",
+      user.passwordHash ? null : user.originRequest?.personalEmail,
+    );
+  }
   revalidatePath("/comptes");
 }

@@ -52,6 +52,7 @@ export const fr = {
     closeMenu: "Fermer le menu",
     language: "Langue",
     space: "Espace {role}",
+    themeDark: "Mode sombre",
   },
   roles: {
     HR: {
@@ -298,6 +299,8 @@ export const fr = {
     equipmentHint: "L'équipe IT vérifiera sa disponibilité.",
     comment: "Commentaire",
     submit: "Envoyer la demande",
+    personalEmail: "E-mail personnel",
+    personalEmailHint: "Le lien d'activation y sera envoyé, car la boîte professionnelle n'existe pas encore. Sinon, il part à l'adresse professionnelle.",
   },
   detail: {
     sent: "Demande envoyée. Elle est maintenant visible par les administrateurs.",
@@ -327,6 +330,11 @@ export const fr = {
     comment: "Commentaire",
     history: "Historique",
     system: "Système",
+    emailSent: "Lien envoyé par e-mail à {to}, le {date}.",
+    emailNotConfigured: "L'envoi d'e-mails n'est pas configuré sur le serveur : copiez le lien et transmettez-le à la personne.",
+    emailFailed: "L'e-mail à {to} n'a pas pu être envoyé. Réessayez, ou copiez le lien.",
+    resend: "Renvoyer le lien par e-mail",
+    resent: "E-mail envoyé.",
   },
   onboarding: {
     welcome: "Bienvenue {name} !",
@@ -427,6 +435,18 @@ export const fr = {
     reasonMax: "200 caractères maximum.",
     employeeUnavailable: "Ce collaborateur n'est pas disponible pour un départ.",
     departurePlanned: "Départ de {name} planifié pour le {date}.",
+    personalEmail: "Indiquez une adresse e-mail personnelle valide, ou laissez le champ vide.",
+  },
+  mail: {
+    welcomeSubject: "Bienvenue {name} : activez votre compte",
+    resetSubject: "Choisissez un nouveau mot de passe",
+    hello: "Bonjour {name},",
+    welcomeText: "Votre compte {app} a été validé. Votre identifiant est {email}. Choisissez votre mot de passe pour l'activer, puis suivez votre parcours d'accueil.",
+    resetText: "Un administrateur a créé pour vous un lien de réinitialisation. Il vous permet de choisir un nouveau mot de passe pour votre compte {email}.",
+    button: "Choisir mon mot de passe",
+    expires: "Ce lien est personnel, ne sert qu'une fois et expire le {date}.",
+    ignore: "Si vous n'attendiez pas ce message, ignorez-le : rien ne sera modifié.",
+    copy: "Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :",
   },
   notif: {
     requestCreated: { title: "Nouvelle demande de compte", body: "{actor} demande un compte pour {name} ({job})." },

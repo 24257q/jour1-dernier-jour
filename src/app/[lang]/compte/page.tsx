@@ -29,7 +29,7 @@ async function AccountContent() {
         <p className="lede">{m.lede}</p>
         <div className="card mt-5 overflow-hidden sm:mt-8">
           <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
-            <Avatar name={user.name} className="h-12 w-12 bg-ink text-base text-white" />
+            <Avatar name={user.name} className="h-12 w-12 bg-night text-base text-white" />
             <div>
               <p className="text-lg font-semibold">{user.name}</p>
               <p className="text-sm text-muted">{dict.roles[user.role].label}</p>

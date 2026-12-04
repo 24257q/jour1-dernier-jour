@@ -48,6 +48,7 @@ export const en: Dict = {
     closeMenu: "Close menu",
     language: "Language",
     space: "{role} space",
+    themeDark: "Dark mode",
   },
   roles: {
     HR: {
@@ -294,6 +295,8 @@ export const en: Dict = {
     equipmentHint: "The IT team will check availability.",
     comment: "Comment",
     submit: "Send the request",
+    personalEmail: "Personal email",
+    personalEmailHint: "The activation link is sent here, as the work mailbox does not exist yet. Otherwise it goes to the work address.",
   },
   detail: {
     sent: "Request sent. Administrators can now see it.",
@@ -323,6 +326,11 @@ export const en: Dict = {
     comment: "Comment",
     history: "History",
     system: "System",
+    emailSent: "Link emailed to {to} on {date}.",
+    emailNotConfigured: "Email sending is not set up on the server: copy the link and pass it on to the person.",
+    emailFailed: "The email to {to} could not be sent. Try again, or copy the link.",
+    resend: "Email the link again",
+    resent: "Email sent.",
   },
   onboarding: {
     welcome: "Welcome {name}!",
@@ -423,6 +431,18 @@ export const en: Dict = {
     reasonMax: "200 characters maximum.",
     employeeUnavailable: "This employee is not available for a departure.",
     departurePlanned: "Departure of {name} scheduled for {date}.",
+    personalEmail: "Enter a valid personal email address, or leave the field empty.",
+  },
+  mail: {
+    welcomeSubject: "Welcome {name}: activate your account",
+    resetSubject: "Choose a new password",
+    hello: "Hello {name},",
+    welcomeText: "Your {app} account has been approved. Your username is {email}. Choose your password to activate it, then follow your onboarding steps.",
+    resetText: "An administrator created a reset link for you. It lets you choose a new password for your account {email}.",
+    button: "Choose my password",
+    expires: "This link is personal, works once and expires on {date}.",
+    ignore: "If you were not expecting this message, ignore it: nothing will change.",
+    copy: "If the button does not work, paste this address into your browser:",
   },
   notif: {
     requestCreated: { title: "New account request", body: "{actor} is requesting an account for {name} ({job})." },

@@ -82,7 +82,7 @@ async function OnboardingContent() {
               <span
                 aria-hidden="true"
                 className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold sm:h-10 sm:w-10 sm:text-base ${
-                  done ? "bg-brand text-white" : "border-2 border-ink bg-surface text-ink"
+                  done ? "bg-brand text-on-brand" : "border-2 border-ink bg-surface text-ink"
                 }`}
               >
                 {done ? <Check size={18} strokeWidth={3} /> : i + 1}

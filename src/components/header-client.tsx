@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
   Check,
   ChevronDown,
@@ -12,7 +12,9 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Moon,
   Sparkles,
+  Sun,
   UserRound,
   Users,
   X,
@@ -71,8 +73,8 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[0.9375rem] font-medium transition-colors ${
-                active ? "bg-ink text-white" : "text-muted hover:bg-ink/5 hover:text-ink"
+              className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[0.9375rem] font-medium transition-colors ${
+                active ? "bg-ink text-surface" : "text-muted hover:bg-ink/5 hover:text-ink"
               }`}
             >
               <Icon aria-hidden="true" size={17} strokeWidth={2} />
@@ -105,13 +107,13 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
       >
         <Languages aria-hidden="true" size={17} />
         <span className="sr-only">{label} : </span>
-        <span lang={current} className="hidden sm:inline">
+        <span lang={current} className="hidden xl:inline">
           {LOCALE_NAMES[current]}
         </span>
-        <span lang={current} aria-hidden="true" className="text-xs font-semibold uppercase sm:hidden">
+        <span lang={current} aria-hidden="true" className="text-xs font-semibold uppercase xl:hidden">
           {current}
         </span>
-        <span lang={current} className="sr-only sm:hidden">
+        <span lang={current} className="sr-only xl:hidden">
           {LOCALE_NAMES[current]}
         </span>
         <ChevronDown aria-hidden="true" size={15} />
@@ -141,6 +143,43 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
   );
 }
 
+/** Thème courant, lu sur <html data-theme> (posé avant le rendu par le script du layout). */
+function subscribeTheme(cb: () => void) {
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => obs.disconnect();
+}
+
+/** Interrupteur « mode sombre », mémorisé dans le navigateur. */
+export function ThemeToggle({ label }: { label: string }) {
+  const dark = useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.dataset.theme === "dark",
+    () => false,
+  );
+  function toggle() {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  }
+  // Les deux icônes sont rendues ; le CSS montre la bonne dès le premier affichage.
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={dark}
+      title={label}
+      className="inline-grid h-9 w-9 place-items-center rounded-full border border-line text-ink hover:border-line-strong sm:h-10 sm:w-10"
+    >
+      <Moon aria-hidden="true" size={17} className="theme-when-light" />
+      <Sun aria-hidden="true" size={17} className="theme-when-dark" />
+      <span className="sr-only">{label}</span>
+    </button>
+  );
+}
+
 type UserInfo = { name: string; space: string; initials: string };
 
 /** Menu du compte (grand écran) : « Mon compte » et déconnexion. */
@@ -165,12 +204,12 @@ export function UserMenu({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2.5 rounded-full border border-line py-1 pe-3 ps-1 text-start hover:border-line-strong"
+        className="flex items-center gap-2.5 rounded-full border border-line py-1 pe-2 ps-1 text-start hover:border-line-strong xl:pe-3"
       >
-        <span aria-hidden="true" className="avatar h-8 w-8 bg-ink text-white">
+        <span aria-hidden="true" className="avatar h-8 w-8 bg-night text-white">
           {user.initials}
         </span>
-        <span className="leading-tight">
+        <span className="sr-only leading-tight xl:not-sr-only">
           <span className="block text-sm font-semibold">{user.name}</span>
           <span className="block text-xs text-muted">{user.space}</span>
         </span>
@@ -234,7 +273,7 @@ export function MobileMenu({
         <div id={id} className="absolute inset-x-0 top-full border-b border-line bg-surface shadow-soft">
           <div className="container-page py-4">
             <p className="flex items-center gap-3 border-b border-line pb-4">
-              <span aria-hidden="true" className="avatar bg-ink text-white">
+              <span aria-hidden="true" className="avatar bg-night text-white">
                 {user.initials}
               </span>
               <span className="leading-tight">
@@ -252,7 +291,7 @@ export function MobileMenu({
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-3 font-medium ${active ? "bg-ink text-white" : "hover:bg-mist"}`}
+                      className={`flex items-center gap-3 rounded-xl px-3 py-3 font-medium ${active ? "bg-ink text-surface" : "hover:bg-mist"}`}
                     >
                       <Icon aria-hidden="true" size={18} />
                       {item.label}

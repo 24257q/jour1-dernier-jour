@@ -59,7 +59,7 @@ async function Preview() {
                 )}
                 <span
                   className={`relative block h-6 w-6 rounded-full ${
-                    s.state === "done" ? "bg-brand" : s.state === "current" ? "border-[6px] border-signal bg-ink" : "border-2 border-line-strong bg-surface"
+                    s.state === "done" ? "bg-brand" : s.state === "current" ? "border-[6px] border-signal bg-night" : "border-2 border-line-strong bg-surface"
                   }`}
                 />
                 <span className={`mt-2 block text-xs ${s.state === "todo" ? "text-muted" : "font-semibold"}`}>{s.label}</span>
@@ -76,7 +76,7 @@ async function Preview() {
           </div>
         </div>
       </div>
-      <div aria-hidden="true" className="rise absolute -bottom-5 start-4 flex items-center gap-2.5 rounded-full bg-ink/90 px-4 py-2.5 text-sm text-white shadow-xl ring-1 ring-white/15 sm:start-10" style={{ animationDelay: "400ms" }}>
+      <div aria-hidden="true" className="rise absolute -bottom-5 start-4 flex items-center gap-2.5 rounded-full bg-night/90 px-4 py-2.5 text-sm text-white shadow-xl ring-1 ring-white/15 sm:start-10" style={{ animationDelay: "400ms" }}>
         <span className="relative flex h-2.5 w-2.5">
           <span className="absolute inset-0 animate-ping rounded-full bg-aqua" />
           <span className="relative h-2.5 w-2.5 rounded-full bg-aqua" />
@@ -131,7 +131,7 @@ export default async function Home() {
             const Icon = FEATURE_ICONS[i] ?? BadgeCheck;
             return (
               <li key={f.title} className={`card group flex gap-4 p-5 transition-transform sm:block sm:p-7 duration-200 hover:-translate-y-0.5 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === h.features.length - 1 && i % 2 === 0 ? "sm:col-span-2" : ""}`}>
-                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-on-brand">
                   <Icon size={21} />
                 </span>
                 <span>

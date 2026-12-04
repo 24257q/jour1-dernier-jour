@@ -44,15 +44,7 @@ Chaque personne se connecte avec son adresse e-mail et son propre mot de passe. 
 
 Le site n'affiche ni cette liste de comptes ni le mot de passe : ces informations ne figurent que dans ce fichier et dans le rapport.
 
-Les nouveaux comptes (créés à la validation d'une demande) n'ont pas de mot de passe : le collaborateur le choisit grâce à son **lien d'activation** personnel, affiché aux RH et à l'admin sur la page de la demande. L'admin peut créer un lien de réinitialisation depuis **Comptes**.
-
-### Envoi du lien par e-mail
-
-À la validation d'une demande, le lien d'activation part **par e-mail** : à l'adresse personnelle saisie par les RH dans la demande (champ facultatif « E-mail personnel », utile avant que la boîte professionnelle existe), sinon à l'adresse professionnelle. Le lien de réinitialisation créé par l'admin part à l'adresse du compte. L'e-mail est écrit dans la langue de la personne qui valide (français, anglais ou arabe).
-
-La page de la demande indique si l'envoi a réussi, et propose **Renvoyer le lien par e-mail**. Le lien reste aussi affiché avec un bouton *Copier*, en secours.
-
-Configuration (Vercel → Settings → Environment Variables, puis redéployer) : `SMTP_HOST`, `SMTP_PORT` (465 en TLS ou 587), `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` et, conseillé, `APP_URL` (adresse publique du site). Avec Gmail : `smtp.gmail.com`, port 465, et un **mot de passe d'application** (compte Google → Sécurité → Validation en deux étapes → Mots de passe des applications), jamais le mot de passe du compte. Sans ces variables, rien n'est envoyé et la page l'indique.
+Les nouveaux comptes (créés à la validation d'une demande) n'ont pas de mot de passe : le collaborateur le choisit grâce à son **lien d'activation** personnel, affiché aux RH et à l'admin sur la page de la demande (bouton *Copier*), à transmettre à la personne. L'admin peut créer un lien de réinitialisation depuis **Comptes**.
 
 ### Mode sombre
 

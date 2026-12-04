@@ -67,9 +67,6 @@ model User {
   failedLogins       Int       @default(0)
   lockedUntil        DateTime? // Verrouillage après trop d'échecs
   // Envoi du lien d'activation par e-mail : à qui, quand, et l'éventuelle erreur.
-  activationEmailTo     String?
-  activationEmailSentAt DateTime?
-  activationEmailError  String? // "not_configured" ou "failed"
   createdAt             DateTime      @default(now())
   updatedAt             DateTime      @updatedAt
 
@@ -92,7 +89,6 @@ model AccountRequest {
   id           String        @id @default(cuid())
   fullName     String
   email        String
-  personalEmail String? // Adresse où envoyer le lien d'activation (sinon : email)
   jobTitle     String
   department   String
   startDate    DateTime

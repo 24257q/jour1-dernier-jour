@@ -32,9 +32,6 @@ export async function getVisibleRequest(id: string, user: { id: string; role: Ro
           passwordHash: true,
           activationToken: true,
           activationExpires: true,
-          activationEmailTo: true,
-          activationEmailSentAt: true,
-          activationEmailError: true,
         },
       },
       events: {

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04T01:07:38.836Z",
+  "date": "2026-12-04T01:51:59.802Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -82,7 +82,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [fr]",
       "lang": "fr",
-      "url": "/demandes/cmx8a9abq00067v7dlifpcdoh",
+      "url": "/demandes/cmx8bubql00060i7dlcc4rnvk",
       "passes": 45,
       "violations": []
     },
@@ -104,7 +104,7 @@
       "page": "Mon compte [fr]",
       "lang": "fr",
       "url": "/compte",
-      "passes": 46,
+      "passes": 47,
       "violations": []
     },
     {
@@ -208,7 +208,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [en]",
       "lang": "en",
-      "url": "/demandes/cmx8a9abq00067v7dlifpcdoh",
+      "url": "/demandes/cmx8bubql00060i7dlcc4rnvk",
       "passes": 45,
       "violations": []
     },
@@ -230,7 +230,7 @@
       "page": "Mon compte [en]",
       "lang": "en",
       "url": "/compte",
-      "passes": 46,
+      "passes": 47,
       "violations": []
     },
     {
@@ -334,7 +334,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [ar]",
       "lang": "ar",
-      "url": "/demandes/cmx8a9abq00067v7dlifpcdoh",
+      "url": "/demandes/cmx8bubql00060i7dlcc4rnvk",
       "passes": 45,
       "violations": []
     },
@@ -356,7 +356,7 @@
       "page": "Mon compte [ar]",
       "lang": "ar",
       "url": "/compte",
-      "passes": 46,
+      "passes": 47,
       "violations": []
     },
     {

@@ -5,7 +5,7 @@ import type { Dict } from "./dictionaries/fr";
  * Traduction partagée serveur / navigateur.
  * - Les textes contiennent des paramètres {nom}.
  * - Une date ISO en paramètre est affichée au format de la langue.
- * - Les paramètres « status » et « equipment » sont eux-mêmes traduits.
+ * - Les paramètres « status », « stage » et « equipment » sont eux-mêmes traduits.
  * - Les messages renvoyés par les actions serveur sont des clés (« errors.required »)
  *   ou des objets { k, p } : ils sont traduits ici, dans la langue de l'utilisateur.
  */
@@ -30,6 +30,8 @@ export function createTranslator(dict: Dict, locale: Locale) {
   const shortFmt = new Intl.DateTimeFormat(tag, { dateStyle: "medium", timeZone: "Europe/Paris" });
   const timeFmt = new Intl.DateTimeFormat(tag, { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Paris" });
   const listFmt = new Intl.ListFormat(tag, { style: "long", type: "conjunction" });
+  const daysFmt = new Intl.NumberFormat(tag, { style: "unit", unit: "day", unitDisplay: "long" });
+  const hoursFmt = new Intl.NumberFormat(tag, { style: "unit", unit: "hour", unitDisplay: "long" });
 
   const equipment = (item: string) => (dict.equipment as Record<string, string>)[item] ?? item;
 
@@ -38,6 +40,7 @@ export function createTranslator(dict: Dict, locale: Locale) {
     if (Array.isArray(value)) return value.length ? listFmt.format(value.map(equipment)) : dict.common.none;
     const s = String(value);
     if (name === "status") return (dict.status as Record<string, string>)[s] ?? s;
+    if (name === "stage") return (dict.handoff.stages as Record<string, string>)[s] ?? s;
     if (ISO_DATE.test(s)) return dayFmt.format(new Date(s));
     return s;
   }
@@ -65,6 +68,20 @@ export function createTranslator(dict: Dict, locale: Locale) {
     short: (d: Date) => shortFmt.format(d),
     dateTime: (d: Date) => timeFmt.format(d),
     equipment,
+    /** Durée lisible : « 3 jours », « 5 heures » (au moins une heure). */
+    duration(ms: number) {
+      const hours = Math.max(1, Math.floor(ms / 3_600_000));
+      return hours < 24 ? hoursFmt.format(hours) : daysFmt.format(Math.floor(hours / 24));
+    },
+    /** Heure locale dans un fuseau donné, et nom du fuseau dans la langue de la page. */
+    localTime(d: Date, timeZone: string) {
+      const parts = new Intl.DateTimeFormat(tag, { timeStyle: "short", timeZone }).format(d);
+      const zone =
+        new Intl.DateTimeFormat(tag, { timeZone, timeZoneName: "longGeneric" })
+          .formatToParts(d)
+          .find((p) => p.type === "timeZoneName")?.value ?? timeZone;
+      return { time: parts, zone };
+    },
     list: (items: string[]) => (items.length ? listFmt.format(items.map(equipment)) : dict.common.none),
   };
 }

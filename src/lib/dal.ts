@@ -17,7 +17,7 @@ export const getCurrentUser = cache(async () => {
 
   const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    select: { id: true, name: true, email: true, role: true, status: true },
+    select: { id: true, name: true, email: true, role: true, status: true, timeZone: true },
   });
 
   if (!user || user.status === "CLOSED" || user.status === "DELETED") {

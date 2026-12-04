@@ -7,6 +7,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { createSession, deleteSession } from "@/lib/session";
 import { requireUser } from "@/lib/dal";
+import { isTimeZone } from "@/lib/time-zones";
 import {
   ACTIVATION_DAYS,
   LOCK_MINUTES,
@@ -205,4 +206,14 @@ export async function issueActivationLink(formData: FormData) {
     },
   });
   revalidatePath("/comptes");
+}
+
+/** Fuseau horaire de la personne connectée (« Mon compte »). */
+export async function updateTimeZone(_prev: { saved?: boolean }, formData: FormData): Promise<{ saved?: boolean }> {
+  const session = await requireUser();
+  const timeZone = String(formData.get("timeZone") ?? "");
+  if (!isTimeZone(timeZone)) return {};
+  await prisma.user.update({ where: { id: session.id }, data: { timeZone } });
+  revalidatePath("/", "layout");
+  return { saved: true };
 }

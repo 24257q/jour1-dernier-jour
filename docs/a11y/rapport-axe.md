@@ -1,6 +1,6 @@
 # Audit d'accessibilité automatisé (axe-core)
 
-Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice. Date : 04/12/2026 02:07:38.
+Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice. Date : 04/12/2026 02:51:59.
 
 | Page | Règles respectées | Violations |
 |---|---|---|
@@ -17,7 +17,7 @@ Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice
 | Suivi d'une demande (avec actions) [fr] | 45 | 0 ✅ |
 | Départs (Admin) [fr] | 49 | 0 ✅ |
 | Comptes (Admin) [fr] | 47 | 0 ✅ |
-| Mon compte [fr] | 46 | 0 ✅ |
+| Mon compte [fr] | 47 | 0 ✅ |
 | Tableau de bord (collaborateur) [fr] | 40 | 0 ✅ |
 | Mon accueil [fr] | 40 | 0 ✅ |
 | Tableau de bord (départ planifié) [fr] | 40 | 0 ✅ |
@@ -35,7 +35,7 @@ Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice
 | Suivi d'une demande (avec actions) [en] | 45 | 0 ✅ |
 | Départs (Admin) [en] | 49 | 0 ✅ |
 | Comptes (Admin) [en] | 47 | 0 ✅ |
-| Mon compte [en] | 46 | 0 ✅ |
+| Mon compte [en] | 47 | 0 ✅ |
 | Tableau de bord (collaborateur) [en] | 40 | 0 ✅ |
 | Mon accueil [en] | 40 | 0 ✅ |
 | Tableau de bord (départ planifié) [en] | 40 | 0 ✅ |
@@ -53,7 +53,7 @@ Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice
 | Suivi d'une demande (avec actions) [ar] | 45 | 0 ✅ |
 | Départs (Admin) [ar] | 49 | 0 ✅ |
 | Comptes (Admin) [ar] | 47 | 0 ✅ |
-| Mon compte [ar] | 46 | 0 ✅ |
+| Mon compte [ar] | 47 | 0 ✅ |
 | Tableau de bord (collaborateur) [ar] | 40 | 0 ✅ |
 | Mon accueil [ar] | 40 | 0 ✅ |
 | Tableau de bord (départ planifié) [ar] | 40 | 0 ✅ |

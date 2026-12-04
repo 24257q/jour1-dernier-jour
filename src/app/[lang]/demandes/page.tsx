@@ -8,6 +8,8 @@ import { LiveRefresh } from "@/components/live-refresh";
 import { requireUser } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
 import { requestVisibility } from "@/lib/requests";
+import { HANDOFF_INCLUDE, handoffOf, loadTeams } from "@/lib/handoff-data";
+import { DelayBadge, HandoffInline } from "@/components/handoff";
 import { getI18n } from "@/i18n/server";
 import type { RequestStatus } from "@/generated/prisma/enums";
 
@@ -23,11 +25,16 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
   const status =
     typeof statut === "string" && (REQUEST_STATUSES as string[]).includes(statut) ? (statut as RequestStatus) : undefined;
 
-  const requests = await prisma.accountRequest.findMany({
-    where: { ...requestVisibility(user), ...(status ? { status } : {}) },
-    orderBy: { updatedAt: "desc" },
-    include: { requester: { select: { name: true } } },
-  });
+  const [requests, teams] = await Promise.all([
+    prisma.accountRequest.findMany({
+      where: { ...requestVisibility(user), ...(status ? { status } : {}) },
+      orderBy: { updatedAt: "desc" },
+      include: HANDOFF_INCLUDE,
+    }),
+    loadTeams(),
+  ]);
+  const now = new Date();
+  const handoffs = new Map(requests.map((req) => [req.id, handoffOf(req, teams, user.id, now)]));
 
   const filters: { value?: RequestStatus; label: string }[] = [
     { label: r.all },
@@ -92,6 +99,16 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                 <p className="truncate text-sm text-muted">
                   {req.jobTitle} · <time dateTime={req.startDate.toISOString()}>{i18n.short(req.startDate)}</time>
                 </p>
+                {(() => {
+                  const h = handoffs.get(req.id);
+                  if (!h) return null;
+                  return (
+                    <p className={`truncate text-sm ${h.overdue ? "font-medium text-danger" : "text-muted"}`}>
+                      {dict.handoff.column} : {h.people.map((p) => p.name).join(", ") || dict.roles[h.role].label}
+                      {h.overdue && ` · ${i18n.format(dict.handoff.late, { duration: i18n.duration(h.lateDays * 86_400_000) })}`}
+                    </p>
+                  );
+                })()}
               </div>
               <Badge tone={STATUS_TONE[req.status]}>{dict.status[req.status]}</Badge>
             </li>
@@ -108,8 +125,9 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                 <th scope="col">{r.person}</th>
                 <th scope="col">{r.job}</th>
                 <th scope="col">{r.start}</th>
-                <th scope="col" className="hidden lg:table-cell">{r.by}</th>
+                <th scope="col" className="hidden xl:table-cell">{r.by}</th>
                 <th scope="col">{r.state}</th>
+                <th scope="col">{dict.handoff.column}</th>
               </tr>
             </thead>
             <tbody>
@@ -130,9 +148,22 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                   <td className="whitespace-nowrap">
                     <time dateTime={req.startDate.toISOString()}>{i18n.short(req.startDate)}</time>
                   </td>
-                  <td className="hidden lg:table-cell">{req.requester.name}</td>
+                  <td className="hidden xl:table-cell">{req.requester.name}</td>
                   <td>
                     <Badge tone={STATUS_TONE[req.status]}>{dict.status[req.status]}</Badge>
+                  </td>
+                  <td>
+                    {(() => {
+                      const h = handoffs.get(req.id);
+                      return h ? (
+                        <span className="flex flex-col items-start gap-1.5">
+                          <HandoffInline h={h} i18n={i18n} now={now} />
+                          {h.overdue && <DelayBadge h={h} i18n={i18n} />}
+                        </span>
+                      ) : (
+                        <span className="text-muted">—</span>
+                      );
+                    })()}
                   </td>
                 </tr>
               ))}

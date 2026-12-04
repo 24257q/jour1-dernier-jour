@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Bell, CalendarClock, Plus } from "lucide-react";
+import { ArrowRight, Bell, CalendarClock, Hand, Plus } from "lucide-react";
 import { Loading } from "@/components/loading";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/dal";
@@ -10,6 +10,10 @@ import { REQUEST_STATUSES } from "@/components/status-badge";
 import type { RequestStatus } from "@/generated/prisma/enums";
 import { Track, type TrackState } from "@/components/lifeline";
 import { getI18n } from "@/i18n/server";
+import { requestVisibility } from "@/lib/requests";
+import { HANDOFF_INCLUDE, handoffOf, loadTeams, type Handoff } from "@/lib/handoff-data";
+import { DelayBadge } from "@/components/handoff";
+import { Avatar } from "@/components/status-badge";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { dict } = await getI18n();
@@ -47,6 +51,34 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
           },
         })
       : null;
+
+  // « Qui a la main ? » : les dossiers ouverts qui attendent quelqu'un.
+  const now = new Date();
+  const waiting: { id: string; name: string; h: Handoff }[] =
+    user.role === "EMPLOYEE"
+      ? []
+      : await (async () => {
+          const [open, teams] = await Promise.all([
+            prisma.accountRequest.findMany({
+              where: {
+                ...requestVisibility(user),
+                OR: [
+                  { status: { in: ["SUBMITTED", "IN_REVIEW", "PAUSED"] } },
+                  { status: "APPROVED", createdUser: { passwordHash: null, status: "ACTIVE" } },
+                ],
+              },
+              include: HANDOFF_INCLUDE,
+            }),
+            loadTeams(),
+          ]);
+          return open
+            .map((req) => ({ id: req.id, name: req.fullName, h: handoffOf(req, teams, user.id, now) }))
+            .filter((x): x is { id: string; name: string; h: Handoff } => x.h !== null)
+            .sort((a, b) => Number(b.h.overdue) - Number(a.h.overdue) || a.h.dueAt.getTime() - b.h.dueAt.getTime());
+        })();
+  const lateCount = waiting.filter((w) => w.h.overdue).length;
+  const mineCount = waiting.filter((w) => w.h.mine).length;
+  const ho = dict.handoff;
 
   const notifications = await prisma.notification.findMany({
     where: { userId: user.id },
@@ -148,6 +180,56 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
               })}
             </p>
           </div>
+        </section>
+      )}
+
+      {user.role !== "EMPLOYEE" && (
+        <section aria-labelledby="waiting-title" className="mt-6 sm:mt-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 id="waiting-title" className="section-title flex items-center gap-2.5">
+              <Hand aria-hidden="true" size={19} className="text-brand" />
+              {ho.waitingTitle}
+            </h2>
+            {waiting.length > 0 && (
+              <p className="text-sm font-medium text-muted">
+                {format(ho.stats, { open: waiting.length, late: lateCount, mine: mineCount })}
+              </p>
+            )}
+          </div>
+          <p className="mt-1 max-w-3xl text-sm text-muted sm:text-[0.9375rem]">{ho.waitingLede}</p>
+          {waiting.length === 0 ? (
+            <p className="card card-pad mt-3 text-muted sm:mt-4">{ho.noneWaiting}</p>
+          ) : (
+            <ul aria-label={ho.waitingCaption} className="card mt-3 divide-y divide-line overflow-hidden sm:mt-4">
+              {waiting.map(({ id, name, h }) => (
+                <li
+                  key={id}
+                  className={`relative grid grid-cols-1 gap-x-6 gap-y-1.5 px-4 py-3 transition-colors hover:bg-surface-2 border-s-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_11rem] sm:items-center sm:px-6 sm:py-4 ${
+                    h.overdue ? "border-s-danger" : "border-s-transparent"
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Avatar name={name} />
+                    <div className="min-w-0">
+                      <Link href={`/demandes/${id}`} className="link block truncate font-semibold after:absolute after:inset-0">
+                        {name}
+                      </Link>
+                      <p className="truncate text-sm text-muted">{ho.stages[h.stage]}</p>
+                    </div>
+                  </div>
+                  <p className="min-w-0 text-sm">
+                    <span className="sr-only">{ho.column} : </span>
+                    <span className="font-medium">{h.people.map((p) => p.name).join(", ") || dict.roles[h.role].label}</span>
+                    {h.mine && <span className="badge badge-warn ms-2">{ho.you}</span>}
+                    <span className="block text-muted">{format(ho.since, { duration: i18n.duration(now.getTime() - h.since.getTime()) })}</span>
+                  </p>
+                  <div className="sm:justify-self-end">
+                    <DelayBadge h={h} i18n={i18n} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
 

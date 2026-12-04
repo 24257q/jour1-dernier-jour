@@ -4,6 +4,28 @@ Projet réalisé pour la **Nuit de l'Info**, défi **FläktGroup** (thème : Erg
 
 **Démo : https://jour1-dernier-jour.vercel.app** · **Rapport : [RAPPORT.md](RAPPORT.md)**
 
+## Accès pour le jury
+
+| | |
+|---|---|
+| 🌐 **Application** | https://jour1-dernier-jour.vercel.app |
+| 🎬 **Vidéo (1 min 37)** | [docs/video/jour1-dernier-jour.mp4](docs/video/jour1-dernier-jour.mp4) : le parcours complet, de la demande à la fermeture |
+| 📄 **Rapport** | [RAPPORT.md](RAPPORT.md) |
+
+| Rôle | E-mail | À essayer |
+|---|---|---|
+| 🛡️ Administrateur | `admin@demo.fr` | Valider une demande, copier le lien d'activation, page **Départs** → *Exécuter les échéances maintenant* |
+| 🧑‍💼 Ressources humaines | `rh@demo.fr` | Créer une demande, planifier un départ |
+| 💻 Informatique | `it@demo.fr` | Traiter ou suspendre une demande |
+| 👥 Manager | `manager@demo.fr` | Suivre l'équipe |
+| 🙋 Utilisateur | `yanis@demo.fr` | Parcours d'accueil, *Lecture facile* (menu **Affichage**) |
+
+🔑 **Mot de passe** : le même pour tous ces comptes. Il est donné au jury dans notre rendu de la Nuit de l'Info, et n'est publié ni sur ce dépôt ni sur le site. Ce dépôt est public : un mot de passe administrateur écrit ici serait lisible par tout le monde, et donc par n'importe qui sur la démonstration.
+
+> Cinq essais de connexion ratés verrouillent un compte pendant 15 minutes (protection contre les attaques par force brute).
+
+**Parcours conseillé (2 min)** : `rh@demo.fr` crée une demande → `admin@demo.fr` la valide et copie le lien d'activation → ce lien, ouvert dans une fenêtre privée, active le compte → `rh@demo.fr` planifie le départ (date du jour) → `admin@demo.fr`, page **Départs**, *Exécuter les échéances maintenant* : le compte est fermé.
+
 L'application suit le **cycle de vie complet d'un compte utilisateur**, de la demande d'accès jusqu'à la fermeture. Plusieurs acteurs y interviennent (RH, IT, manager, administrateur) et chaque étape reste visible.
 
 ## Éléments attendus par le défi

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, History, KeyRound } from "lucide-react";
+import { ArrowLeft, History, KeyRound, MailCheck, MailWarning, Send } from "lucide-react";
+import { resendActivationEmail } from "@/app/actions/requests";
 import { Loading } from "@/components/loading";
 import { LiveRefresh } from "@/components/live-refresh";
 import { Avatar, Badge, STATUS_TONE } from "@/components/status-badge";
@@ -51,6 +52,49 @@ function Progress({ status, activated, i18n }: { status: RequestStatus; activate
   return <Track label={dict.detail.progress} steps={steps} stateText={dict.track} />;
 }
 
+/** Où en est l'envoi du lien par e-mail, avec un bouton pour le renvoyer. */
+function EmailStatus({
+  user,
+  i18n,
+}: {
+  user: { id: string; activationEmailTo: string | null; activationEmailSentAt: Date | null; activationEmailError: string | null };
+  i18n: Translator;
+}) {
+  const t = i18n.dict.detail;
+  const to = user.activationEmailTo ?? "";
+  const sent = user.activationEmailSentAt;
+  const error = user.activationEmailError;
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {sent ? (
+        <p className="flex items-center gap-2 text-sm font-medium text-brand">
+          <MailCheck aria-hidden="true" size={17} />
+          {i18n.format(t.emailSent, { to, date: sent.toISOString() })}
+        </p>
+      ) : error === "failed" ? (
+        <p className="flex items-center gap-2 text-sm font-medium text-danger">
+          <MailWarning aria-hidden="true" size={17} />
+          {i18n.format(t.emailFailed, { to })}
+        </p>
+      ) : (
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <MailWarning aria-hidden="true" size={17} />
+          {t.emailNotConfigured}
+        </p>
+      )}
+      {error !== "not_configured" && (
+        <form action={resendActivationEmail}>
+          <input type="hidden" name="userId" value={user.id} />
+          <button type="submit" className="btn btn-secondary btn-sm">
+            <Send aria-hidden="true" size={15} className="rtl:-scale-x-100" />
+            {t.resend}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
+
 async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demandes/[id]">) {
   const [user, { id }, { nouvelle }, i18n] = await Promise.all([requireUser(), params, searchParams, getI18n()]);
   const { dict, format } = i18n;
@@ -77,7 +121,7 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
       )}
 
       <div className="mt-4 flex items-center gap-3 sm:mt-6 sm:gap-4">
-        <Avatar name={request.fullName} className="h-11 w-11 bg-ink text-white sm:h-14 sm:w-14 sm:text-lg" />
+        <Avatar name={request.fullName} className="h-11 w-11 bg-night text-white sm:h-14 sm:w-14 sm:text-lg" />
         <div>
           <h1 className="page-title">{request.fullName}</h1>
           <p className="mt-0.5 text-muted sm:mt-1 sm:text-lg">
@@ -124,6 +168,7 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
               <p className="mt-2 max-w-2xl text-muted">
                 {format(t.linkText, { name: request.fullName, date: created!.activationExpires!.toISOString() })}
               </p>
+              <EmailStatus user={created!} i18n={i18n} />
               <div className="mt-4">
                 <ActivationLink token={created!.activationToken!} name={request.fullName} />
               </div>
@@ -177,6 +222,7 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
           <dl className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:grid-cols-1 sm:gap-4">
             {[
               [t.email, request.email],
+              ...(request.personalEmail ? [[dict.form.personalEmail, request.personalEmail]] : []),
               [t.start, i18n.day(request.startDate)],
               [t.manager, request.manager.name],
               [t.by, request.requester.name],

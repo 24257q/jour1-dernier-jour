@@ -7,7 +7,7 @@ import { EQUIPMENT_OPTIONS } from "@/lib/equipment";
 import { useI18n } from "@/i18n/client";
 
 type Manager = { id: string; name: string };
-type FieldName = "fullName" | "email" | "jobTitle" | "department" | "startDate" | "managerId" | "comment";
+type FieldName = "fullName" | "email" | "personalEmail" | "jobTitle" | "department" | "startDate" | "managerId" | "comment";
 
 export function RequestForm({ managers }: { managers: Manager[] }) {
   const i18n = useI18n();
@@ -28,6 +28,7 @@ export function RequestForm({ managers }: { managers: Manager[] }) {
   const labels: Record<string, string> = {
     fullName: f.fullName,
     email: f.email,
+    personalEmail: f.personalEmail,
     jobTitle: f.jobTitle,
     department: f.department,
     startDate: f.startDate,
@@ -97,6 +98,21 @@ export function RequestForm({ managers }: { managers: Manager[] }) {
             {label("email")}
             <input {...fieldProps("email")} type="email" dir="ltr" required autoComplete="off" defaultValue={value("email")} />
             {fieldError("email")}
+          </div>
+          <div className="sm:col-span-2">
+            {label("personalEmail", true)}
+            <p id="personalEmail-hint" className="text-sm text-muted">
+              {f.personalEmailHint}
+            </p>
+            <input
+              {...fieldProps("personalEmail")}
+              aria-describedby={[errors.personalEmail ? "personalEmail-error" : "", "personalEmail-hint"].filter(Boolean).join(" ")}
+              type="email"
+              dir="ltr"
+              autoComplete="off"
+              defaultValue={value("personalEmail")}
+            />
+            {fieldError("personalEmail")}
           </div>
         </div>
       </section>

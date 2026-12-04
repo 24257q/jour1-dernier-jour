@@ -60,7 +60,7 @@ async function RequestsContent({ searchParams }: PageProps<"/[lang]/demandes">) 
                     href={f.value ? `/demandes?statut=${f.value}` : "/demandes"}
                     aria-current={active ? "page" : undefined}
                     className={`inline-flex min-h-9 items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors sm:px-3.5 ${
-                      active ? "bg-ink text-white" : "text-muted hover:bg-mist hover:text-ink"
+                      active ? "bg-ink text-surface" : "text-muted hover:bg-mist hover:text-ink"
                     }`}
                   >
                     {f.label}

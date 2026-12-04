@@ -4,10 +4,10 @@
  */
 export function Brand({ name, compact = false }: { name: string; compact?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5 font-semibold">
+    <span className="inline-flex items-center gap-2.5 whitespace-nowrap font-semibold">
       <span
         aria-hidden="true"
-        className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-white shadow-[0_6px_16px_-8px_rgb(11_31_38/0.8)]"
+        className="grid h-9 w-9 place-items-center rounded-xl bg-night text-white shadow-[0_6px_16px_-8px_rgb(11_31_38/0.8)]"
       >
         <svg width="22" height="12" viewBox="0 0 22 12" fill="none" className="rtl:-scale-x-100">
           <circle cx="4" cy="6" r="3.5" fill="var(--signal)" />

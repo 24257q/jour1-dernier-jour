@@ -26,6 +26,61 @@
   --info-ink: #1d4e89;
   --info-soft: #e9f1fc;
   --shadow: 0 1px 2px rgb(11 31 38 / 0.04), 0 12px 32px -16px rgb(11 31 38 / 0.18);
+  --night: #0b1f26; /* surfaces toujours sombres (héros, logo, avatars) */
+  --on-brand: #ffffff;
+  --brand-hover: #0b5c56;
+  --signal-hover: #f8cf6a;
+  --row-hover: #f6f9f8;
+  --alert-danger-ink: #7a1a12;
+  --alert-ok-ink: #0b5c56;
+  --warn-line: #d9a21c;
+  --b-neutral: #eef2f2;
+  --b-neutral-ink: #33454b;
+  --b-neutral-line: #a9b6b9;
+  --b-info-line: #8db0dc;
+  --b-ok-line: #6fb8ae;
+  --b-danger-ink: #8f1d14;
+  --b-danger-line: #e59a92;
+  color-scheme: light;
+}
+
+/*
+ * Mode sombre : mêmes rôles, valeurs recalculées pour garder le niveau AA.
+ * Choisi par l'utilisateur (bouton soleil / lune) ou, à défaut, par le système.
+ */
+:root[data-theme="dark"] {
+  --mist: #0a1518;
+  --surface: #111f23;
+  --surface-2: #16272c;
+  --ink: #e4eeec;
+  --ink-soft: #a2b4b7;
+  --line: #24383d;
+  --line-strong: #6e888d;
+  --brand: #2dd4bf;
+  --brand-strong: #5eead4;
+  --brand-soft: #0f302d;
+  --danger: #f87171;
+  --danger-soft: #2a1517;
+  --warn-ink: #f5c95c;
+  --warn-soft: #2a2212;
+  --info-ink: #9cc3f5;
+  --info-soft: #13233a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --night: #0d2a2f;
+  --on-brand: #052421;
+  --brand-hover: #5eead4;
+  --row-hover: #16272c;
+  --alert-danger-ink: #fecaca;
+  --alert-ok-ink: #99f6e4;
+  --warn-line: #8a6a1c;
+  --b-neutral: #1d2c30;
+  --b-neutral-ink: #c7d3d5;
+  --b-neutral-line: #4b5f64;
+  --b-info-line: #36598a;
+  --b-ok-line: #1f6b62;
+  --b-danger-ink: #fca5a5;
+  --b-danger-line: #8c2f2f;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -33,6 +88,8 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-on-brand: var(--on-brand);
   --color-muted: var(--ink-soft);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
@@ -48,6 +105,7 @@
   --color-info-ink: var(--info-ink);
   --color-info-soft: var(--info-soft);
   --font-sans: var(--font-readex);
+  --font-display: var(--font-bricolage), var(--font-readex);
   --shadow-soft: var(--shadow);
 }
 
@@ -64,8 +122,12 @@
   }
   h1,
   h2,
-  h3 {
+  h3,
+  .page-title,
+  .section-title {
+    font-family: var(--font-display);
     line-height: 1.2;
+    font-optical-sizing: auto;
     text-wrap: balance;
   }
   /* Interlettrage serré seulement pour l'alphabet latin : il casserait les liaisons arabes. */
@@ -123,7 +185,7 @@
   }
   ::selection {
     background: var(--signal);
-    color: var(--ink);
+    color: var(--night);
   }
 }
 
@@ -265,11 +327,11 @@
   }
   .btn-primary {
     background: var(--brand);
-    color: #fff;
+    color: var(--on-brand);
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.15) inset, 0 6px 16px -8px rgb(15 118 110 / 0.7);
   }
   .btn-primary:hover {
-    background: var(--brand-strong);
+    background: var(--brand-hover);
   }
   .btn-secondary {
     background: var(--surface);
@@ -282,10 +344,10 @@
   }
   .btn-signal {
     background: var(--signal);
-    color: var(--ink);
+    color: var(--night);
   }
   .btn-signal:hover {
-    background: #f8cf6a;
+    background: var(--signal-hover);
   }
   .btn-danger {
     background: var(--surface);
@@ -318,17 +380,17 @@
   .alert-danger {
     background: var(--danger-soft);
     border-color: var(--danger);
-    color: #7a1a12;
+    color: var(--alert-danger-ink);
   }
   .alert-warn {
     background: var(--warn-soft);
-    border-color: #d9a21c;
+    border-color: var(--warn-line);
     color: var(--warn-ink);
   }
   .alert-ok {
     background: var(--brand-soft);
     border-color: var(--brand);
-    color: var(--brand-strong);
+    color: var(--alert-ok-ink);
   }
 
   /* Tableaux de données */
@@ -368,7 +430,7 @@
     cursor: pointer;
   }
   .data-table tbody tr:hover {
-    background: #f6f9f8;
+    background: var(--row-hover);
   }
   @media (max-width: 30rem) {
     .data-table thead th,
@@ -419,29 +481,29 @@
     background: currentColor;
   }
   .badge-neutral {
-    background: #eef2f2;
-    color: #33454b;
-    border-color: #a9b6b9;
+    background: var(--b-neutral);
+    color: var(--b-neutral-ink);
+    border-color: var(--b-neutral-line);
   }
   .badge-info {
     background: var(--info-soft);
     color: var(--info-ink);
-    border-color: #8db0dc;
+    border-color: var(--b-info-line);
   }
   .badge-warn {
     background: var(--warn-soft);
     color: var(--warn-ink);
-    border-color: #d9a21c;
+    border-color: var(--warn-line);
   }
   .badge-ok {
     background: var(--brand-soft);
     color: var(--brand-strong);
-    border-color: #6fb8ae;
+    border-color: var(--b-ok-line);
   }
   .badge-danger {
     background: var(--danger-soft);
-    color: #8f1d14;
-    border-color: #e59a92;
+    color: var(--b-danger-ink);
+    border-color: var(--b-danger-line);
   }
 
   @media (max-width: 39.99rem) {
@@ -472,7 +534,7 @@
 
   /* Fond sombre de la marque, avec de légers courants d'air. */
   .surface-ink {
-    background-color: var(--ink);
+    background-color: var(--night);
     background-image:
       radial-gradient(60rem 30rem at 85% -10%, rgb(20 184 166 / 0.28), transparent 60%),
       radial-gradient(40rem 24rem at -10% 110%, rgb(245 192 66 / 0.12), transparent 60%);
@@ -493,7 +555,7 @@
   z-index: 60;
   padding: 0.625rem 1rem;
   background: var(--signal);
-  color: var(--ink);
+  color: var(--night);
   font-weight: 600;
   border-radius: 8px;
 }
@@ -570,4 +632,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Bouton de thème : on affiche l'état courant sans attendre JavaScript. */
+:root[data-theme="dark"] .theme-when-light,
+:root:not([data-theme="dark"]) .theme-when-dark {
+  display: none;
 }

@@ -193,6 +193,76 @@ Nous préférons les dire clairement :
 - **Lecture facile** : elle couvre le parcours du nouvel arrivant, pas encore les écrans des RH et des administrateurs. Les textes FALC devraient idéalement être relus par des personnes concernées, comme le prévoit la démarche FALC.
 - **Traductions** : l'interface est en français, anglais et arabe, mais les données saisies (postes, services, motifs) restent dans la langue de celui qui les écrit. Les anciennes notifications, créées avant l'ajout des langues, restent en français.
 
+## 9. Vision : une plateforme multi-entreprises
+
+Le défi est posé pour FläktGroup, et l'application y répond telle quelle. Mais le problème (« il est vite arrivé qu'une étape soit oubliée ») existe dans toutes les entreprises. Voici comment nous ouvririons l'application à plusieurs sociétés, en nous appuyant sur ce que font les logiciels RH du marché et sur les recommandations publiées par AWS et Microsoft.
+
+### Une organisation par entreprise
+
+Chaque entreprise devient une **organisation**, avec son propre espace : `flaktgroup.jour1.app`, `autre-societe.jour1.app`. C'est le modèle de BambooHR, où chaque client a son sous-domaine et sa page de connexion. Le premier inscrit d'une société en devient l'administrateur et invite les RH, l'informatique et les managers. Les rôles, le parcours et « Qui a la main ? » restent exactement ceux d'aujourd'hui, mais à l'intérieur de chaque organisation.
+
+### Des données strictement séparées
+
+AWS décrit trois façons d'isoler les clients d'un logiciel partagé :
+
+| Modèle | Principe | Pour qui |
+|---|---|---|
+| *Silo* | une base de données par entreprise | les grands comptes aux exigences fortes |
+| *Pool* | une base commune, chaque ligne porte le numéro de son entreprise | les PME, au coût le plus bas |
+| *Bridge* | un mélange des deux | le choix le plus courant |
+
+Nous partirions du modèle *pool*, avec deux protections :
+
+1. **Dans le code** : chaque table reçoit un `organizationId`. Chaque page vérifie déjà la personne connectée (`src/lib/dal.ts`) et toutes les requêtes passent par un seul client Prisma (`src/lib/prisma.ts`). Une extension de ce client ajouterait automatiquement le filtre sur l'organisation de la personne connectée.
+2. **Dans la base elle-même** : la *Row-Level Security* de PostgreSQL refuse de renvoyer une ligne d'une autre organisation, même si un développeur oublie un filtre. AWS la recommande précisément pour ce modèle.
+
+Un grand client qui l'exige pourrait ensuite avoir sa propre base (modèle *bridge*) sans changer le code de l'application.
+
+### Brancher l'annuaire de l'entreprise (SSO et SCIM)
+
+C'est l'étape qui rend « Jour 1 → Dernier jour » vraiment automatique dans une grande entreprise comme FläktGroup :
+
+- **Connexion unique (SSO)** avec Microsoft Entra ID ou Okta : plus de mot de passe propre à l'application, et la double authentification de l'entreprise s'applique.
+- **Provisionnement SCIM**, le standard que parlent Entra ID et Okta :
+  - quand un salarié est ajouté dans l'annuaire, sa demande de compte arrive chez nous ;
+  - quand il quitte l'entreprise, l'annuaire envoie `active = false`, et notre parcours de départ démarre (fermeture, conservation, rappels, effacement RGPD).
+
+L'annuaire reste la source de vérité. Notre application devient la couche qui **suit chaque étape humaine** autour de lui : qui doit agir, depuis quand, et qui relancer.
+
+### Des réglages par entreprise
+
+Chaque organisation choisirait ses propres valeurs, aujourd'hui fixées dans le code :
+
+- les délais de « Qui a la main ? » (`STAGE_DAYS` dans `src/lib/handoff.ts`) ;
+- les étapes de l'accueil et le matériel proposé ;
+- la durée de conservation des données après un départ ;
+- les langues, le logo et la couleur principale.
+
+Les jours fériés de chaque pays seraient décomptés des délais.
+
+### Une feuille de route en trois étapes
+
+| Étape | Contenu | Prérequis |
+|---|---|---|
+| 1 | Organisations, `organizationId` sur toutes les tables, Row-Level Security, inscription « Créer l'espace de mon entreprise », invitations, espace d'essai avec données fictives | aucun |
+| 2 | Un sous-domaine par entreprise | un nom de domaine propre (les sous-domaines génériques ne sont pas possibles sur `vercel.app`) |
+| 3 | SSO et SCIM (Entra ID, Okta), réglages par entreprise, facturation par salarié actif | étape 1 |
+
+L'architecture actuelle s'y prête :
+
+- un seul client de base de données et une seule vérification de session ;
+- des règles métier pures et testées (`handoff.ts`, `lifecycle.ts`) ;
+- des traductions séparées du code ;
+- une base PostgreSQL qui offre déjà la Row-Level Security.
+
+### Sources
+
+- AWS : [SaaS Tenant Isolation Strategies](https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html), [modèle *pool*](https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/pool-isolation.html), [modèle *bridge*](https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/the-bridge-model.html), [Row-Level Security pour PostgreSQL multi-locataire](https://docs.aws.amazon.com/prescriptive-guidance/latest/saas-multitenant-managed-postgresql/rls.html), [isolation des données avec la RLS](https://aws.amazon.com/blogs/database/multi-tenant-data-isolation-with-postgresql-row-level-security)
+- Microsoft Learn : [Provisionner des utilisateurs avec SCIM](https://learn.microsoft.com/en-us/Entra/Identity/app-provisioning/use-scim-to-provision-users-and-groups), [fonctionnement du provisionnement](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works)
+- Okta : [guide d'intégration SCIM](https://support.okta.com/help/s/article/office365-scim-integration-guide)
+- BambooHR : [SSO par entreprise](https://partners.bamboohr.com/sso-openid-connect/)
+- Vercel : [Platforms Starter Kit](https://vercel.com/templates/next.js/platforms-starter-kit) (un sous-domaine par client avec Next.js)
+
 ---
 
 ![Accueil en arabe, de droite à gauche](docs/captures/12-accueil-arabe.png)

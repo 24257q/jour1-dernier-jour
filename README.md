@@ -19,6 +19,7 @@ L'application suit le **cycle de vie complet d'un compte utilisateur**, de la de
 | + | Trois langues : français, anglais, arabe (de droite à gauche) | ✅ sélecteur dans l'en-tête, choix mémorisé |
 | + | « Qui a la main ? » : une personne, une action, une échéance par dossier ; relance puis alerte automatiques ; heure locale de chacun | ✅ tableau de bord, liste et page de chaque demande |
 | + | Lecture facile (FALC) : textes simplifiés du parcours du nouvel arrivant, pictogrammes, texte plus grand | ✅ interrupteur sur les pages concernées et menu *Affichage* |
+| + | Vision : ouvrir l'application à plusieurs entreprises (données isolées, SSO et SCIM avec Entra ID et Okta) | 📄 [RAPPORT.md, partie 9](RAPPORT.md#9-vision--une-plateforme-multi-entreprises) |
 
 ## Stack
 

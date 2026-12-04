@@ -1,6 +1,6 @@
 # Audit d'accessibilité automatisé (axe-core)
 
-Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice. Date : 04/12/2026 05:38:08.
+Normes vérifiées : wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice. Date : 04/12/2026 06:48:11.
 
 | Page | Règles respectées | Violations |
 |---|---|---|

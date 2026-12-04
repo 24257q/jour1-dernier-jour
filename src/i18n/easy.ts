@@ -25,8 +25,8 @@ const fr: EasyTexts = {
     "Cette application suit votre compte du premier jour au dernier jour.\nVous voyez toujours où en est votre compte.\nVous voyez ce que vous devez faire.",
   "login.lede": "Écrivez votre adresse e-mail de travail.\nÉcrivez votre mot de passe.\nAppuyez sur « Se connecter ».",
   "login.newcomer":
-    "Vous êtes nouveau dans l'entreprise ?\nLes ressources humaines vous donnent un lien.\nOuvrez ce lien pour choisir votre mot de passe.",
-  "roles.EMPLOYEE.you": "Ici, vous voyez toutes les étapes de votre travail dans l'entreprise.",
+    "Vous êtes nouveau au musée ?\nLes ressources humaines vous donnent un lien.\nOuvrez ce lien pour choisir votre mot de passe.",
+  "roles.EMPLOYEE.you": "Ici, vous voyez toutes les étapes de votre travail au musée.",
   "activation.lede":
     "Votre compte est prêt.\nChoisissez un mot de passe.\nVous seul connaissez ce mot de passe.\nEnsuite, l'application vous montre les étapes pour bien commencer.",
   "activation.invalidText":
@@ -44,12 +44,12 @@ const fr: EasyTexts = {
   "onboarding.steps.equipment.text": "Allez voir l'équipe informatique.\nElle vous donne votre matériel : {equipment}.",
   "onboarding.steps.equipmentNone.text":
     "Personne n'a demandé de matériel pour vous.\nVous avez besoin de quelque chose ?\nDemandez à l'équipe informatique.",
-  "onboarding.steps.charter.title": "Lire les règles de l'informatique",
+  "onboarding.steps.charter.title": "Lire la charte d'accueil des visiteurs",
   "onboarding.steps.charter.text":
-    "Ce document explique comment utiliser les ordinateurs et les logiciels.\nIl explique aussi comment protéger les informations.",
-  "onboarding.steps.manager.text": "Votre manager s'appelle {manager}.\nPrenez un rendez-vous avec votre manager pour vous présenter.",
+    "Ce document explique comment bien accueillir chaque visiteur.\nIl explique aussi comment protéger les informations des visiteurs.",
+  "onboarding.steps.manager.text": "Votre manager s'appelle {manager}.\nFaites le tour des salles du musée avec votre manager.",
   "dashboard.leavingText":
-    "Vous allez quitter l'entreprise.\nLe {closeAt}, votre compte sera fermé.\nAvant cette date, gardez une copie de vos documents personnels.\nAvant cette date, donnez vos dossiers à vos collègues.\nLe {deleteAt}, vos informations seront effacées pour toujours.",
+    "Vous allez quitter le musée.\nLe {closeAt}, votre compte sera fermé.\nAvant cette date, gardez une copie de vos documents personnels.\nAvant cette date, donnez vos dossiers à vos collègues.\nLe {deleteAt}, vos informations seront effacées pour toujours.",
   "notif.welcome.body":
     "Votre compte marche.\nVotre identifiant est : {email}.\nVous commencez le {start}.\nOuvrez « Mon accueil » pour voir les étapes.",
   "notif.myDeparture.body":
@@ -63,8 +63,8 @@ const en: EasyTexts = {
     "This app follows your account from your first day to your last day.\nYou can always see where your account is.\nYou can see what you need to do.",
   "login.lede": "Write your work email address.\nWrite your password.\nPress “Sign in”.",
   "login.newcomer":
-    "Are you new at the company?\nHuman resources give you a link.\nOpen this link to choose your password.",
-  "roles.EMPLOYEE.you": "Here, you can see all the steps of your work at the company.",
+    "Are you new at the museum?\nHuman resources give you a link.\nOpen this link to choose your password.",
+  "roles.EMPLOYEE.you": "Here, you can see all the steps of your work at the museum.",
   "activation.lede":
     "Your account is ready.\nChoose a password.\nOnly you know this password.\nThen, the app shows you the steps to start well.",
   "activation.invalidText":
@@ -82,12 +82,12 @@ const en: EasyTexts = {
   "onboarding.steps.equipment.text": "Go and see the IT team.\nThey give you your equipment: {equipment}.",
   "onboarding.steps.equipmentNone.text":
     "Nobody asked for equipment for you.\nDo you need something?\nAsk the IT team.",
-  "onboarding.steps.charter.title": "Read the computer rules",
+  "onboarding.steps.charter.title": "Read the visitor welcome charter",
   "onboarding.steps.charter.text":
-    "This document explains how to use computers and software.\nIt also explains how to protect information.",
-  "onboarding.steps.manager.text": "Your manager is called {manager}.\nMake an appointment with your manager to introduce yourself.",
+    "This document explains how to welcome every visitor well.\nIt also explains how to protect visitor information.",
+  "onboarding.steps.manager.text": "Your manager is called {manager}.\nVisit the museum rooms with your manager.",
   "dashboard.leavingText":
-    "You are going to leave the company.\nOn {closeAt}, your account will be closed.\nBefore this date, keep a copy of your personal documents.\nBefore this date, give your files to your colleagues.\nOn {deleteAt}, your information will be deleted forever.",
+    "You are going to leave the museum.\nOn {closeAt}, your account will be closed.\nBefore this date, keep a copy of your personal documents.\nBefore this date, give your files to your colleagues.\nOn {deleteAt}, your information will be deleted forever.",
   "notif.welcome.body":
     "Your account works.\nYour username is: {email}.\nYou start on {start}.\nOpen “My onboarding” to see the steps.",
   "notif.myDeparture.body": "Your account will be closed on {closeAt}.\nA few days before, you will get a message to remind you.",
@@ -98,8 +98,8 @@ const en: EasyTexts = {
 const ar: EasyTexts = {
   "home.lede": "هذا التطبيق يتابع حسابك من أول يوم إلى آخر يوم.\nترى دائمًا أين وصل حسابك.\nترى ما يجب عليك فعله.",
   "login.lede": "اكتب بريدك الإلكتروني في العمل.\nاكتب كلمة السر.\nاضغط على «دخول».",
-  "login.newcomer": "هل أنت جديد في الشركة؟\nالموارد البشرية تعطيك رابطًا.\nافتح هذا الرابط لتختار كلمة السر.",
-  "roles.EMPLOYEE.you": "هنا ترى كل مراحل عملك في الشركة.",
+  "login.newcomer": "هل أنت جديد في المتحف؟\nالموارد البشرية تعطيك رابطًا.\nافتح هذا الرابط لتختار كلمة السر.",
+  "roles.EMPLOYEE.you": "هنا ترى كل مراحل عملك في المتحف.",
   "activation.lede": "حسابك جاهز.\nاختر كلمة سر.\nأنت وحدك تعرف كلمة السر هذه.\nبعد ذلك، يُريك التطبيق الخطوات لتبدأ جيدًا.",
   "activation.invalidText": "هذا الرابط لم يعد يعمل.\nاستُعمل من قبل، أو أصبح قديمًا.\nاطلب رابطًا جديدًا من الموارد البشرية.",
   "password.hint": "كلمة السر يجب أن تكون 10 حروف أو أرقام على الأقل.\nنصيحة: اختر جملة قصيرة يسهل تذكّرها.",
@@ -111,11 +111,11 @@ const ar: EasyTexts = {
   "onboarding.steps.mfa.text": "ثبّت تطبيق أمان على هاتفك.\nفي كل دخول، يعطيك رمزًا.\nهكذا لا يستطيع أحد غيرك دخول حسابك.",
   "onboarding.steps.equipment.text": "اذهب إلى فريق المعلوماتية.\nسيعطيك معداتك: {equipment}.",
   "onboarding.steps.equipmentNone.text": "لم يطلب أحد معدات لك.\nهل تحتاج شيئًا؟\nاسأل فريق المعلوماتية.",
-  "onboarding.steps.charter.title": "اقرأ قواعد استعمال الحاسوب",
-  "onboarding.steps.charter.text": "هذه الوثيقة تشرح كيف تستعمل الحواسيب والبرامج.\nوتشرح أيضًا كيف تحمي المعلومات.",
-  "onboarding.steps.manager.text": "اسم مسؤولك: {manager}\nخذ موعدًا مع مسؤولك لتتعرّف عليه.",
+  "onboarding.steps.charter.title": "اقرأ ميثاق استقبال الزوار",
+  "onboarding.steps.charter.text": "هذه الوثيقة تشرح كيف تستقبل كل زائر جيدًا.\nوتشرح أيضًا كيف تحمي معلومات الزوار.",
+  "onboarding.steps.manager.text": "اسم مسؤولك: {manager}\nقم بجولة في قاعات المتحف مع مسؤولك.",
   "dashboard.leavingText":
-    "ستغادر الشركة.\nيوم {closeAt} يُغلق حسابك.\nقبل هذا اليوم، احتفظ بنسخة من وثائقك الشخصية.\nقبل هذا اليوم، سلّم ملفاتك لزملائك.\nيوم {deleteAt} تُحذف معلوماتك نهائيًا.",
+    "ستغادر المتحف.\nيوم {closeAt} يُغلق حسابك.\nقبل هذا اليوم، احتفظ بنسخة من وثائقك الشخصية.\nقبل هذا اليوم، سلّم ملفاتك لزملائك.\nيوم {deleteAt} تُحذف معلوماتك نهائيًا.",
   "notif.welcome.body": "حسابك يعمل.\nمعرّفك هو: {email}\nتبدأ العمل يوم {start}.\nافتح «استقبالي» لترى الخطوات.",
   "notif.myDeparture.body": "يُغلق حسابك يوم {closeAt}.\nقبل ذلك بأيام، تصلك رسالة لتذكّرك.",
   "notif.myCloseReminder.body": "يُغلق حسابك يوم {closeAt}.\nقبل هذا اليوم، احتفظ بنسخة من وثائقك الشخصية.",

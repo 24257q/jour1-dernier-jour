@@ -4,7 +4,7 @@ import { computeDeadlines } from "./lifecycle";
 import { ACTIVATION_DAYS, newActivationToken } from "./password";
 
 /**
- * Population de démonstration : une entreprise répartie sur plusieurs sites
+ * Population de démonstration : un musée en réseau sur plusieurs sites
  * (Paris, Stockholm, Nouakchott, Casablanca, Dubaï, Bangalore, Montréal), avec
  * des demandes et des départs dans tous les états possibles.
  *
@@ -51,11 +51,11 @@ export async function addDemoPopulation(prisma: PrismaClient): Promise<number> {
   });
   const sofia = await user({
     name: "Sofia Lindqvist", email: MARKER, role: "MANAGER",
-    department: "Recherche et développement", jobTitle: "Responsable R&D", timeZone: "Europe/Stockholm",
+    department: "Conservation", jobTitle: "Conservatrice en chef", timeZone: "Europe/Stockholm",
   });
   const karim = await user({
     name: "Karim Benali", email: "karim@demo.fr", role: "MANAGER",
-    department: "Production", jobTitle: "Chef d'atelier", timeZone: "Africa/Casablanca",
+    department: "Ateliers et régie", jobTitle: "Chef d'atelier muséographie", timeZone: "Africa/Casablanca",
   });
   const managers = { marc, sofia, karim };
   type ManagerKey = keyof typeof managers;
@@ -115,14 +115,14 @@ export async function addDemoPopulation(prisma: PrismaClient): Promise<number> {
 
   // --- Collaborateurs en poste (demande validée, accueil terminé) ---
   const staff: (Person & { manager: ManagerKey; since: number })[] = [
-    { name: "Lucas Moreau", email: "lucas@demo.fr", department: "Ingénierie", jobTitle: "Ingénieur thermicien", timeZone: "Europe/Paris", manager: "marc", since: 210 },
-    { name: "Mariam Sy", email: "mariam@demo.fr", department: "Finance", jobTitle: "Contrôleuse de gestion", timeZone: "Africa/Nouakchott", manager: "karim", since: 150 },
-    { name: "Erik Johansson", email: "erik@demo.fr", department: "Recherche et développement", jobTitle: "Ingénieur acoustique", timeZone: "Europe/Stockholm", manager: "sofia", since: 320 },
-    { name: "Priya Raman", email: "priya@demo.fr", department: "Informatique", jobTitle: "Administratrice systèmes", timeZone: "Asia/Kolkata", manager: "marc", since: 95 },
-    { name: "Omar Haddad", email: "omar@demo.fr", department: "Ventes", jobTitle: "Ingénieur commercial", timeZone: "Asia/Dubai", manager: "karim", since: 60 },
-    { name: "Chloé Tremblay", email: "chloe@demo.fr", department: "Service client", jobTitle: "Conseillère technique", timeZone: "America/Toronto", manager: "sofia", since: 45 },
-    { name: "Youssef Alaoui", email: "youssef@demo.fr", department: "Production", jobTitle: "Technicien de maintenance", timeZone: "Africa/Casablanca", manager: "karim", since: 400 },
-    { name: "Anna Nilsson", email: "anna@demo.fr", department: "Qualité", jobTitle: "Responsable qualité", timeZone: "Europe/Stockholm", manager: "sofia", since: 180 },
+    { name: "Lucas Moreau", email: "lucas@demo.fr", department: "Médiation et visites", jobTitle: "Guide-conférencier", timeZone: "Europe/Paris", manager: "marc", since: 210 },
+    { name: "Mariam Sy", email: "mariam@demo.fr", department: "Administration et finances", jobTitle: "Contrôleuse de gestion", timeZone: "Africa/Nouakchott", manager: "karim", since: 150 },
+    { name: "Erik Johansson", email: "erik@demo.fr", department: "Conservation", jobTitle: "Conservateur, Salle Climat", timeZone: "Europe/Stockholm", manager: "sofia", since: 320 },
+    { name: "Priya Raman", email: "priya@demo.fr", department: "Numérique", jobTitle: "Administratrice des systèmes de visite", timeZone: "Asia/Kolkata", manager: "marc", since: 95 },
+    { name: "Omar Haddad", email: "omar@demo.fr", department: "Billetterie", jobTitle: "Responsable billetterie", timeZone: "Asia/Dubai", manager: "karim", since: 60 },
+    { name: "Chloé Tremblay", email: "chloe@demo.fr", department: "Accueil des publics", jobTitle: "Agente d'accueil", timeZone: "America/Toronto", manager: "sofia", since: 45 },
+    { name: "Youssef Alaoui", email: "youssef@demo.fr", department: "Ateliers et régie", jobTitle: "Technicien d'exposition", timeZone: "Africa/Casablanca", manager: "karim", since: 400 },
+    { name: "Anna Nilsson", email: "anna@demo.fr", department: "Expositions temporaires", jobTitle: "Chargée d'expositions", timeZone: "Europe/Stockholm", manager: "sofia", since: 180 },
   ];
   for (const s of staff) {
     const { manager, since, ...p } = s;
@@ -136,9 +136,9 @@ export async function addDemoPopulation(prisma: PrismaClient): Promise<number> {
 
   // --- Nouveaux arrivants à différentes étapes de leur accueil ---
   const newcomers: (Person & { manager: ManagerKey; steps: string[]; since: number })[] = [
-    { name: "Ahmed Ould Cheikh", email: "ahmed@demo.fr", department: "Informatique", jobTitle: "Développeur", timeZone: "Africa/Nouakchott", manager: "marc", steps: ["login"], since: 1 },
-    { name: "Ingrid Berg", email: "ingrid@demo.fr", department: "Recherche et développement", jobTitle: "Ingénieure simulation", timeZone: "Europe/Stockholm", manager: "sofia", steps: ["login", "mfa", "equipment"], since: 4 },
-    { name: "Fatima Zahra El Idrissi", email: "fatima@demo.fr", department: "Production", jobTitle: "Opératrice qualité", timeZone: "Africa/Casablanca", manager: "karim", steps: ["login", "mfa", "equipment", "charter"], since: 6 },
+    { name: "Ahmed Ould Cheikh", email: "ahmed@demo.fr", department: "Numérique", jobTitle: "Développeur de visites virtuelles", timeZone: "Africa/Nouakchott", manager: "marc", steps: ["login"], since: 1 },
+    { name: "Ingrid Berg", email: "ingrid@demo.fr", department: "Conservation", jobTitle: "Documentaliste des collections", timeZone: "Europe/Stockholm", manager: "sofia", steps: ["login", "mfa", "equipment"], since: 4 },
+    { name: "Fatima Zahra El Idrissi", email: "fatima@demo.fr", department: "Ateliers et régie", jobTitle: "Régisseuse des œuvres", timeZone: "Africa/Casablanca", manager: "karim", steps: ["login", "mfa", "equipment", "charter"], since: 6 },
   ];
   for (const n of newcomers) {
     const { manager, steps, since, ...p } = n;
@@ -146,12 +146,12 @@ export async function addDemoPopulation(prisma: PrismaClient): Promise<number> {
     await request({
       person: p, manager, status: "APPROVED", createdUserId: u.id,
       ages: [(since + 5) * 24, (since + 4) * 24, (since + 3) * 24], startIn: -since,
-      equipment: ["Ordinateur portable", "Écran", "Casque"],
+      equipment: ["Ordinateur portable", "Audioguide", "Casque"],
     });
   }
 
   // --- Une arrivée validée, compte en attente d'activation ---
-  const waiting: Person = { name: "Diego Santos", email: "diego@demo.fr", department: "Ventes", jobTitle: "Chargé d'affaires", timeZone: "America/Sao_Paulo" };
+  const waiting: Person = { name: "Diego Santos", email: "diego@demo.fr", department: "Billetterie", jobTitle: "Chargé de partenariats", timeZone: "America/Sao_Paulo" };
   const diego = await user({
     ...waiting, managerId: karim.id,
     activationToken: newActivationToken(), activationExpires: inDays(ACTIVATION_DAYS - 2),
@@ -164,31 +164,31 @@ export async function addDemoPopulation(prisma: PrismaClient): Promise<number> {
   // --- Demandes ouvertes : un exemple de chaque situation de « Qui a la main ? » ---
   const open: Parameters<typeof request>[0][] = [
     // Envoyée il y a 2 h : dans les délais.
-    { person: { name: "Hélène Garnier", email: "helene@demo.fr", department: "Marketing", jobTitle: "Chargée de communication", timeZone: "Europe/Paris" },
+    { person: { name: "Hélène Garnier", email: "helene@demo.fr", department: "Communication", jobTitle: "Chargée de communication", timeZone: "Europe/Paris" },
       manager: "marc", status: "SUBMITTED", ages: [2], startIn: 14, equipment: ["Ordinateur portable"] },
     // Envoyée il y a 3 jours (délai : 1 jour) : alerte envoyée aux RH, manager, admins.
-    { person: { name: "Mohamed Lemine", email: "lemine@demo.fr", department: "Finance", jobTitle: "Comptable", timeZone: "Africa/Nouakchott" },
-      manager: "karim", status: "SUBMITTED", ages: [72], startIn: 4, equipment: ["Ordinateur portable", "Écran 27\""] },
+    { person: { name: "Mohamed Lemine", email: "lemine@demo.fr", department: "Administration et finances", jobTitle: "Comptable", timeZone: "Africa/Nouakchott" },
+      manager: "karim", status: "SUBMITTED", ages: [72], startIn: 4, equipment: ["Ordinateur portable", "Audioguide"] },
     // En cours depuis 5 h.
-    { person: { name: "Lars Ekström", email: "lars@demo.fr", department: "Recherche et développement", jobTitle: "Doctorant CIFRE", timeZone: "Europe/Stockholm" },
-      manager: "sofia", status: "IN_REVIEW", ages: [30, 5], startIn: 21, equipment: ["Station de calcul", "Badge d'accès"],
-      comment: "Accès au laboratoire d'essais aérauliques." },
+    { person: { name: "Lars Ekström", email: "lars@demo.fr", department: "Conservation", jobTitle: "Doctorant en histoire des sciences", timeZone: "Europe/Stockholm" },
+      manager: "sofia", status: "IN_REVIEW", ages: [30, 5], startIn: 21, equipment: ["Ordinateur portable", "Badge d'accès"],
+      comment: "Accès aux réserves des collections." },
     // En cours depuis 3 jours (délai : 2 jours) : relance envoyée à l'admin.
-    { person: { name: "Rania Saleh", email: "rania@demo.fr", department: "Ventes", jobTitle: "Assistante commerciale", timeZone: "Asia/Riyadh" },
+    { person: { name: "Rania Saleh", email: "rania@demo.fr", department: "Billetterie", jobTitle: "Hôtesse de billetterie", timeZone: "Asia/Riyadh" },
       manager: "karim", status: "IN_REVIEW", ages: [100, 72], startIn: 3, equipment: ["Ordinateur portable", "Téléphone"] },
     // En pause (matériel) depuis 2 jours.
-    { person: { name: "Kevin Dubois", email: "kevin@demo.fr", department: "Production", jobTitle: "Soudeur", timeZone: "Europe/Paris" },
-      manager: "karim", status: "PAUSED", ages: [120, 96, 48], startIn: 9, equipment: ["Tablette durcie", "Badge d'accès"],
-      note: "Tablette durcie en rupture : livraison prévue la semaine prochaine" },
+    { person: { name: "Kevin Dubois", email: "kevin@demo.fr", department: "Ateliers et régie", jobTitle: "Menuisier scénographe", timeZone: "Europe/Paris" },
+      manager: "karim", status: "PAUSED", ages: [120, 96, 48], startIn: 9, equipment: ["Tablette de visite", "Badge d'accès"],
+      note: "Tablettes de visite en rupture : livraison prévue la semaine prochaine" },
     // En pause (budget) depuis 10 jours.
-    { person: { name: "Arjun Mehta", email: "arjun@demo.fr", department: "Informatique", jobTitle: "Analyste données", timeZone: "Asia/Kolkata" },
-      manager: "marc", status: "PAUSED", ages: [300, 280, 240], startIn: 2, equipment: ["Station de calcul", "Licence logicielle"],
-      note: "Licence logicielle : validation du budget par la direction" },
+    { person: { name: "Arjun Mehta", email: "arjun@demo.fr", department: "Numérique", jobTitle: "Analyste de fréquentation", timeZone: "Asia/Kolkata" },
+      manager: "marc", status: "PAUSED", ages: [300, 280, 240], startIn: 2, equipment: ["Ordinateur portable", "Tablette de visite"],
+      note: "Tablettes de visite : validation du budget par la direction du musée" },
     // Refusées, avec leur motif.
-    { person: { name: "Julie Martin", email: "julie@demo.fr", department: "Marketing", jobTitle: "Stagiaire", timeZone: "Europe/Paris" },
+    { person: { name: "Julie Martin", email: "julie@demo.fr", department: "Communication", jobTitle: "Stagiaire", timeZone: "Europe/Paris" },
       manager: "marc", status: "REJECTED", ages: [200, 190, 180], startIn: -3, equipment: ["Ordinateur portable"],
       note: "Doublon : une demande existe déjà pour cette personne" },
-    { person: { name: "Noah Williams", email: "noah@demo.fr", department: "Service client", jobTitle: "Consultant", timeZone: "America/New_York" },
+    { person: { name: "Noah Williams", email: "noah@demo.fr", department: "Accueil des publics", jobTitle: "Guide prestataire", timeZone: "America/New_York" },
       manager: "sofia", status: "REJECTED", ages: [150, 140, 130], startIn: 8, equipment: ["Ordinateur portable"],
       note: "Prestataire externe : l'accès passe par le portail partenaires" },
   ];
@@ -199,12 +199,12 @@ export async function addDemoPopulation(prisma: PrismaClient): Promise<number> {
     manager: ManagerKey; closeIn: number; retention: RetentionPolicy; reason: string;
     state: "SCHEDULED" | "CLOSED" | "DELETED" | "CANCELLED";
   })[] = [
-    { name: "Thomas Leroy", email: "thomas@demo.fr", department: "Ventes", jobTitle: "Commercial", timeZone: "Europe/Paris", manager: "karim", closeIn: 14, retention: "STANDARD", reason: "Mutation à Lyon", state: "SCHEDULED" },
-    { name: "Sara Ahmadi", email: "sara@demo.fr", department: "Recherche et développement", jobTitle: "Chercheuse", timeZone: "Asia/Dubai", manager: "sofia", closeIn: 30, retention: "LONG", reason: "Fin de contrat de recherche (données de projet à conserver)", state: "SCHEDULED" },
-    { name: "Olivier Petit", email: "olivier@demo.fr", department: "Finance", jobTitle: "Trésorier", timeZone: "Europe/Paris", manager: "karim", closeIn: -10, retention: "LONG", reason: "Retraite", state: "CLOSED" },
-    { name: "Ines Ferreira", email: "inesf@demo.fr", department: "Service client", jobTitle: "Conseillère", timeZone: "America/Sao_Paulo", manager: "sofia", closeIn: 20, retention: "STANDARD", reason: "Démission retirée", state: "CANCELLED" },
-    { name: "Ancien collaborateur", email: "ancien1@demo.fr", department: "Production", jobTitle: "Technicien", timeZone: "Europe/Paris", manager: "karim", closeIn: -45, retention: "STANDARD", reason: "Fin de contrat", state: "DELETED" },
-    { name: "Ancienne collaboratrice", email: "ancien2@demo.fr", department: "Ventes", jobTitle: "Commerciale", timeZone: "Asia/Dubai", manager: "karim", closeIn: -120, retention: "LONG", reason: "Démission", state: "DELETED" },
+    { name: "Thomas Leroy", email: "thomas@demo.fr", department: "Billetterie", jobTitle: "Agent de billetterie", timeZone: "Europe/Paris", manager: "karim", closeIn: 14, retention: "STANDARD", reason: "Mutation au musée de Lyon", state: "SCHEDULED" },
+    { name: "Sara Ahmadi", email: "sara@demo.fr", department: "Conservation", jobTitle: "Historienne des collections", timeZone: "Asia/Dubai", manager: "sofia", closeIn: 30, retention: "LONG", reason: "Fin de contrat de recherche (inventaire des collections à conserver)", state: "SCHEDULED" },
+    { name: "Olivier Petit", email: "olivier@demo.fr", department: "Administration et finances", jobTitle: "Trésorier", timeZone: "Europe/Paris", manager: "karim", closeIn: -10, retention: "LONG", reason: "Retraite", state: "CLOSED" },
+    { name: "Ines Ferreira", email: "inesf@demo.fr", department: "Accueil des publics", jobTitle: "Médiatrice", timeZone: "America/Sao_Paulo", manager: "sofia", closeIn: 20, retention: "STANDARD", reason: "Démission retirée", state: "CANCELLED" },
+    { name: "Ancien collaborateur", email: "ancien1@demo.fr", department: "Ateliers et régie", jobTitle: "Technicien d'exposition", timeZone: "Europe/Paris", manager: "karim", closeIn: -45, retention: "STANDARD", reason: "Fin de contrat", state: "DELETED" },
+    { name: "Ancienne collaboratrice", email: "ancien2@demo.fr", department: "Billetterie", jobTitle: "Agente de billetterie", timeZone: "Asia/Dubai", manager: "karim", closeIn: -120, retention: "LONG", reason: "Démission", state: "DELETED" },
   ];
   for (const d of departures) {
     const { manager, closeIn, retention, reason, state, ...p } = d;

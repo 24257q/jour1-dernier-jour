@@ -83,6 +83,7 @@ export default async function Home() {
     <div className="surface-grid">
       <section aria-labelledby="hero-title" className="container-page grid items-center gap-12 pb-10 pt-12 sm:pb-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr]">
         <div>
+          <p className="badge mb-5 inline-flex">{h.context}</p>
           <h1 id="hero-title" className="text-[clamp(2rem,4.6vw,3.25rem)] font-semibold leading-[1.06]">
             {h.title}
           </h1>

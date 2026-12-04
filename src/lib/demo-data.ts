@@ -40,25 +40,25 @@ export async function resetDemoData(prisma: PrismaClient) {
 
   // --- Comptes de démonstration : un par rôle ---
   const admin = await prisma.user.create({
-    data: { name: "Alice Admin", email: "admin@demo.fr", role: "ADMIN", department: "Direction" },
+    data: { name: "Alice Admin", email: "admin@demo.fr", role: "ADMIN", department: "Direction du musée" },
   });
   const hr = await prisma.user.create({
     data: { name: "Hugo RH", email: "rh@demo.fr", role: "HR", department: "Ressources humaines" },
   });
   const it = await prisma.user.create({
     // Équipes internationales : l'IT travaille depuis Bangalore, le manager depuis Dubaï.
-    data: { name: "Inès IT", email: "it@demo.fr", role: "IT", department: "Informatique", timeZone: "Asia/Kolkata" },
+    data: { name: "Inès IT", email: "it@demo.fr", role: "IT", department: "Numérique", timeZone: "Asia/Kolkata" },
   });
   const manager = await prisma.user.create({
-    data: { name: "Marc Manager", email: "manager@demo.fr", role: "MANAGER", department: "Ingénierie", timeZone: "Asia/Dubai" },
+    data: { name: "Marc Manager", email: "manager@demo.fr", role: "MANAGER", department: "Médiation et visites", timeZone: "Asia/Dubai" },
   });
   const employee = await prisma.user.create({
     data: {
       name: "Emma Employée",
       email: "emma@demo.fr",
       role: "EMPLOYEE",
-      department: "Ingénierie",
-      jobTitle: "Développeuse",
+      department: "Médiation et visites",
+      jobTitle: "Guide-conférencière",
       managerId: manager.id,
       onboardingCompletedAt: inDays(-60),
     },
@@ -69,8 +69,8 @@ export async function resetDemoData(prisma: PrismaClient) {
       email: "paul@demo.fr",
       role: "EMPLOYEE",
       status: "CLOSURE_SCHEDULED",
-      department: "Ingénierie",
-      jobTitle: "Technicien",
+      department: "Médiation et visites",
+      jobTitle: "Régisseur d'exposition",
       managerId: manager.id,
       onboardingCompletedAt: inDays(-400),
     },
@@ -81,10 +81,10 @@ export async function resetDemoData(prisma: PrismaClient) {
     data: {
       fullName: "Nora Nouvelle",
       email: "nora@demo.fr",
-      jobTitle: "Chargée de projet",
-      department: "Ingénierie",
+      jobTitle: "Commissaire d'exposition",
+      department: "Expositions temporaires",
       startDate: inDays(10),
-      equipment: ["Ordinateur portable", "Badge"],
+      equipment: ["Ordinateur portable", "Badge d'accès"],
       requesterId: hr.id,
       managerId: manager.id,
       // Envoyée il y a 36 h et pas encore prise en charge : la tâche quotidienne relancera.
@@ -96,12 +96,12 @@ export async function resetDemoData(prisma: PrismaClient) {
     data: {
       fullName: "Samir Stagiaire",
       email: "samir@demo.fr",
-      jobTitle: "Stagiaire",
-      department: "Ingénierie",
+      jobTitle: "Stagiaire en médiation",
+      department: "Médiation et visites",
       startDate: inDays(5),
-      equipment: ["Ordinateur portable", "Écran 27\""],
+      equipment: ["Tablette de visite", "Audioguide"],
       status: "PAUSED",
-      pauseReason: "Écran indisponible : demande de budget en cours",
+      pauseReason: "Tablette de visite indisponible : demande de budget en cours",
       requesterId: hr.id,
       managerId: manager.id,
       reviewerId: admin.id,
@@ -114,7 +114,7 @@ export async function resetDemoData(prisma: PrismaClient) {
             fromStatus: "IN_REVIEW",
             toStatus: "PAUSED",
             actorId: it.id,
-            note: "Écran indisponible : demande de budget en cours",
+            note: "Tablette de visite indisponible : demande de budget en cours",
             createdAt: inDays(-16),
           },
         ],
@@ -126,8 +126,8 @@ export async function resetDemoData(prisma: PrismaClient) {
     data: {
       fullName: employee.name,
       email: employee.email,
-      jobTitle: "Développeuse",
-      department: "Ingénierie",
+      jobTitle: "Guide-conférencière",
+      department: "Médiation et visites",
       startDate: inDays(-60),
       equipment: ["Ordinateur portable"],
       status: "APPROVED",
@@ -177,8 +177,8 @@ export async function resetDemoData(prisma: PrismaClient) {
       name: "Yanis Nouveau",
       email: "yanis@demo.fr",
       role: "EMPLOYEE",
-      department: "Ingénierie",
-      jobTitle: "Développeur",
+      department: "Médiation et visites",
+      jobTitle: "Médiateur numérique",
       managerId: manager.id,
       onboardingSteps: ["login", "mfa"],
     },
@@ -187,10 +187,10 @@ export async function resetDemoData(prisma: PrismaClient) {
     data: {
       fullName: newcomer.name,
       email: newcomer.email,
-      jobTitle: "Développeur",
-      department: "Ingénierie",
+      jobTitle: "Médiateur numérique",
+      department: "Médiation et visites",
       startDate: inDays(-2),
-      equipment: ["Ordinateur portable", "Écran", "Badge d'accès"],
+      equipment: ["Ordinateur portable", "Tablette de visite", "Badge d'accès"],
       status: "APPROVED",
       requesterId: hr.id,
       managerId: manager.id,
@@ -230,8 +230,8 @@ export async function resetDemoData(prisma: PrismaClient) {
         email: d.email,
         role: "EMPLOYEE",
         status: d.status,
-        department: "Ingénierie",
-        jobTitle: "Technicien",
+        department: "Médiation et visites",
+        jobTitle: "Agent d'accueil",
         managerId: manager.id,
         onboardingCompletedAt: inDays(-500),
       },
@@ -257,8 +257,8 @@ export async function resetDemoData(prisma: PrismaClient) {
       name: "Léa Arrivée",
       email: "lea@demo.fr",
       role: "EMPLOYEE",
-      department: "Ingénierie",
-      jobTitle: "Ingénieure d'essais",
+      department: "Médiation et visites",
+      jobTitle: "Restauratrice d'œuvres",
       managerId: manager.id,
       activationToken: newActivationToken(),
       activationExpires: inDays(ACTIVATION_DAYS - 1),
@@ -268,8 +268,8 @@ export async function resetDemoData(prisma: PrismaClient) {
     data: {
       fullName: pending.name,
       email: pending.email,
-      jobTitle: "Ingénieure d'essais",
-      department: "Ingénierie",
+      jobTitle: "Restauratrice d'œuvres",
+      department: "Médiation et visites",
       startDate: inDays(3),
       equipment: ["Ordinateur portable", "Badge d'accès"],
       status: "APPROVED",
@@ -295,7 +295,7 @@ export async function resetDemoData(prisma: PrismaClient) {
       r."createdAt"
     )`;
 
-  // --- Le reste de l'entreprise : autres sites, autres équipes, tous les états ---
+  // --- Le reste du musée : autres sites, autres équipes, tous les états ---
   await addDemoPopulation(prisma);
 
   // --- Mots de passe : tous les comptes déjà actifs reçoivent le mot de passe de démo ---

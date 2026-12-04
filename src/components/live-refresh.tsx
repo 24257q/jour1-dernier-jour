@@ -41,7 +41,7 @@ export function LiveRefresh({ intervalMs = 5000 }: { intervalMs?: number }) {
         type="button"
         aria-pressed={paused}
         onClick={() => setPaused((p) => !p)}
-        className="rounded-full border border-line-strong bg-surface px-3 py-1 text-[0.8125rem] font-semibold text-ink hover:border-ink"
+        className="rounded-md border border-line bg-surface px-2.5 py-1 text-[0.8125rem] font-medium text-ink hover:border-line-strong"
       >
         {paused ? dict.live.resume : dict.live.pause}
         <span className="sr-only"> {dict.live.srSuffix}</span>

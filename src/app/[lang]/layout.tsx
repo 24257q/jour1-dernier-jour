@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Readex_Pro } from "next/font/google";
+import { Geist, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
 import { SiteHeader, SiteHeaderFallback } from "@/components/site-header";
@@ -8,16 +8,17 @@ import { I18nProvider } from "@/i18n/client";
 import { DICTIONARIES, getI18n } from "@/i18n/server";
 import { LOCALES, dirOf } from "@/i18n/config";
 
-// Une seule famille, dessinée à la fois pour l'alphabet latin et l'arabe.
-const readex = Readex_Pro({
-  variable: "--font-readex",
-  subsets: ["latin", "arabic"],
+// Latin : Geist, une grotesque nette dessinée pour les interfaces.
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
 });
 
-// Titres latins : une grotesque expressive ; l'arabe retombe sur Readex Pro.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
+// Arabe : IBM Plex Sans Arabic, de la même famille d'esprit (sobre, technique).
+const plexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-plex-arabic",
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
 });
 
 // Thème et « lecture facile », appliqués avant le premier rendu (pas d'éclair).
@@ -41,7 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={locale}
       dir={dirOf(locale)}
-      className={`${readex.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${geist.variable} ${plexArabic.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -58,8 +59,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <main id="contenu" tabIndex={-1} className="flex-1 focus:outline-none">
             {children}
           </main>
-          <footer className="border-t border-line bg-surface">
-            <div className="container-page flex items-center gap-3 py-6 text-sm text-muted">
+          <footer className="border-t border-line">
+            <div className="container-page flex items-center gap-2.5 py-5 text-[0.8125rem] text-muted">
               <Brand name={dict.meta.app} compact />
               <p>© 2026 {dict.meta.app}</p>
             </div>

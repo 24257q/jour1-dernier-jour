@@ -71,11 +71,11 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[0.9375rem] font-medium transition-colors ${
-                active ? "bg-ink text-surface" : "text-muted hover:bg-ink/5 hover:text-ink"
+              className={`inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[0.8125rem] font-medium transition-colors ${
+                active ? "bg-mist text-ink shadow-[inset_0_0_0_1px_var(--line)]" : "text-muted hover:bg-mist hover:text-ink"
               }`}
             >
-              <Icon aria-hidden="true" size={17} strokeWidth={2} />
+              <Icon aria-hidden="true" size={15} strokeWidth={2} />
               {item.label}
             </Link>
           </li>
@@ -101,9 +101,9 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-2.5 text-sm font-medium text-ink hover:border-line-strong sm:px-3"
+        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-2.5 text-[0.8125rem] font-medium hover:bg-mist sm:h-8 text-ink hover:border-line-strong sm:px-3"
       >
-        <Languages aria-hidden="true" size={17} />
+        <Languages aria-hidden="true" size={15} />
         <span className="sr-only">{label} : </span>
         <span lang={current} className="hidden xl:inline">
           {LOCALE_NAMES[current]}
@@ -114,12 +114,12 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
         <span lang={current} className="sr-only xl:hidden">
           {LOCALE_NAMES[current]}
         </span>
-        <ChevronDown aria-hidden="true" size={15} />
+        <ChevronDown aria-hidden="true" size={14} />
       </button>
       {open && (
         <ul
           id={id}
-          className="absolute end-0 top-12 z-50 w-44 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-soft"
+          className="absolute end-0 top-11 z-50 w-44 overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-pop"
         >
           {LOCALES.map((locale) => (
             <li key={locale}>
@@ -128,7 +128,7 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
                 lang={locale}
                 hrefLang={locale}
                 aria-current={locale === current ? "true" : undefined}
-                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-[0.9375rem] hover:bg-mist"
+                className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm hover:bg-mist"
               >
                 {LOCALE_NAMES[locale]}
                 {locale === current && <Check aria-hidden="true" size={16} className="text-brand" />}
@@ -165,33 +165,33 @@ export function UserMenu({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2.5 rounded-full border border-line py-1 pe-2 ps-1 text-start hover:border-line-strong xl:pe-3"
+        className="flex h-8 items-center gap-2 rounded-lg py-1 pe-1.5 ps-1 text-start hover:bg-mist xl:pe-2"
       >
-        <span aria-hidden="true" className="avatar h-8 w-8 bg-night text-white">
+        <span aria-hidden="true" className="avatar h-6 w-6 bg-ink text-[0.625rem] text-surface">
           {user.initials}
         </span>
         <span className="sr-only leading-tight xl:not-sr-only">
-          <span className="block text-sm font-semibold">{user.name}</span>
-          <span className="block text-xs text-muted">{user.space}</span>
+          <span className="block text-[0.8125rem] font-medium">{user.name}</span>
+          <span className="sr-only">{user.space}</span>
         </span>
-        <ChevronDown aria-hidden="true" size={15} className="text-muted" />
+        <ChevronDown aria-hidden="true" size={14} className="text-muted" />
       </button>
       {open && (
-        <div id={id} className="absolute end-0 top-14 z-50 w-56 rounded-2xl border border-line bg-surface p-1.5 shadow-soft">
+        <div id={id} className="absolute end-0 top-11 z-50 w-56 rounded-xl border border-line bg-surface p-1 shadow-pop">
           <Link
             href="/compte"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[0.9375rem] hover:bg-mist"
+            className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm hover:bg-mist"
           >
-            <UserRound aria-hidden="true" size={17} />
+            <UserRound aria-hidden="true" size={15} />
             {accountLabel}
           </Link>
           <form action={logout}>
             <button
               type="submit"
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-start text-[0.9375rem] text-danger hover:bg-danger-soft"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm text-danger hover:bg-danger-soft"
             >
-              <LogOut aria-hidden="true" size={17} className="rtl:-scale-x-100" />
+              <LogOut aria-hidden="true" size={15} className="rtl:-scale-x-100" />
               {logoutLabel}
             </button>
           </form>
@@ -225,7 +225,7 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="grid h-10 w-10 place-items-center rounded-full border border-line hover:border-line-strong"
+        className="grid h-9 w-9 place-items-center rounded-lg border border-line hover:bg-mist"
       >
         {open ? <X aria-hidden="true" size={19} /> : <Menu aria-hidden="true" size={19} />}
         <span className="sr-only">{open ? labels.close : labels.open}</span>
@@ -234,7 +234,7 @@ export function MobileMenu({
         <div id={id} className="absolute inset-x-0 top-full border-b border-line bg-surface shadow-soft">
           <div className="container-page py-4">
             <p className="flex items-center gap-3 border-b border-line pb-4">
-              <span aria-hidden="true" className="avatar bg-night text-white">
+              <span aria-hidden="true" className="avatar bg-ink text-surface">
                 {user.initials}
               </span>
               <span className="leading-tight">
@@ -252,7 +252,7 @@ export function MobileMenu({
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-3 font-medium ${active ? "bg-ink text-surface" : "hover:bg-mist"}`}
+                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium ${active ? "bg-mist text-ink" : "text-muted hover:bg-mist hover:text-ink"}`}
                     >
                       <Icon aria-hidden="true" size={18} />
                       {item.label}
@@ -262,7 +262,7 @@ export function MobileMenu({
               })}
             </ul>
             <form action={logout} className="mt-2 border-t border-line pt-2">
-              <button type="submit" className="flex w-full items-center gap-3 rounded-xl px-3 py-3 font-medium text-danger hover:bg-danger-soft">
+              <button type="submit" className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 font-medium text-danger hover:bg-danger-soft">
                 <LogOut aria-hidden="true" size={18} className="rtl:-scale-x-100" />
                 {labels.logout}
               </button>

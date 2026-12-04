@@ -23,10 +23,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Couleur du chiffre de chaque état (le libellé reste écrit en toutes lettres). */
 const STAT_DOT: Record<RequestStatus, string> = {
-  SUBMITTED: "bg-[#8a9a9e]",
+  SUBMITTED: "bg-line-strong",
   IN_REVIEW: "bg-info-ink",
-  PAUSED: "bg-signal",
-  APPROVED: "bg-brand",
+  PAUSED: "bg-[#e3a73c]",
+  APPROVED: "bg-ok",
   REJECTED: "bg-danger",
 };
 
@@ -119,31 +119,31 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
   return (
     <div className="page">
       {refus && (
-        <p role="alert" className="alert alert-warn mb-8">
+        <p role="alert" className="alert alert-warn mb-6">
           {d.refused}
         </p>
       )}
 
-      <header className="on-dark surface-ink relative overflow-hidden rounded-2xl px-5 py-6 sm:rounded-[28px] sm:px-10 sm:py-11">
-        <div className="relative flex flex-wrap items-end justify-between gap-4 sm:gap-6">
+      <header>
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-aqua">{format(dict.nav.space, { role: dict.roles[user.role].space })}</p>
-            <h1 className="tracking-display mt-1 text-[clamp(1.625rem,4.5vw,3rem)] font-bold sm:mt-2">{format(d.hello, { name: firstName })}</h1>
-            <p className="mt-1.5 max-w-xl text-[0.9375rem] text-white/80 sm:mt-2 sm:text-base">
+            <p className="eyebrow">{format(dict.nav.space, { role: dict.roles[user.role].space })}</p>
+            <h1 className="page-title mt-0.5">{format(d.hello, { name: firstName })}</h1>
+            <p className="lede">
               <Ez {...i18n.ez(`roles.${user.role}.you`)} />
             </p>
           </div>
           {seesRequests && (
-            <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:gap-3">
+            <div className="flex w-full flex-wrap gap-2 sm:w-auto">
               {user.role === "HR" && (
-                <Link href="/demandes/nouvelle" className="btn btn-signal">
-                  <Plus aria-hidden="true" size={18} />
+                <Link href="/demandes/nouvelle" className="btn btn-primary">
+                  <Plus aria-hidden="true" size={16} />
                   {d.newRequest}
                 </Link>
               )}
-              <Link href="/demandes" className="btn border-white/25 text-white hover:border-white/60 hover:bg-white/5">
+              <Link href="/demandes" className="btn btn-secondary">
                 {d.allRequests}
-                <ArrowRight aria-hidden="true" size={17} className="rtl:-scale-x-100" />
+                <ArrowRight aria-hidden="true" size={16} className="rtl:-scale-x-100" />
               </Link>
             </div>
           )}
@@ -151,7 +151,7 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
       </header>
 
       {employee && (
-        <section aria-labelledby="track-title" className="card card-pad mt-4 sm:mt-8">
+        <section aria-labelledby="track-title" className="card card-pad mt-4 sm:mt-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 id="track-title" className="section-title">
               {d.myJourney}
@@ -163,17 +163,17 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
               </Link>
             )}
           </div>
-          <div className="mt-5 sm:mt-7">
+          <div className="mt-5 sm:mt-5">
             <Track label={d.myJourney} steps={track} stateText={dict.track} />
           </div>
         </section>
       )}
 
       {employee?.closure?.status === "SCHEDULED" && (
-        <section aria-labelledby="departure-title" className="alert alert-warn mt-4 flex gap-3 px-4 py-4 sm:mt-6 sm:gap-4 sm:px-6 sm:py-5">
-          <CalendarClock aria-hidden="true" size={24} className="mt-0.5 shrink-0" />
+        <section aria-labelledby="departure-title" className="alert alert-warn mt-4 flex gap-3 px-4 py-4 sm:mt-6 sm:gap-4 sm:px-5 sm:py-4">
+          <CalendarClock aria-hidden="true" size={18} className="mt-0.5 shrink-0" />
           <div>
-            <h2 id="departure-title" className="text-lg font-semibold text-ink">
+            <h2 id="departure-title" className="section-title text-ink">
               {d.leavingTitle}
             </h2>
             <p className="mt-1 text-ink">
@@ -189,10 +189,10 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
       )}
 
       {user.role !== "EMPLOYEE" && (
-        <section aria-labelledby="waiting-title" className="mt-6 sm:mt-10">
+        <section aria-labelledby="waiting-title" className="mt-6 sm:mt-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2 id="waiting-title" className="section-title flex items-center gap-2.5">
-              <Hand aria-hidden="true" size={19} className="text-brand" />
+              <Hand aria-hidden="true" size={16} className="text-brand" />
               {ho.waitingTitle}
             </h2>
             {waiting.length > 0 && (
@@ -201,15 +201,15 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
               </p>
             )}
           </div>
-          <p className="mt-1 max-w-3xl text-sm text-muted sm:text-[0.9375rem]">{ho.waitingLede}</p>
+          <p className="mt-0.5 max-w-3xl text-muted">{ho.waitingLede}</p>
           {waiting.length === 0 ? (
-            <p className="card card-pad mt-3 text-muted sm:mt-4">{ho.noneWaiting}</p>
+            <p className="card card-pad mt-3 text-muted sm:mt-3">{ho.noneWaiting}</p>
           ) : (
-            <ul aria-label={ho.waitingCaption} className="card mt-3 divide-y divide-line overflow-hidden sm:mt-4">
+            <ul aria-label={ho.waitingCaption} className="card mt-3 divide-y divide-line overflow-hidden sm:mt-3">
               {waiting.map(({ id, name, h }) => (
                 <li
                   key={id}
-                  className={`relative grid grid-cols-1 gap-x-6 gap-y-1.5 px-4 py-3 transition-colors hover:bg-surface-2 border-s-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_11rem] sm:items-center sm:px-6 sm:py-4 ${
+                  className={`relative grid grid-cols-1 gap-x-6 gap-y-1.5 px-4 py-3 transition-colors hover:bg-surface-2 border-s-2 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_11rem] sm:items-center sm:px-5 sm:py-3 ${
                     h.overdue ? "border-s-danger" : "border-s-transparent"
                   }`}
                 >
@@ -239,22 +239,22 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
       )}
 
       {seesRequests && (
-        <section aria-labelledby="requests-title" className="mt-6 sm:mt-10">
+        <section aria-labelledby="requests-title" className="mt-6 sm:mt-6">
           <h2 id="requests-title" className="section-title">
             {d.byStatus}
           </h2>
-          <dl className="mt-3 grid grid-cols-3 gap-2 sm:mt-5 sm:gap-3 lg:grid-cols-5">
+          <dl className="mt-3 grid grid-cols-3 gap-2 lg:grid-cols-5">
             {REQUEST_STATUSES.map((status) => (
               <div
                 key={status}
-                className="card group relative flex flex-col-reverse gap-1 p-3 transition-transform duration-200 hover:-translate-y-0.5 sm:gap-2 sm:p-5"
+                className="card group relative flex flex-col-reverse gap-1 p-3 transition-colors hover:border-line-strong sm:p-4"
               >
-                <dt className="flex items-center gap-1.5 text-xs text-muted sm:gap-2 sm:text-[0.9375rem]">
+                <dt className="flex items-center gap-1.5 text-xs text-muted sm:gap-2 sm:text-[0.8125rem]">
                   <span aria-hidden="true" className={`h-2 w-2 rounded-full ${STAT_DOT[status]}`} />
                   {dict.status[status]}
                 </dt>
-                <dd className="text-2xl font-bold tabular-nums sm:text-4xl">
-                  <Link href={`/demandes?statut=${status}`} className="rounded-sm after:absolute after:inset-0 after:rounded-[18px] group-hover:text-brand">
+                <dd className="text-2xl font-semibold tabular-nums">
+                  <Link href={`/demandes?statut=${status}`} className="rounded-sm after:absolute after:inset-0 after:rounded-[12px] group-hover:text-brand">
                     {countFor(status)}
                     <span className="sr-only"> : {format(d.seeStatus, { status })}</span>
                   </Link>
@@ -265,24 +265,24 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
         </section>
       )}
 
-      <section aria-labelledby="notif-title" className="mt-6 sm:mt-10">
+      <section aria-labelledby="notif-title" className="mt-6 sm:mt-6">
         <h2 id="notif-title" className="section-title flex items-center gap-2.5">
-          <Bell aria-hidden="true" size={19} className="text-brand" />
+          <Bell aria-hidden="true" size={16} className="text-brand" />
           {d.notifications}
         </h2>
         {notifications.length === 0 ? (
           <p className="card card-pad mt-4 text-muted">{d.noNotifications}</p>
         ) : (
-          <ul className="card mt-3 divide-y divide-line overflow-hidden sm:mt-4">
+          <ul className="card mt-3 divide-y divide-line overflow-hidden sm:mt-3">
             {notifications.map((n) => {
               const text = notificationText(n, i18n);
               const linked = Boolean(n.link && /^\/(demandes|departs|onboarding)/.test(n.link));
               return (
-                <li key={n.id} className="relative grid gap-x-6 gap-y-0.5 px-4 py-3 transition-colors hover:bg-surface-2 sm:grid-cols-[1fr_auto] sm:px-6 sm:py-4">
+                <li key={n.id} className="relative grid gap-x-6 gap-y-0.5 px-4 py-3 transition-colors hover:bg-surface-2 sm:grid-cols-[1fr_auto] sm:px-5 sm:py-3">
                   <div className="flex gap-3.5">
                     <span
                       aria-hidden="true"
-                      className={`mt-2 h-2.5 w-2.5 shrink-0 rounded-full ${n.readAt ? "border-2 border-line" : "bg-signal ring-2 ring-signal/30"}`}
+                      className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.readAt ? "border-2 border-line" : "bg-brand ring-2 ring-brand/25"}`}
                     />
                     <div>
                       <p className="font-semibold">
@@ -295,7 +295,7 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
                         )}
                         {!n.readAt && <span className="sr-only"> ({d.unread})</span>}
                       </p>
-                      <p className="mt-0.5 line-clamp-2 text-sm text-muted sm:line-clamp-none sm:text-base">
+                      <p className="mt-0.5 line-clamp-2 text-muted sm:line-clamp-none">
                         <Ez text={text.body} easy={text.easyBody} />
                       </p>
                     </div>

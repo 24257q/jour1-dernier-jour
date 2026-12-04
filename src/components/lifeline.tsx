@@ -19,27 +19,27 @@ function Check({ size = 12 }: { size?: number }) {
 function Marker({ state }: { state: TrackState }) {
   if (state === "done")
     return (
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-on-brand shadow-[0_4px_10px_-4px_rgb(15_118_110/0.8)]">
-        <Check />
+      <span className="grid h-5 w-5 place-items-center rounded-full bg-brand text-on-brand">
+        <Check size={11} />
       </span>
     );
   if (state === "current")
     return (
-      <span className="relative grid h-7 w-7 place-items-center">
-        <span className="absolute inset-0 animate-ping rounded-full bg-signal/50" />
-        <span className="relative block h-7 w-7 rounded-full border-[7px] border-signal bg-night" />
+      <span className="relative grid h-5 w-5 place-items-center">
+        <span className="absolute inset-0 animate-ping rounded-full bg-brand/30" />
+        <span className="relative block h-5 w-5 rounded-full border-[5px] border-brand bg-surface" />
       </span>
     );
   if (state === "blocked")
     return (
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-danger text-surface">
-        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+      <span className="grid h-5 w-5 place-items-center rounded-full bg-danger text-surface">
+        <svg aria-hidden="true" width="8" height="8" viewBox="0 0 10 10" fill="currentColor">
           <rect x="2" y="1.5" width="2" height="7" rx="0.5" />
           <rect x="6" y="1.5" width="2" height="7" rx="0.5" />
         </svg>
       </span>
     );
-  return <span className="block h-7 w-7 rounded-full border-2 border-line-strong bg-surface" />;
+  return <span className="block h-5 w-5 rounded-full border-[1.5px] border-line-strong bg-surface" />;
 }
 
 /** Version compacte : avancement d'une demande ou d'un parcours. */
@@ -60,12 +60,12 @@ export function Track({
           <li
             key={step.key}
             aria-current={step.state === "current" || step.state === "blocked" ? "step" : undefined}
-            className="relative flex flex-1 gap-3 pb-4 sm:flex-col sm:gap-2.5 sm:pb-0 sm:pe-3"
+            className="relative flex flex-1 gap-2.5 pb-3 sm:flex-col sm:gap-2 sm:pb-0 sm:pe-3"
           >
             {!last && (
               <span
                 aria-hidden="true"
-                className={`absolute start-[12.5px] top-8 bottom-1 w-[3px] rounded-full sm:start-9 sm:end-1 sm:top-[12.5px] sm:bottom-auto sm:h-[3px] sm:w-auto ${
+                className={`absolute start-[9px] top-6 bottom-0.5 w-[2px] rounded-full sm:start-7 sm:end-1 sm:top-[9px] sm:bottom-auto sm:h-[2px] sm:w-auto ${
                   step.state === "done" ? "bg-brand" : "bg-line"
                 }`}
               />
@@ -92,31 +92,31 @@ export function HeroLifeline({ stages }: { stages: { label: string; who: string;
       {/* Le trait (décoratif), dessiné une fois sur grand écran, du premier au dernier repère. */}
       <span
         aria-hidden="true"
-        className="lifeline-draw pointer-events-none absolute start-[14px] top-[13px] hidden h-[3px] rounded-full bg-gradient-to-r from-signal via-aqua to-aqua lg:block rtl:bg-gradient-to-l"
+        className="lifeline-draw pointer-events-none absolute start-[9px] top-[9px] hidden h-[2px] rounded-full bg-gradient-to-r from-brand to-brand/20 lg:block rtl:bg-gradient-to-l"
         style={{ width: "calc(100% - (100% - 7.5rem) / 6)" }}
       />
-      <ol className="relative grid gap-x-6 gap-y-5 sm:grid-cols-2 sm:gap-y-8 lg:grid-cols-6">
+      <ol className="relative grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-6">
         {stages.map((s, i) => {
           const first = i === 0;
           const last = i === stages.length - 1;
           return (
-            <li key={s.label} className="relative ps-11 lg:ps-0 lg:pt-12">
+            <li key={s.label} className="relative ps-8 lg:ps-0 lg:pt-8">
               <span
                 aria-hidden="true"
-                className="lifeline-stop absolute start-0 top-0 grid h-7 w-7 place-items-center"
+                className="lifeline-stop absolute start-0 top-0 grid h-5 w-5 place-items-center"
                 style={{ animationDelay: `${200 + i * 220}ms` }}
               >
                 {first ? (
-                  <span className="h-7 w-7 rounded-full bg-signal shadow-[0_0_24px_rgb(245_192_66/0.6)]" />
+                  <span className="h-5 w-5 rounded-full bg-brand ring-4 ring-brand/15" />
                 ) : last ? (
-                  <span className="h-7 w-7 rounded-full border-[3px] border-aqua bg-night" />
+                  <span className="h-5 w-5 rounded-full border-2 border-brand bg-surface" />
                 ) : (
-                  <span className="h-4 w-4 rounded-full border-[3px] border-aqua bg-night" />
+                  <span className="h-3 w-3 rounded-full border-2 border-brand bg-surface" />
                 )}
               </span>
-              <h3 className="text-lg font-semibold text-white">{s.label}</h3>
-              <p className="mt-0.5 text-sm font-medium text-aqua">{s.who}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-white/75 sm:mt-2 sm:text-[0.9375rem]">{s.text}</p>
+              <h3 className="font-semibold">{s.label}</h3>
+              <p className="text-[0.8125rem] font-medium text-brand">{s.who}</p>
+              <p className="mt-1 text-[0.8125rem] text-muted">{s.text}</p>
             </li>
           );
         })}

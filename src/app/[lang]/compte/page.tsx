@@ -34,15 +34,15 @@ async function AccountContent() {
   const options = TIME_ZONES.map((tz) => ({ value: tz, label: zoneLabel(tz) }));
 
   return (
-    <div className="page grid grid-cols-1 items-start gap-5 sm:gap-8 lg:grid-cols-2 lg:gap-12">
+    <div className="page grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-2 lg:gap-8">
       <div>
         <h1 className="page-title">{m.title}</h1>
         <p className="lede">{m.lede}</p>
-        <div className="card mt-5 overflow-hidden sm:mt-8">
-          <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
-            <Avatar name={user.name} className="h-12 w-12 bg-night text-base text-white" />
+        <div className="card mt-5 overflow-hidden sm:mt-6">
+          <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-4 sm:gap-4 sm:px-5 sm:py-4">
+            <Avatar name={user.name} className="h-10 w-10 bg-ink text-sm text-surface" />
             <div>
-              <p className="text-lg font-semibold">{user.name}</p>
+              <p className="text-base font-semibold">{user.name}</p>
               <p className="text-sm text-muted">{dict.roles[user.role].label}</p>
             </div>
           </div>
@@ -55,7 +55,7 @@ async function AccountContent() {
               [m.manager, user.manager?.name ?? m.noManager],
               [m.tz, zoneLabel(user.timeZone)],
             ].map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 px-4 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4 sm:px-6 sm:py-3.5">
+              <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 px-4 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4 sm:px-5 sm:py-3.5">
                 <dt className="text-muted">{k}</dt>
                 <dd className="font-medium">{v}</dd>
               </div>
@@ -66,7 +66,7 @@ async function AccountContent() {
       <div className="space-y-5 sm:space-y-8 lg:mt-[7.5rem]">
       <section aria-labelledby="pwd-title" className="card p-4 sm:p-9">
         <h2 id="pwd-title" className="section-title flex items-center gap-2.5">
-          <Lock aria-hidden="true" size={19} className="text-brand" />
+          <Lock aria-hidden="true" size={16} className="text-brand" />
           {m.pwdTitle}
         </h2>
         <div className="mt-4 sm:mt-6">
@@ -75,7 +75,7 @@ async function AccountContent() {
       </section>
       <section aria-labelledby="tz-title" className="card p-4 sm:p-9">
         <h2 id="tz-title" className="section-title flex items-center gap-2.5">
-          <Globe2 aria-hidden="true" size={19} className="text-brand" />
+          <Globe2 aria-hidden="true" size={16} className="text-brand" />
           {m.tzTitle}
         </h2>
         <p className="mt-1.5 text-muted">{m.tzLede}</p>

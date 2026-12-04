@@ -53,13 +53,13 @@ function Switch({
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start hover:bg-mist"
+      className="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start hover:bg-mist"
     >
       <span aria-hidden="true" className="text-brand">
         {icon}
       </span>
       <span className="min-w-0 flex-1 leading-tight">
-        <span className="block text-[0.9375rem] font-medium">{label}</span>
+        <span className="block text-sm font-medium">{label}</span>
         {hint && <span className="block text-xs text-muted">{hint}</span>}
       </span>
       <span
@@ -94,7 +94,7 @@ export function DisplayMenu({ labels }: { labels: { menu: string; dark: string; 
         aria-controls={id}
         title={labels.menu}
         onClick={() => setOpen((o) => !o)}
-        className="inline-grid h-9 w-9 place-items-center rounded-full border border-line text-ink hover:border-line-strong sm:h-10 sm:w-10"
+        className="inline-grid h-9 w-9 place-items-center rounded-lg border border-line text-ink hover:bg-mist sm:h-8 sm:w-8"
       >
         <SlidersHorizontal aria-hidden="true" size={17} />
         <span className="sr-only">{labels.menu}</span>
@@ -102,7 +102,7 @@ export function DisplayMenu({ labels }: { labels: { menu: string; dark: string; 
       {open && (
         <div
           id={id}
-          className="absolute end-0 top-12 z-50 w-64 rounded-2xl border border-line bg-surface p-1.5 shadow-soft"
+          className="absolute end-0 top-11 z-50 w-64 rounded-xl border border-line bg-surface p-1 shadow-pop"
         >
           <Switch
             pressed={dark}
@@ -127,7 +127,7 @@ export function DisplayMenu({ labels }: { labels: { menu: string; dark: string; 
 export function EasyToggle({ label, hint }: { label: string; hint: string }) {
   const [easy, toggleEasy] = usePref(EASY);
   return (
-    <div className="inline-block rounded-2xl border border-line bg-surface p-1">
+    <div className="inline-block rounded-xl border border-line bg-surface p-1">
       <Switch pressed={easy} onClick={toggleEasy} icon={<BookOpenText size={18} />} label={label} hint={hint} />
     </div>
   );

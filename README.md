@@ -23,7 +23,7 @@ L'application suit le **cycle de vie complet d'un compte utilisateur**, de la de
 ## Stack
 
 - [Next.js](https://nextjs.org) (App Router) + TypeScript
-- Tailwind CSS, police Readex Pro (latin et arabe), icônes Lucide
+- Tailwind CSS, polices Geist (latin) et IBM Plex Sans Arabic (arabe), icônes Lucide
 - Internationalisation maison : dictionnaires `src/i18n/dictionaries/{fr,en,ar}.ts`, segment `[lang]` réécrit par `src/proxy.ts` (adresses sans préfixe, langue dans le cookie `lang` ; `/ar/...` choisit l'arabe)
 - Prisma + PostgreSQL
 - Déploiement : Vercel

@@ -64,7 +64,7 @@ async function DeparturesContent() {
 
   return (
     <>
-      <section aria-labelledby="list-title" className="mt-5 sm:mt-8">
+      <section aria-labelledby="list-title" className="mt-5 sm:mt-6">
         <h2 id="list-title" className="section-title">
           {t.list}
         </h2>
@@ -158,11 +158,11 @@ async function DeparturesContent() {
         )}
       </section>
 
-      <div className="mt-5 grid grid-cols-1 items-start gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="mt-5 grid grid-cols-1 items-start gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         {canManage && (
           <section aria-labelledby="new-title" className="card card-pad">
             <h2 id="new-title" className="section-title flex items-center gap-2.5">
-              <CalendarPlus aria-hidden="true" size={19} className="text-brand" />
+              <CalendarPlus aria-hidden="true" size={16} className="text-brand" />
               {t.planTitle}
             </h2>
             <div className="mt-5">
@@ -174,7 +174,7 @@ async function DeparturesContent() {
         {user.role === "ADMIN" && (
           <section aria-labelledby="run-title" className="card card-pad">
             <h2 id="run-title" className="section-title flex items-center gap-2.5">
-              <Timer aria-hidden="true" size={19} className="text-brand" />
+              <Timer aria-hidden="true" size={16} className="text-brand" />
               {t.runTitle}
             </h2>
             <p className="mt-2 text-muted">{t.runText}</p>

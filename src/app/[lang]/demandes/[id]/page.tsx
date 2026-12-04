@@ -87,16 +87,16 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
       )}
 
       <div className="mt-4 flex items-center gap-3 sm:mt-6 sm:gap-4">
-        <Avatar name={request.fullName} className="h-11 w-11 bg-night text-white sm:h-14 sm:w-14 sm:text-lg" />
+        <Avatar name={request.fullName} className="h-10 w-10 bg-ink text-surface sm:h-11 sm:w-11 sm:text-sm" />
         <div>
           <h1 className="page-title">{request.fullName}</h1>
-          <p className="mt-0.5 text-muted sm:mt-1 sm:text-lg">
+          <p className="mt-0.5 text-muted">
             {request.jobTitle} · {request.department}
           </p>
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 items-start gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="mt-5 grid grid-cols-1 items-start gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-4 sm:space-y-6">
           <section aria-labelledby="status-title" className="card card-pad">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -120,7 +120,7 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
                 {format(t.created, { email: created.email })} {activated ? t.activated : t.waiting}
               </p>
             )}
-            <div className="mt-5 rounded-xl bg-surface-2 p-4 sm:mt-7 sm:rounded-2xl sm:p-5">
+            <div className="mt-5 rounded-lg border border-line bg-surface-2 p-4">
               <Progress status={request.status} activated={activated} i18n={i18n} />
             </div>
           </section>
@@ -128,9 +128,9 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
           {handoff && <HandoffCard h={handoff} i18n={i18n} viewerTimeZone={user.timeZone} now={now} />}
 
           {showLink && (
-            <section aria-labelledby="activation-title" className="card card-pad border-2 border-brand">
+            <section aria-labelledby="activation-title" className="card card-pad border-brand shadow-[0_0_0_3px_var(--brand-soft)]">
               <h2 id="activation-title" className="section-title flex items-center gap-2.5">
-                <KeyRound aria-hidden="true" size={19} className="text-brand" />
+                <KeyRound aria-hidden="true" size={16} className="text-brand" />
                 {t.linkTitle}
               </h2>
               <p className="mt-2 max-w-2xl text-muted">
@@ -155,7 +155,7 @@ async function RequestDetail({ params, searchParams }: PageProps<"/[lang]/demand
 
           <section aria-labelledby="history-title" className="card card-pad">
             <h2 id="history-title" className="section-title flex items-center gap-2.5">
-              <History aria-hidden="true" size={19} className="text-brand" />
+              <History aria-hidden="true" size={16} className="text-brand" />
               {t.history}
             </h2>
             <ol className="mt-5 space-y-5 border-s-2 border-line ps-6">

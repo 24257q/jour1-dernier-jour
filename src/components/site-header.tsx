@@ -27,8 +27,8 @@ function navFor(role: Role, n: NavDict): NavItem[] {
 
 function Shell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur-xl backdrop-saturate-150">
-      <nav aria-label={label} className="container-page relative flex h-14 items-center gap-3 sm:h-16 sm:gap-4">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/80 backdrop-blur-xl backdrop-saturate-150">
+      <nav aria-label={label} className="container-page relative flex h-14 items-center gap-3 sm:gap-4">
         {children}
       </nav>
     </header>
@@ -52,11 +52,11 @@ export async function SiteHeader() {
 
   return (
     <Shell label={n.main}>
-      <Link href={user ? "/dashboard" : "/"} className="rounded-xl sm:me-2">
+      <Link href={user ? "/dashboard" : "/"} className="rounded-lg sm:me-1">
         <Brand name={dict.meta.app} />
       </Link>
       {user && <DesktopNav items={navFor(user.role, n)} />}
-      <div className="ms-auto flex items-center gap-1.5 sm:gap-2.5">
+      <div className="ms-auto flex items-center gap-1.5">
         <DisplayMenu labels={{ menu: n.display, dark: n.themeDark, easy: n.easy, easyHint: n.easyHint }} />
         <LanguageSwitcher current={locale} label={n.language} />
         {info ? (
@@ -70,7 +70,7 @@ export async function SiteHeader() {
             />
           </>
         ) : (
-          <Link href="/login" className="header-login btn btn-primary btn-sm h-10 px-3 sm:px-4">
+          <Link href="/login" className="header-login btn btn-primary btn-sm px-3">
             {n.login}
           </Link>
         )}
@@ -84,7 +84,7 @@ export async function SiteHeaderFallback() {
   const { dict } = await getI18n();
   return (
     <Shell label={dict.nav.main}>
-      <Link href="/" className="rounded-xl">
+      <Link href="/" className="rounded-lg">
         <Brand name={dict.meta.app} />
       </Link>
     </Shell>

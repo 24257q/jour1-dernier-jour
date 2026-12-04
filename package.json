@@ -11,7 +11,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "vercel-build": "prisma generate && if [ -n \"$DATABASE_URL\" ]; then prisma migrate deploy && tsx prisma/ensure-passwords.ts; else echo \"DATABASE_URL absente : migrations ignorées\"; fi && next build",
+    "vercel-build": "prisma generate && if [ -n \"$DATABASE_URL\" ]; then prisma migrate deploy && tsx prisma/ensure-demo-population.ts && tsx prisma/ensure-passwords.ts; else echo \"DATABASE_URL absente : migrations ignorées\"; fi && next build",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "audit:a11y": "node scripts/a11y-audit.mjs"
   },

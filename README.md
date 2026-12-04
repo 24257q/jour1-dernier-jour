@@ -62,6 +62,14 @@ Les autres adresses des données de démonstration ne servent pas à se connecte
 - `nora@demo.fr` et `samir@demo.fr` : demandes en cours, sans compte pour l'instant ;
 - `claire@demo.fr` et `denis@demo.fr` : comptes fermés.
 
+### Le reste de l'entreprise
+
+Pour que l'application ressemble à une vraie entreprise, les données de démonstration comptent aussi une trentaine de personnes réparties sur sept sites (Paris, Stockholm, Nouakchott, Casablanca, Dubaï, Bangalore, Montréal), dans huit services, avec chaque fuseau horaire. On y trouve une demande à chaque étape (envoyée, en cours, en pause, validée, refusée, dans les délais ou en retard), des nouveaux arrivants à différents moments de leur accueil, un compte en attente d'activation et un départ à chaque étape (planifié, fermé, données supprimées, annulé).
+
+Comptes de connexion supplémentaires (même mot de passe de démonstration) : `aicha@demo.fr` (RH, Nouakchott), `sofia@demo.fr` (manager R&D, Stockholm), `karim@demo.fr` (manager Production, Casablanca).
+
+Ces données sont créées par `src/lib/demo-population.ts` : avec `npm run db:seed`, et à chaque déploiement Vercel si elles manquent encore (`prisma/ensure-demo-population.ts`, sans effet si elles sont déjà là).
+
 Ordre conseillé pour une démonstration : `rh@demo.fr` (créer une demande) → `admin@demo.fr` (la valider) → lien d'activation dans une fenêtre privée → `manager@demo.fr`.
 
 Le site n'affiche ni cette liste de comptes ni le mot de passe : ces informations ne figurent que dans ce fichier et dans le rapport.

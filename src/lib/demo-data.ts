@@ -1,6 +1,7 @@
 import type { PrismaClient } from "../generated/prisma/client";
 import type { RetentionPolicy } from "../generated/prisma/enums";
 import { computeDeadlines } from "./lifecycle";
+import { addDemoPopulation } from "./demo-population";
 import { ACTIVATION_DAYS, hashPassword, newActivationToken } from "./password";
 
 /**
@@ -294,9 +295,12 @@ export async function resetDemoData(prisma: PrismaClient) {
       r."createdAt"
     )`;
 
+  // --- Le reste de l'entreprise : autres sites, autres équipes, tous les états ---
+  await addDemoPopulation(prisma);
+
   // --- Mots de passe : tous les comptes déjà actifs reçoivent le mot de passe de démo ---
   await prisma.user.updateMany({
-    where: { activationToken: null },
+    where: { activationToken: null, status: { not: "DELETED" } },
     data: { passwordHash: await hashPassword(demoPassword()) },
   });
 }

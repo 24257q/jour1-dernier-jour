@@ -42,6 +42,25 @@ npm run dev               # http://localhost:3000
 
 Chaque personne se connecte avec son adresse e-mail et son propre mot de passe. Les comptes de démonstration partagent le mot de passe défini par la variable `DEMO_PASSWORD` (en local, sans variable : `demo-local-2026`). En production, c'est la valeur que vous avez saisie dans Vercel (Settings → Environment Variables → `DEMO_PASSWORD`) : elle n'apparaît ni sur le site ni dans le code. Pour la changer : modifier la variable puis redéployer. Pour remettre les données de démonstration à zéro : `npm run db:seed` avec la `DATABASE_URL` de production.
 
+| E-mail | Personne | Rôle | Ce qu'on peut tester |
+|---|---|---|---|
+| `admin@demo.fr` | Alice Admin | Administrateur | Valider ou refuser les demandes, gérer les comptes, voir les départs |
+| `rh@demo.fr` | Hugo RH | Ressources humaines | Créer une demande d'accès, planifier un départ |
+| `it@demo.fr` | Inès IT | Informatique | Traiter les demandes (prise en charge, validation) |
+| `manager@demo.fr` | Marc Manager | Manager | Suivre l'arrivée de son équipe, recevoir le récapitulatif |
+| `yanis@demo.fr` | Yanis Nouveau | Nouvel arrivant | Parcours d'accueil en 5 étapes |
+| `emma@demo.fr` | Emma Employée | Collaboratrice | Espace d'un collaborateur en poste |
+| `paul@demo.fr` | Paul Partant | Départ planifié | Voir la fermeture prévue de son compte |
+| `bruno@demo.fr` | Bruno Bientôt | Départ planifié | Compte fermé dans 2 jours |
+
+Les autres adresses des données de démonstration ne servent pas à se connecter :
+
+- `lea@demo.fr` (Léa Arrivée) : compte pas encore activé ; on l'active avec son lien d'activation, affiché sur la page de sa demande ;
+- `nora@demo.fr` et `samir@demo.fr` : demandes en cours, sans compte pour l'instant ;
+- `claire@demo.fr` et `denis@demo.fr` : comptes fermés.
+
+Ordre conseillé pour une démonstration : `rh@demo.fr` (créer une demande) → `admin@demo.fr` (la valider) → lien d'activation dans une fenêtre privée → `manager@demo.fr`.
+
 Le site n'affiche ni cette liste de comptes ni le mot de passe : ces informations ne figurent que dans ce fichier et dans le rapport.
 
 Les nouveaux comptes (créés à la validation d'une demande) n'ont pas de mot de passe : le collaborateur le choisit grâce à son **lien d'activation** personnel, affiché aux RH et à l'admin sur la page de la demande (bouton *Copier*), à transmettre à la personne. L'admin peut créer un lien de réinitialisation depuis **Comptes**.

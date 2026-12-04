@@ -10,6 +10,7 @@ import { REQUEST_STATUSES } from "@/components/status-badge";
 import type { RequestStatus } from "@/generated/prisma/enums";
 import { Track, type TrackState } from "@/components/lifeline";
 import { getI18n } from "@/i18n/server";
+import { Ez } from "@/components/easy";
 import { requestVisibility } from "@/lib/requests";
 import { HANDOFF_INCLUDE, handoffOf, loadTeams, type Handoff } from "@/lib/handoff-data";
 import { DelayBadge } from "@/components/handoff";
@@ -128,7 +129,9 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
           <div>
             <p className="text-sm font-semibold text-aqua">{format(dict.nav.space, { role: dict.roles[user.role].space })}</p>
             <h1 className="tracking-display mt-1 text-[clamp(1.625rem,4.5vw,3rem)] font-bold sm:mt-2">{format(d.hello, { name: firstName })}</h1>
-            <p className="mt-1.5 max-w-xl text-[0.9375rem] text-white/80 sm:mt-2 sm:text-base">{dict.roles[user.role].you}</p>
+            <p className="mt-1.5 max-w-xl text-[0.9375rem] text-white/80 sm:mt-2 sm:text-base">
+              <Ez {...i18n.ez(`roles.${user.role}.you`)} />
+            </p>
           </div>
           {seesRequests && (
             <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:gap-3">
@@ -174,10 +177,12 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
               {d.leavingTitle}
             </h2>
             <p className="mt-1 text-ink">
-              {format(d.leavingText, {
+              <Ez
+                {...i18n.ez("dashboard.leavingText", {
                 closeAt: employee.closure.closeAt.toISOString(),
                 deleteAt: employee.closure.deleteAt.toISOString(),
-              })}
+                })}
+              />
             </p>
           </div>
         </section>
@@ -290,7 +295,9 @@ async function DashboardPageContent({ searchParams }: PageProps<"/[lang]/dashboa
                         )}
                         {!n.readAt && <span className="sr-only"> ({d.unread})</span>}
                       </p>
-                      <p className="mt-0.5 line-clamp-2 text-sm text-muted sm:line-clamp-none sm:text-base">{text.body}</p>
+                      <p className="mt-0.5 line-clamp-2 text-sm text-muted sm:line-clamp-none sm:text-base">
+                        <Ez text={text.body} easy={text.easyBody} />
+                      </p>
                     </div>
                   </div>
                   <p className="ps-6 text-xs text-muted sm:ps-0 sm:text-end sm:text-sm">

@@ -43,6 +43,23 @@ Les règles sont dans `src/lib/handoff.ts`, pures et testées (6 tests). Le reta
 ![Qui a la main : tableau de bord](docs/captures/17-qui-a-la-main.png)
 ![Qui a la main : la page d'un dossier en retard](docs/captures/18-qui-a-la-main-dossier.png)
 
+### Au-delà de la consigne : la « lecture facile » (FALC)
+
+L'accessibilité ne s'arrête pas au clavier et au lecteur d'écran. Un nouvel arrivant peut avoir une **déficience intellectuelle**, des **troubles de la lecture** (dyslexie), ou découvrir la langue. Pour lui, *« Activer la double authentification »* ne veut rien dire.
+
+Nous avons ajouté un mode **Lecture facile**, inspiré des règles européennes du **FALC** (*Facile à lire et à comprendre*) :
+
+- **Des textes réécrits, pas raccourcis.** Une idée par phrase, une phrase par ligne, des mots courants, pas d'abréviation (« RH » devient « les ressources humaines »), le lecteur est vouvoyé. Exemple : *« Activer la double authentification »* devient *« Protéger votre compte avec votre téléphone »* ; puis *« À chaque connexion, elle vous donne un code. Ainsi, personne d'autre ne peut entrer dans votre compte. »*
+- **Le parcours du nouvel arrivant d'abord** : connexion, activation, règles du mot de passe, les 5 étapes d'accueil, son tableau de bord, son départ, et ses notifications (bienvenue, rappels).
+- **Un pictogramme par étape d'accueil** (clé, téléphone, ordinateur, document, poignée de main).
+- **Une mise en page plus lisible** : texte 12,5 % plus grand, plus d'espace entre les lignes et les mots, liens soulignés, texte secondaire en noir plutôt qu'en gris, jamais de texte coupé.
+- **Trois langues**, y compris l'arabe (sans espacement des lettres, qui casserait les liaisons).
+- **Facile à trouver** : un interrupteur sur les pages de connexion, d'activation et d'accueil, et dans le menu *Affichage* de l'en-tête (avec le mode sombre). Le choix est mémorisé et appliqué avant le premier affichage, sans clignotement.
+
+Les deux versions sont dans la page ; seule celle du mode choisi est affichée, et l'autre est ignorée par les lecteurs d'écran. L'audit axe-core donne **0 violation sur 54 pages en lecture facile** aussi.
+
+![Lecture facile : l'accueil d'un nouvel arrivant](docs/captures/19-lecture-facile.png)
+
 ## 3. Démonstration en 5 minutes
 
 Chaque personne se connecte avec **son adresse e-mail et son propre mot de passe**. Les adresses des comptes de démonstration (`admin@demo.fr`, `rh@demo.fr`, `it@demo.fr`, `manager@demo.fr`, `yanis@demo.fr`, `paul@demo.fr`, `emma@demo.fr`, `bruno@demo.fr`) et **le mot de passe commun de démonstration sont fournis au jury avec le dossier** (ils ne sont ni sur le site ni dans le code).
@@ -56,6 +73,7 @@ Chaque personne se connecte avec **son adresse e-mail et son propre mot de passe
 6. **Admin** → *Tableau de bord* : « Ce qui attend quelqu'un ». Samir est en pause depuis 16 jours chez Inès (IT), en retard ; Nora attend d'être prise en charge.
 7. **Admin** → *Départs* → *Exécuter les échéances maintenant* : Nora est relancée, Samir déclenche une alerte (Inès, RH, manager, administrateurs), puis rappel avant fermeture (Bruno), rappel avant suppression (Claire), suppression RGPD (Denis devient « Compte supprimé »). Relancer la tâche : rien n'est envoyé deux fois.
 8. **Manager (`manager@demo.fr`)**, qui travaille depuis Dubaï : l'alerte sur Samir est dans ses notifications. Dans *Mon compte*, il peut changer de fuseau horaire.
+9. **Collaborateur (`yanis@demo.fr`)** → *Mon accueil* → interrupteur **Lecture facile** : les textes deviennent simples, une phrase par ligne, avec un pictogramme par étape. Essayer aussi en arabe.
 
 > Les données de démonstration se remettent à zéro avec `npm run db:seed`. Le mot de passe des comptes de démonstration est la valeur de `DEMO_PASSWORD`, communiquée avec le dossier : il n'apparaît pas sur le site.
 
@@ -110,11 +128,12 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
 | Boutons répétés | Nom accessible complet : « Annuler le départ de Bruno Bientôt », « Marquer comme terminée : Lire la charte informatique ». |
 | Mise à jour automatique | Rafraîchissement sans voler le focus ni effacer une saisie (vérifié : texte et focus conservés après 8 rafraîchissements), et bouton « Suspendre » (WCAG 2.2.2). |
 | Mouvement | Animations désactivées si l'utilisateur le demande (`prefers-reduced-motion`). |
+| Compréhension | Mode **Lecture facile** (FALC) : textes réécrits pour le parcours du nouvel arrivant, pictogrammes, texte plus grand et plus espacé (voir partie 2). |
 | Zoom / mobile | Testé de 320 px (petit téléphone) à 1440 px (grand écran) en français et en arabe : aucun défilement horizontal à 320 px de large (équivalent zoom 400 %, WCAG 1.4.10) ; les tableaux défilent dans leur propre zone. |
 
 ### Ce que nous avons mesuré
 
-- **axe-core, WCAG 2.2 AA** : **0 violation sur 54 pages** (18 pages × français, anglais, arabe), avec 5 rôles différents, y compris le formulaire avec ses erreurs affichées. Rejouable avec `npm run audit:a11y` → [`docs/a11y/rapport-axe.md`](docs/a11y/rapport-axe.md).
+- **axe-core, WCAG 2.2 AA** : **0 violation sur 54 pages** (18 pages × français, anglais, arabe), avec 5 rôles différents, y compris le formulaire avec ses erreurs affichées, et cela **dans les trois modes** : clair, sombre et lecture facile (`COLOR_SCHEME=dark`, `EASY=on`). Rejouable avec `npm run audit:a11y` → [`docs/a11y/rapport-axe.md`](docs/a11y/rapport-axe.md).
 - **Lighthouse** : **Accessibilité 100**, Bonnes pratiques 100, SEO 100 sur les pages publiques → [`docs/a11y/lighthouse.md`](docs/a11y/lighthouse.md).
 - **Tests manuels au clavier** : connexion, création de demande, actions, accueil, départ.
 
@@ -151,7 +170,8 @@ Envoyée ──(Admin : prendre en charge)──► En cours ──(Admin : vali
   8. Trois langues (français, anglais, arabe de droite à gauche) et refonte du design — [PR #8](https://github.com/24257q/jour1-dernier-jour/pull/8)
   9. Finitions : retrait des textes de démonstration, lignes de tableau cliquables, affichage du mot de passe, adaptation à toutes les tailles d'écran — [PR #9](https://github.com/24257q/jour1-dernier-jour/pull/9), [PR #10](https://github.com/24257q/jour1-dernier-jour/pull/10)
   10. Mode sombre et police de titres — [PR #11](https://github.com/24257q/jour1-dernier-jour/pull/11)
-  11. « Qui a la main ? » : échéances, relances et alertes automatiques, fuseaux horaires
+  11. « Qui a la main ? » : échéances, relances et alertes automatiques, fuseaux horaires — [PR #15](https://github.com/24257q/jour1-dernier-jour/pull/15)
+  12. Lecture facile (FALC) et menu *Affichage*
 - **Tests** :
   - 24 tests unitaires (règles métier, relances et mots de passe) ;
   - 25 vérifications de sécurité de bout en bout (accès anonyme, accès hors de son rôle, verrouillage, activation, lien à usage unique) ;
@@ -169,6 +189,7 @@ Nous préférons les dire clairement :
 - **Anonymisation** : les notifications reçues *par les autres* avant la suppression (« Compte fermé : Paul Partant ») gardent le nom. Une version suivante les anonymiserait aussi.
 - **Plan gratuit Vercel** : la tâche automatique ne passe qu'une fois par jour. C'est suffisant pour des échéances exprimées en jours.
 - **Délais en jours calendaires** : les week-ends et jours fériés de chaque pays ne sont pas encore décomptés. Le fuseau de chacun est connu, c'est la prochaine étape.
+- **Lecture facile** : elle couvre le parcours du nouvel arrivant, pas encore les écrans des RH et des administrateurs. Les textes FALC devraient idéalement être relus par des personnes concernées, comme le prévoit la démarche FALC.
 - **Traductions** : l'interface est en français, anglais et arabe, mais les données saisies (postes, services, motifs) restent dans la langue de celui qui les écrit. Les anciennes notifications, créées avant l'ajout des langues, restent en français.
 
 ---
@@ -176,5 +197,6 @@ Nous préférons les dire clairement :
 ![Accueil en arabe, de droite à gauche](docs/captures/12-accueil-arabe.png)
 ![Espace collaborateur en anglais](docs/captures/14-espace-collaborateur-anglais.png)
 ![Mode sombre](docs/captures/16-mode-sombre.png)
+![Lecture facile en arabe, sur téléphone](docs/captures/20-lecture-facile-arabe-mobile.png)
 
 *Captures d'écran complètes dans [`docs/captures/`](docs/captures/).*

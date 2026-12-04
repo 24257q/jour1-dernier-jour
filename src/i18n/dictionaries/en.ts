@@ -48,7 +48,10 @@ export const en: Dict = {
     closeMenu: "Close menu",
     language: "Language",
     space: "{role} space",
+    display: "Display",
     themeDark: "Dark mode",
+    easy: "Easy read",
+    easyHint: "Simple words, larger text",
   },
   roles: {
     HR: {

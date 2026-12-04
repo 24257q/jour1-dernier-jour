@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04T01:51:59.802Z",
+  "date": "2026-12-04T02:08:35.450Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -82,7 +82,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [fr]",
       "lang": "fr",
-      "url": "/demandes/cmx8bubql00060i7dlcc4rnvk",
+      "url": "/demandes/cmx8cfoh90006xk7d5fv0e6wl",
       "passes": 45,
       "violations": []
     },
@@ -208,7 +208,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [en]",
       "lang": "en",
-      "url": "/demandes/cmx8bubql00060i7dlcc4rnvk",
+      "url": "/demandes/cmx8cfoh90006xk7d5fv0e6wl",
       "passes": 45,
       "violations": []
     },
@@ -334,7 +334,7 @@
     {
       "page": "Suivi d'une demande (avec actions) [ar]",
       "lang": "ar",
-      "url": "/demandes/cmx8bubql00060i7dlcc4rnvk",
+      "url": "/demandes/cmx8cfoh90006xk7d5fv0e6wl",
       "passes": 45,
       "violations": []
     },

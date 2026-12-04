@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Check,
   ChevronDown,
@@ -12,9 +12,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Moon,
   Sparkles,
-  Sun,
   UserRound,
   Users,
   X,
@@ -37,7 +35,7 @@ function isActive(pathname: string, href: string) {
 }
 
 /** Ferme un panneau au clic à l'extérieur ou avec Échap (le focus revient au bouton). */
-function useDismiss(open: boolean, close: () => void) {
+export function useDismiss(open: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -140,43 +138,6 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
         </ul>
       )}
     </div>
-  );
-}
-
-/** Thème courant, lu sur <html data-theme> (posé avant le rendu par le script du layout). */
-function subscribeTheme(cb: () => void) {
-  const obs = new MutationObserver(cb);
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  return () => obs.disconnect();
-}
-
-/** Interrupteur « mode sombre », mémorisé dans le navigateur. */
-export function ThemeToggle({ label }: { label: string }) {
-  const dark = useSyncExternalStore(
-    subscribeTheme,
-    () => document.documentElement.dataset.theme === "dark",
-    () => false,
-  );
-  function toggle() {
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-  }
-  // Les deux icônes sont rendues ; le CSS montre la bonne dès le premier affichage.
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-pressed={dark}
-      title={label}
-      className="inline-grid h-9 w-9 place-items-center rounded-full border border-line text-ink hover:border-line-strong sm:h-10 sm:w-10"
-    >
-      <Moon aria-hidden="true" size={17} className="theme-when-light" />
-      <Sun aria-hidden="true" size={17} className="theme-when-dark" />
-      <span className="sr-only">{label}</span>
-    </button>
   );
 }
 

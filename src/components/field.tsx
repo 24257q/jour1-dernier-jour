@@ -14,7 +14,7 @@ export function Field({
 }: {
   id: string;
   label: string;
-  hint?: string;
+  hint?: React.ReactNode;
   errors?: string[];
   required?: boolean;
   optional?: boolean;

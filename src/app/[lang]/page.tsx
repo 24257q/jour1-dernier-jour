@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { HeroLifeline } from "@/components/lifeline";
 import { getI18n } from "@/i18n/server";
+import { Ez } from "@/components/easy";
 import type { Role } from "@/generated/prisma/enums";
 
 const FEATURE_ICONS = [UserRoundCheck, BellRing, Sparkles, ShieldCheck, Languages];
@@ -89,7 +90,8 @@ async function Preview() {
 }
 
 export default async function Home() {
-  const { dict } = await getI18n();
+  const i18n = await getI18n();
+  const { dict } = i18n;
   const h = dict.home;
   return (
     <>
@@ -100,7 +102,9 @@ export default async function Home() {
             <h1 id="hero-title" className="tracking-display text-[clamp(2rem,6.2vw,4.5rem)] font-bold leading-[1.02]">
               {h.title}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{h.lede}</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+              <Ez {...i18n.ez("home.lede")} />
+            </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href="/login" className="btn btn-signal h-12 px-6 text-base">
                 {h.ctaLogin}

@@ -639,3 +639,56 @@
 :root:not([data-theme="dark"]) .theme-when-dark {
   display: none;
 }
+
+/*
+ * Lecture facile (FALC) : textes simplifiés, une phrase par ligne,
+ * texte plus grand, plus d'espace entre les lignes et les mots, liens soulignés.
+ */
+:root[data-easy="on"] .easy-off,
+:root:not([data-easy="on"]) .easy-on,
+:root:not([data-easy="on"]) .easy-only {
+  display: none;
+}
+.easy-on {
+  white-space: pre-line;
+}
+:root[data-easy="on"] {
+  font-size: 112.5%;
+}
+:root[data-easy="on"] body {
+  line-height: 1.75;
+  word-spacing: 0.08em;
+}
+/* Pas d'espacement des lettres en arabe : il casserait les liaisons. */
+:root[data-easy="on"]:not([lang="ar"]) body {
+  letter-spacing: 0.012em;
+}
+:root[data-easy="on"] main a:not(.btn) {
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+:root[data-easy="on"] .text-muted {
+  color: var(--ink);
+}
+/* En lecture facile, on ne coupe jamais un texte. */
+:root[data-easy="on"] .line-clamp-2 {
+  overflow: visible;
+  display: block;
+  -webkit-line-clamp: unset;
+}
+:root[data-easy="on"] .truncate {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+/* Petit écran en lecture facile : les boutons passent à la ligne plutôt que de déborder. */
+:root[data-easy="on"] .btn {
+  white-space: normal;
+  height: auto;
+}
+@media (max-width: 24.99rem) {
+  /* Le bouton de connexion de l'en-tête est déjà dans la page (accueil, connexion). */
+  :root[data-easy="on"] .header-login {
+    display: none;
+  }
+}
